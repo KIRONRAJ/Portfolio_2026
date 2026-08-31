@@ -10,9 +10,9 @@ export const profile = {
   initials: 'KR',
   role: 'Cyber Security · Full Stack · Network Engineering',
   headline:
-    "Master's Student in Cyber Security with experience as a Full Stack and Network Engineer",
+    "Master of Information Technology (Cyber Security) with experience as a Full Stack and Network Engineer",
   tagline:
-    'Dedicated IT professional and master’s student in Cyber Security — bringing Linux server hardening, firewalls and performance tuning into the protection of digital infrastructures.',
+    'Dedicated IT professional and Cyber Security graduate — bringing Linux server hardening, firewalls and performance tuning into the protection of digital infrastructures.',
   location: 'Upper Hutt, Wellington, New Zealand',
   email: 'contact@kironraj.com',
   phone: '+64 22 131 9495',
@@ -24,7 +24,7 @@ export const profile = {
 
 export const about = {
   paragraphs: [
-    'I’m a dedicated IT professional and master’s student in Cyber Security at Whitecliffe College, Wellington — with a robust background in server management and web development.',
+    'I’m a dedicated IT professional who recently completed a Master of Information Technology (Cyber Security specialisation) at Whitecliffe College, Wellington, with Merit — with a robust background in server management and web development.',
     'Across prior roles as a Software and NOC Engineer I built proven expertise in Linux server hardening, firewalls and performance tuning. Now I’m leveraging a strong foundation in Python-Django and network configuration to transition into advanced cybersecurity — committed to adaptability and continuous learning in the protection of digital infrastructures.',
   ],
   stats: [
@@ -53,11 +53,10 @@ export const nav = [
 
 export const education = [
   {
-    degree: "Master's in Information Technology (Major in Cyber Security)",
+    degree: 'Master of Information Technology (Cyber Security specialisation)',
     school: 'Whitecliffe College, Wellington, New Zealand',
-    note: 'Advanced cybersecurity methodologies & information assurance.',
-    period: '2025 — Present',
-    current: true,
+    note: 'Completed with Merit — advanced cybersecurity methodologies & information assurance.',
+    period: '2025 — 2026',
   },
   {
     degree: 'Google UX Design Professional Certificate',
@@ -165,8 +164,19 @@ export const experience = [
 export const projects = [
   {
     index: '01',
+    title: 'JobFinder — Job Search Tracker',
+    status: 'Full-Stack Web App · 2026',
+    blurb:
+      'A React + Express tracker that turns a job search into a real pipeline — ATS scoring, evidence-backed CVs, and analytics.',
+    description:
+      'A personal job-search tracker built to run a real job hunt end to end: a pipeline board across researching → applied → interview → offer/rejected, an 8-field ATS scoring rubric that scores a role before a CV is even drafted, an evidence-backed CV/cover-letter workflow where every claim traces to real proof, and an Insights dashboard charting response times, ATS score against outcome, and recurring gaps across declines. Built with React, TypeScript and Vite on the front end, an Express API backed by local JSON storage, GSAP for motion and Recharts for the analytics views. This repo is a code-only showcase — no personal application data or documents are included.',
+    tags: ['React', 'TypeScript', 'Express', 'Vite', 'Data Visualization'],
+    link: 'https://github.com/KIRONRAJ/JobFinder',
+  },
+  {
+    index: '02',
     title: 'Replay Attack Prevention in Smart Car IoT Systems',
-    status: "Ongoing Master's Research",
+    status: "Master's Research",
     blurb:
       'A hybrid nonce + counter defense against replay attacks on IoT-based smart vehicles.',
     description:
@@ -174,7 +184,7 @@ export const projects = [
     tags: ['Cyber Security', 'Network Security', 'Automotive IoT', 'Hybrid Defenses', 'Lightweight Cryptography'],
   },
   {
-    index: '02',
+    index: '03',
     title: 'Intelligent Aquaponics',
     status: 'IoT System · 2017–2019',
     blurb:
@@ -184,7 +194,7 @@ export const projects = [
     tags: ['IoT', 'Android', 'Web App', 'Sensors', 'Automation'],
   },
   {
-    index: '03',
+    index: '04',
     title: 'Wireless Audio Transmitter (FM)',
     status: 'Hardware / Electronics · 2016–2017',
     blurb:

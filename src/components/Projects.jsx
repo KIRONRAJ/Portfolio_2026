@@ -35,6 +35,11 @@ export default function Projects() {
           <div className="proj-featured-body">
             <h3 className="proj-featured-title">{featured.title}</h3>
             <p className="proj-featured-desc">{featured.description}</p>
+            {featured.link && (
+              <a className="proj-link" href={featured.link} target="_blank" rel="noreferrer">
+                View on GitHub ↗
+              </a>
+            )}
             <span className="proj-line" />
           </div>
         </article>
@@ -50,6 +55,11 @@ export default function Projects() {
               <h3 className="proj-card-title">{p.title}</h3>
               <p className="proj-card-desc">{p.description}</p>
               <Tags tags={p.tags} />
+              {p.link && (
+                <a className="proj-link" href={p.link} target="_blank" rel="noreferrer">
+                  View on GitHub ↗
+                </a>
+              )}
             </TiltCard>
           ))}
         </div>
