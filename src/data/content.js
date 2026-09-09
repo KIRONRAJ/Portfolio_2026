@@ -161,20 +161,9 @@ export const experience = [
   },
 ]
 
-export const projects = [
+export const academicProjects = [
   {
     index: '01',
-    title: 'JobFinder — Job Search Engine & AI Workspace',
-    status: 'Full-Stack Web App & AI Systems · 2026',
-    blurb:
-      'A production-grade React + Express job search engine featuring dual-view pipeline cockpits, 8-field ATS scoring, Model Context Protocol (MCP) tooling, and Summer of Tech career hub.',
-    description:
-      'An enterprise-grade, local-first career automation platform built with React 18, TypeScript, and Express. Features a dual-view Kanban and high-density spreadsheet cockpit, an 8-dimensional ATS scoring engine, grounded anti-hallucination document pipelines, and an interactive Summer of Tech (SOT) career hub with employer dossiers and pitch drills. Implements local-first atomic JSON persistence for complete data privacy, a 24/7 Telegram bot mobile assistant for voice debriefs and push notifications, and native Model Context Protocol (MCP) server endpoints enabling autonomous AI agents to query and manage the pipeline.',
-    tags: ['React 18', 'TypeScript', 'Express', 'Vite', 'Model Context Protocol (MCP)', 'Telegram Bot', 'GSAP', 'Data Visualization'],
-    link: 'https://github.com/KIRONRAJ/JobFinder',
-  },
-  {
-    index: '02',
     title: 'Replay Attack Prevention in Smart Car IoT Systems',
     status: "Master's Research",
     blurb:
@@ -184,7 +173,7 @@ export const projects = [
     tags: ['Cyber Security', 'Network Security', 'Automotive IoT', 'Hybrid Defenses', 'Lightweight Cryptography'],
   },
   {
-    index: '03',
+    index: '02',
     title: 'Intelligent Aquaponics',
     status: 'IoT System · 2017–2019',
     blurb:
@@ -194,7 +183,7 @@ export const projects = [
     tags: ['IoT', 'Android', 'Web App', 'Sensors', 'Automation'],
   },
   {
-    index: '04',
+    index: '03',
     title: 'Wireless Audio Transmitter (FM)',
     status: 'Hardware / Electronics · 2016–2017',
     blurb:
@@ -204,6 +193,22 @@ export const projects = [
     tags: ['Electronics', 'Signal Processing', 'Hardware', 'Assistive Tech'],
   },
 ]
+
+export const appliedProjects = [
+  {
+    index: '04',
+    title: 'JobFinder — Job Search Engine & AI Workspace',
+    status: 'Full-Stack Web App & AI Systems · 2026',
+    blurb:
+      'A production-grade React + Express job search engine featuring dual-view pipeline cockpits, 8-field ATS scoring, Model Context Protocol (MCP) tooling, and Summer of Tech career hub.',
+    description:
+      'An enterprise-grade, local-first career automation platform built with React 18, TypeScript, and Express. Features a dual-view Kanban and high-density spreadsheet cockpit, an 8-dimensional ATS scoring engine, grounded anti-hallucination document pipelines, and an interactive Summer of Tech (SOT) career hub with employer dossiers and pitch drills. Implements local-first atomic JSON persistence for complete data privacy, a 24/7 Telegram bot mobile assistant for voice debriefs and push notifications, and native Model Context Protocol (MCP) server endpoints enabling autonomous AI agents to query and manage the pipeline.',
+    tags: ['React 18', 'TypeScript', 'Express', 'Vite', 'Model Context Protocol (MCP)', 'Telegram Bot', 'GSAP', 'Data Visualization'],
+    link: 'https://github.com/KIRONRAJ/JobFinder',
+  },
+]
+
+export const projects = [...academicProjects, ...appliedProjects]
 
 export const contact = {
   intro:
