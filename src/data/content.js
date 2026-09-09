@@ -164,13 +164,13 @@ export const experience = [
 export const projects = [
   {
     index: '01',
-    title: 'JobFinder — Job Search Tracker',
-    status: 'Full-Stack Web App · 2026',
+    title: 'JobFinder — Job Search Engine & AI Workspace',
+    status: 'Full-Stack Web App & AI Systems · 2026',
     blurb:
-      'A React + Express tracker that turns a job search into a real pipeline — ATS scoring, evidence-backed CVs, and analytics.',
+      'A production-grade React + Express job search engine featuring dual-view pipeline cockpits, 8-field ATS scoring, Model Context Protocol (MCP) tooling, and Summer of Tech career hub.',
     description:
-      'A personal job-search tracker built to run a real job hunt end to end: a pipeline board across researching → applied → interview → offer/rejected, an 8-field ATS scoring rubric that scores a role before a CV is even drafted, an evidence-backed CV/cover-letter workflow where every claim traces to real proof, and an Insights dashboard charting response times, ATS score against outcome, and recurring gaps across declines. Built with React, TypeScript and Vite on the front end, an Express API backed by local JSON storage, GSAP for motion and Recharts for the analytics views. This repo is a code-only showcase — no personal application data or documents are included.',
-    tags: ['React', 'TypeScript', 'Express', 'Vite', 'Data Visualization'],
+      'An enterprise-grade, local-first career automation platform built with React 18, TypeScript, and Express. Features a dual-view Kanban and high-density spreadsheet cockpit, an 8-dimensional ATS scoring engine, grounded anti-hallucination document pipelines, and an interactive Summer of Tech (SOT) career hub with employer dossiers and pitch drills. Implements local-first atomic JSON persistence for complete data privacy, a 24/7 Telegram bot mobile assistant for voice debriefs and push notifications, and native Model Context Protocol (MCP) server endpoints enabling autonomous AI agents to query and manage the pipeline.',
+    tags: ['React 18', 'TypeScript', 'Express', 'Vite', 'Model Context Protocol (MCP)', 'Telegram Bot', 'GSAP', 'Data Visualization'],
     link: 'https://github.com/KIRONRAJ/JobFinder',
   },
   {
