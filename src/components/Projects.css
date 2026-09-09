@@ -123,7 +123,7 @@
   margin-bottom: 40px;
 }
 .proj-subgroup-applied {
-  margin-top: 56px;
+  margin-top: 64px;
 }
 .proj-subhead {
   display: flex;
@@ -156,16 +156,29 @@
   background: linear-gradient(90deg, var(--line), transparent);
 }
 
-.proj-grid-academic {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+/* Master's Research Featured Ribbon */
+.proj-featured-academic::before {
+  content: 'RESEARCH';
+  background: #38bdf8;
+  color: #03141f;
 }
 
-@media (max-width: 1040px) {
-  .proj-grid-academic {
-    grid-template-columns: 1fr 1fr;
-  }
+/* Academic 2-column large cards */
+.proj-grid-academic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.proj-card-large {
+  padding: 38px;
+}
+.proj-card-large .proj-card-title {
+  font-size: 1.48rem;
+  line-height: 1.2;
+}
+.proj-card-large .proj-card-desc {
+  font-size: 0.93rem;
+  line-height: 1.75;
 }
 
 @media (max-width: 880px) {

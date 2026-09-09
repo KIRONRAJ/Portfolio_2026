@@ -15,7 +15,9 @@ function Tags({ tags }) {
 }
 
 export default function Projects() {
-  const featured = appliedProjects[0]
+  const [featuredAcademic, ...otherAcademic] = academicProjects
+  const featuredApplied = appliedProjects[0]
+
   return (
     <section id="projects" className="section projects">
       <div className="container">
@@ -33,9 +35,29 @@ export default function Projects() {
             <span className="proj-subhead-line" />
           </div>
 
+          {/* Featured Academic: Master's Research */}
+          <article className="proj-featured proj-featured-academic" data-reveal>
+            <div className="proj-featured-meta">
+              <span className="proj-index">{featuredAcademic.index}</span>
+              <span className="proj-status">{featuredAcademic.status}</span>
+              <Tags tags={featuredAcademic.tags} />
+            </div>
+            <div className="proj-featured-body">
+              <h3 className="proj-featured-title">{featuredAcademic.title}</h3>
+              <p className="proj-featured-desc">{featuredAcademic.description}</p>
+              {featuredAcademic.link && (
+                <a className="proj-link" href={featuredAcademic.link} target="_blank" rel="noreferrer">
+                  {featuredAcademic.linkLabel || 'Read Research Paper (PDF) ↗'}
+                </a>
+              )}
+              <span className="proj-line" />
+            </div>
+          </article>
+
+          {/* Supporting Academic Projects */}
           <div className="proj-grid proj-grid-academic">
-            {academicProjects.map((p) => (
-              <TiltCard as="article" tilt={6} className="proj-card" data-reveal key={p.index}>
+            {otherAcademic.map((p) => (
+              <TiltCard as="article" tilt={6} className="proj-card proj-card-large" data-reveal key={p.index}>
                 <div className="proj-card-top">
                   <span className="proj-index">{p.index}</span>
                   <span className="proj-status">{p.status}</span>
@@ -45,7 +67,7 @@ export default function Projects() {
                 <Tags tags={p.tags} />
                 {p.link && (
                   <a className="proj-link" href={p.link} target="_blank" rel="noreferrer">
-                    View on GitHub ↗
+                    {p.linkLabel || 'View Project PDF ↗'}
                   </a>
                 )}
               </TiltCard>
@@ -63,16 +85,16 @@ export default function Projects() {
 
           <article className="proj-featured" data-reveal>
             <div className="proj-featured-meta">
-              <span className="proj-index">{featured.index}</span>
-              <span className="proj-status">{featured.status}</span>
-              <Tags tags={featured.tags} />
+              <span className="proj-index">{featuredApplied.index}</span>
+              <span className="proj-status">{featuredApplied.status}</span>
+              <Tags tags={featuredApplied.tags} />
             </div>
             <div className="proj-featured-body">
-              <h3 className="proj-featured-title">{featured.title}</h3>
-              <p className="proj-featured-desc">{featured.description}</p>
-              {featured.link && (
-                <a className="proj-link" href={featured.link} target="_blank" rel="noreferrer">
-                  View on GitHub ↗
+              <h3 className="proj-featured-title">{featuredApplied.title}</h3>
+              <p className="proj-featured-desc">{featuredApplied.description}</p>
+              {featuredApplied.link && (
+                <a className="proj-link" href={featuredApplied.link} target="_blank" rel="noreferrer">
+                  {featuredApplied.linkLabel || 'View on GitHub ↗'}
                 </a>
               )}
               <span className="proj-line" />
