@@ -171,26 +171,32 @@ export const academicProjects = [
     description:
       'This research addresses the growing security threat of replay attacks in IoT-based smart car systems, where attackers intercept and retransmit valid messages to gain unauthorized access — a threat traditional detection struggles to counter. Existing nonce-based and counter-based defenses each carry limitations around memory overhead and synchronization, so the study proposes a hybrid solution combining both. It is evaluated in a simulated smart-vehicle environment across replay detection rate, latency and attack success rate, aiming to demonstrate a more robust, resource-efficient mitigation framework for automotive IoT security.',
     tags: ['Cyber Security', 'Network Security', 'Automotive IoT', 'Hybrid Defenses', 'Lightweight Cryptography'],
+    link: '/Projects/Replay%20Attack%20Prevention%20in%20Smart%20Car%20IoT.pdf',
+    linkLabel: 'Read Research Paper (PDF) ↗',
   },
   {
     index: '02',
-    title: 'Intelligent Aquaponics',
+    title: 'Intelligent Aqua Farms',
     status: 'IoT System · 2017–2019',
     blurb:
       'A self-regulating IoT system merging aquaculture and hydroponics, monitored from anywhere.',
     description:
       'A symbiotic system merging aquaculture with hydroponics: nitrifying bacteria break fish waste into plant nutrients while water recirculates between tanks and beds. Relay-controlled pumps and sensors track humidity, water level and temperature, automating fish feeding and climate control. Backup air pumps and a master kill-relay guard against power failures, while a web application stores and visualises data for real-time monitoring from browsers and Android — cutting the manpower aquaponics usually demands.',
     tags: ['IoT', 'Android', 'Web App', 'Sensors', 'Automation'],
+    link: '/Projects/INTELLIGENT%20AQUA%20FARMS.pdf',
+    linkLabel: 'View Project Report (PDF) ↗',
   },
   {
     index: '03',
-    title: 'Wireless Audio Transmitter (FM)',
+    title: 'Wireless Hearing Assistance',
     status: 'Hardware / Electronics · 2016–2017',
     blurb:
       'A compact FM transmitter explored as a discreet, low-cost wireless hearing aid.',
     description:
       'A compact device that transmits FM waves, amplifying and modulating audio via a BC547 transistor and supporting components — a 15-metre range on a single 9V battery. Tuning is done from a phone or by adjusting the capacitor while monitoring radio output. Beyond broadcasting, the project explores assistive technology, serving as a discreet wireless hearing aid and a low-cost solution for people with hearing impairments.',
     tags: ['Electronics', 'Signal Processing', 'Hardware', 'Assistive Tech'],
+    link: '/Projects/WIRELESS%20HEARING%20ASSISTANCE.pdf',
+    linkLabel: 'View Project Documentation (PDF) ↗',
   },
 ]
 
