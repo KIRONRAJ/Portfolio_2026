@@ -111,6 +111,18 @@ export const certifications = [
 
 export const experience = [
   {
+    role: 'Delivery Driver (Part-time)',
+    org: "Domino's Pizza",
+    place: 'Upper Hutt, NZ',
+    period: '2026.11 — Present',
+    current: true,
+    points: [
+      "Deliver customer orders across Upper Hutt in my own vehicle, working to the store's under-15-minute out-the-door target.",
+      'Greet customers, take orders, handle cash and resolve queries in store.',
+      'Help the store team with food preparation and cleaning between deliveries.',
+    ],
+  },
+  {
     role: 'Production Labourer',
     org: 'Tuatara Brewery',
     place: 'Brewtown, Upper Hutt, NZ',
