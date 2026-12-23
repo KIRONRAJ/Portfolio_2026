@@ -87,9 +87,9 @@ function figure(id) {
   };
   const aim = (on) => { const o = { a: on ? 0 : 1 }; return done(gsap.to(o, { a: on ? 1 : 0, duration: .24, onUpdate() { turn('armF', 62 * o.a); turn('foreF', 34 * o.a); } })); };
   // Down on the knees, one arm out after the car, in tears. The sobbing itself is in style.css.
-  const cry = (on) => {
+  const cry = (on, sec = on ? .5 : .01) => {
     n.classList.toggle('cry', on); window.face(n, on ? 'sleep' : 'left'); const o = { a: on ? 0 : 1 };
-    return done(gsap.to(o, { a: on ? 1 : 0, duration: on ? .5 : .01, ease: 'power2.in', onUpdate() { const { a } = o; turn('legF', 3 + 9 * a); turn('legB', -4 + 6 * a); turn('shinF', -118 * a); turn('shinB', -112 * a); turn('armF', 66 * a); turn('foreF', 16 * a); turn('armB', 20 * a); turn('foreB', 24 * a); man.setAttribute('transform', `translate(${face < 0 ? 120 : 0} ${(42 * a).toFixed(1)}) scale(${face} 1)`); } }));
+    return done(gsap.to(o, { a: on ? 1 : 0, duration: sec, ease: 'power2.in', onUpdate() { const { a } = o; turn('legF', 3 + 9 * a); turn('legB', -4 + 6 * a); turn('shinF', -118 * a); turn('shinB', -112 * a); turn('armF', 66 * a); turn('foreF', 16 * a); turn('armB', 20 * a); turn('foreB', 24 * a); man.setAttribute('transform', `translate(${face < 0 ? 120 : 0} ${(42 * a).toFixed(1)}) scale(${face} 1)`); } }));
   };
   const show = (on) => gsap.set(n, { autoAlpha: on ? 1 : 0 });
   gsap.set(n, { transformOrigin: '50% 100%', autoAlpha: 0 });
@@ -103,7 +103,8 @@ const spin = () => { const a = (X(auto) / (33 * u())) * 57.3; auto.querySelector
 const tag = (t) => ($('tag').textContent = t), vtag = (t, c = '') => { $('vtag').textContent = t; $('vtag').className = 'tag ' + c; };
 const look2 = (c) => { auto.className = 'car'; void auto.offsetWidth; auto.className = 'car ' + c; if (c.startsWith('open')) Snd('unlock', road); else if (c === 'flash') Snd('lock', road); };
 const seat = (who) => { $('driver').style.display = who ? '' : 'none'; $('driver').setAttribute('class', who || ''); };
-const motor = (sec, leaving) => calm || Snd('engine', road, sec / gsap.globalTimeline.timeScale(), leaving);
+const CRANK = .6; // seconds of starter motor before the car moves
+const motor = (sec, leaving) => calm || gsap.globalTimeline.timeScale() > 1 || Snd('engine', road, sec, leaving ? CRANK : 0); // no engine while skipping ahead
 const away = new Set(); // vehicles parked out of sight
 const driveIn = (sec, who = 'you') => {
   away.delete(auto); seat(who); look2(''); tag('Parking'); gsap.set('#beam', { opacity: .28 }); motor(sec);
@@ -111,7 +112,7 @@ const driveIn = (sec, who = 'you') => {
     .to('#shell', { rotation: -1.3, svgOrigin: '262 170', duration: .28, yoyo: true, repeat: 1, ease: 'sine.inOut' }, sec * .62).to('#beam', { opacity: 0, duration: .3 }, sec * .9));
 };
 // The driveway opens onto the road on the right, so the car reverses out.
-const driveOff = async (sec = 2) => { look2('rev'); gsap.set('#beam', { opacity: .28 }); motor(sec, true); await done(gsap.to(auto, { x: () => offR(), duration: sec, ease: 'power2.in', onUpdate: spin })); gsap.set('#beam', { opacity: 0 }); away.add(auto); };
+const driveOff = async (sec = 2) => { look2('rev'); gsap.set('#beam', { opacity: .28 }); motor(sec, true); await wait(CRANK); await done(gsap.to(auto, { x: () => offR(), duration: sec, ease: 'power2.in', onUpdate: spin })); gsap.set('#beam', { opacity: 0 }); away.add(auto); };
 const turn = (f) => done(gsap.to('#van>svg', { scaleX: f, duration: .4, ease: 'power2.inOut' }));
 const vanOff = async () => { vtag('Leaving'); await turn(-1); await done(gsap.to(van, { x: () => offR(van), duration: 1.5, ease: 'power2.in' })); away.add(van); };
 const vanBack = async () => { if (!away.has(van)) return; away.delete(van); gsap.set('#van>svg', { scaleX: 1 }); await done(gsap.fromTo(van, { x: () => offR(van) }, { x: 0, duration: 1.9, ease: 'power2.out' })); };
@@ -234,7 +235,8 @@ const runOut = async () => {
 const refused = async () => {
   await crossing(); memory(tape.n); slot('o-air', 1).className = 'on bad'; look2('no flash'); tag('Refused');
   tell('The same trick fails', `The copy is perfect, but ${tape.n} is already crossed off. The doors stay shut.`);
-  await wait(1.1); await thief.aim(false); thief.look(-1); await wait(.35); await thief.walk(atVan(), 260); thief.show(false); $('vman').style.display = ''; await slide(false);
+  await wait(1.1); await thief.aim(false); await thief.cry(true); await wait(2.8); await thief.cry(false, .4); thief.n.classList.add('weep');
+  thief.look(-1); await wait(.35); await thief.walk(atVan(), 260); thief.show(false); thief.n.classList.remove('weep'); $('vman').style.display = ''; await slide(false);
   look2(''); tag('Locked'); await vanOff();
 };
 // Back to the first morning: car locked in the driveway, you indoors, van across the road.

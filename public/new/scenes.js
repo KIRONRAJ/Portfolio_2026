@@ -30,6 +30,13 @@ const typing = (r, o) => () => { const t = gsap.ticker.time * 17; type(r, Math.s
 // Walk from x a to x b; feet follow the distance covered.
 const walk = (tl, r, a, b, sec, at, s, after) => { const o = { x: a }, dir = b > a ? -1 : 1; tl.to(o, { x: b, duration: sec, ease: 'none', onUpdate() { const p = this.progress(), k = Math.min(1, (1 - p) * 8, p * 8 + .2), ph = Math.abs(o.x - a) / (30 * s); r.legs(Math.sin(ph) * k, Math.cos(ph) * k); r.n.setAttribute('transform', `${T(o.x.toFixed(1), r.y - Math.abs(Math.sin(ph)) * 2)} scale(${dir * s} ${s}) translate(-60 -210)`); after?.(o.x, ph, k, dir); } }, at); };
 
+/* ================= hats ================= */
+// Drawn over the 'left' face, which is turned three-quarters, so the brim comes over the face.
+const K = 'stroke="#1d1411" stroke-width="2.600" stroke-linejoin="round"', CR='M16.500 29C12 3 32-12.500 60-12.500 89-12.500 104.500 6 101.500 33 92 38 78 38.500 64 36.500 47 34 31 31.500 16.500 29z', BR='M59 35.800C45 33.600 31 31.300 16.500 28 5 28.500-5 32.500-4.500 38-3.500 40.300 5 39.500 14 39 30 38.300 48 40.500 59 35.800z';
+const CAP = `<g transform="translate(1.500 -3)"><path d="M22 37C36 38 50 39 62 35.500L63 40.500C52 44.500 34 42.500 22.500 42.500z" fill="#1d1411" opacity=".3"/><path d="${CR}" fill="#3b4046" ${K}/><path d="${CR}" fill="url(#vol)"/><path d="M58-12.500C40-6 31 10 32 31.300M62-12.500C82-4 88 14 85 37.700" fill="none" stroke="#1d1411" stroke-width="1.500" opacity=".5"/><path d="M19 25.800C34 28.800 48 31 64 33.300 78 35 91 34.800 101 30.300" fill="none" stroke="#6b737b" stroke-width="1.200" stroke-dasharray="3 2.400"/><ellipse cx="60" cy="-13" rx="5" ry="2.400" fill="#4a5057" stroke="#1d1411" stroke-width="2"/><path d="${BR}" fill="#23272b" ${K}/><path d="M50 36.600C36 35 22 32.500 10 32.800 4 33.300 1 35-1 36.600" fill="none" stroke="#6b737b" stroke-width="1.300" stroke-linecap="round" opacity=".8"/></g>`;
+const NT = 'M19 33C8 27 9 12 17 6 17-5 30-12 39-11 46-19 62-19 69-14 80-17 92-9 94-1 104 5 107 20 102 30 104 35 103 39 100 42 88 40 76 38 62 34.500 46 31 32 31 19 33z', BD='M17.500 33.200C17 30.500 18 29 20 28.500 34 26.500 48 27 63 30.300 77 33.600 90 36 101 37.300 103.500 38.500 103 42.500 100.500 43.200 88 42 76 39.800 62 36.400 47 33 33 33 20 35.700 18.500 35.700 17.800 34.800 17.500 33.200z';
+const NET = `<g transform="translate(0 .8) scale(1 .92)"><path d="${NT}" fill="#d6edf4" ${K}/><path d="${NT}" fill="url(#vol)"/><path d="M27 26C25 16 27 8 32 3M39 25.500C38 12 41 2 47-5M52 26.500C53 12 56 2 60-6M66 30C70 17 71 6 70-3M79 33C86 22 87 12 84 4M91 35C97 28 98 20 96 12" fill="none" stroke="#8fc3d4" stroke-width="2" stroke-linecap="round"/><path d="${BD}" fill="#b9dde8" stroke="#1d1411" stroke-width="2" stroke-linejoin="round"/><path d="M25 29.500l.5 4M32 28.800l.3 3.800M39 28.600v3.900M46 29v4M53 30l-.3 4M60 31.300l-.4 4M67 33l-.6 4M92 37.500l-.4 3.900" stroke="#6fa9bc" stroke-width="1.600" stroke-linecap="round"/></g><path d="M82 42C88 20 84-6 64-17" fill="none" stroke="#1d1411" stroke-width="8.500" stroke-linecap="round"/><path d="M82 42C88 20 84-6 64-17" fill="none" stroke="#39464c" stroke-width="4.500" stroke-linecap="round"/><rect x="71.500" y="38" width="19.500" height="25" rx="8.500" fill="#ffd45e" ${K}/><rect x="71.500" y="38" width="19.500" height="25" rx="8.500" fill="url(#vol)"/><path d="M77 45v11" stroke="#fff" stroke-width="2.400" stroke-linecap="round" opacity=".7"/>`;
+
 /* ================= job scenes ================= */
 const SCENES = {};
 const blink = (n, seed) => Array.from({ length: n }, (_, i) => `style="animation-delay:-${((i * 37 + seed * 13) % 20) / 10}s"`);
@@ -154,7 +161,7 @@ SCENES.pizza = {
     cus.turn('armF', 40); cus.turn('foreF', 50); cus.turn('armB', 40); cus.turn('foreB', 50);
     const BOX = (id) => `<g id="${id}">${R(0, 86, 56, 29, '#1d1411', 2, 'stroke="#1d1411" stroke-width="4"')}${R(0, 100, 56, 9, '#0b5fa5', 2)}${R(0, 109, 56, 6, '#d8321f', 2)}${R(0, 86, 56, 9, '#0b5fa5', 2)}${R(0, 94, 56, 6, '#d8321f', 2)}<g class="steam">${L('M14 80q-5-7 0-13t0-12M29 80q-5-7 0-13t0-12M44 80q-5-7 0-13t0-12', '#fff', 3)}</g></g>`;
     const me = dress('pz-man', ['#3b4046', '#23272b', '#33383d', '#23272b', '#2b2f34', '#1b1e22', 'var(--sk)', 'var(--sk2)'], '--sh:#3b4046;--sh2:#23272b;--ac:#3b4046;--so:#8d979b'); me.y = 366; me.shirt('#4a5057'); me.drop('.rib');
-    me.add('head', P('M15 34C11 8 32-9 60-9 89-8 103 12 99 38 77 26 42 25 15 34z', '#3b4046', 'stroke="#1d1411" stroke-width="2.600" stroke-linejoin="round"') + P('M15 34C11 8 32-9 60-9 89-8 103 12 99 38 77 26 42 25 15 34z', 'url(#vol)') + L('M60-9C50 0 46 14 47 27', '#1d1411', 1.6, 'opacity=".4"') + P('M20 31C8 28-3 31-9 38 6 44 26 41 44 33 36 29 28 29 20 31z', '#23272b', 'stroke="#1d1411" stroke-width="2.600" stroke-linejoin="round"'));
+    me.add('head', CAP);
     me.add('man', BOX('pz-box')); cus.add('man', BOX('pz-got')); gsap.set('#pz-got', { autoAlpha: 0 });
     const carry = (on) => { me.turn('armF', on ? 34 : 0); me.turn('foreF', on ? 58 : 8); me.turn('armB', on ? 30 : 0); me.turn('foreB', on ? 60 : 8); };
     const wheels = () => { const a = gsap.getProperty('#pz-car', 'x') * -2.4; document.querySelectorAll('#pz-car .sp').forEach((w, i) => w.setAttribute('transform', `rotate(${a.toFixed(0)} ${i ? 408 : 118} 150)`)); };
@@ -184,7 +191,7 @@ SCENES.cans = {
     + `<g id="cn-box"><g id="cn-in"></g>${P('M566 330h70v56h-70z', '#c98f4e')}${P('M566 330h70v9h-70z', '#a87238')}${R(586, 352, 30, 14, '#a87238', 2)}</g>`,
   play: () => {
     const me = dress('cn-man', ['#34516e', '#223850', '#ff8a1f', '#d96c0c', '#2f4a66', '#223850', '#34516e', '#223850']);
-    me.shirt('#34516e'); me.add('head', P('M14 36C8 8 31-10 60-10 94-10 109 14 104 42 102 56 97 64 92 65 88 60 90 50 87 42 64 27 38 26 14 36z', '#cfeaf3', 'stroke="#1d1411" stroke-width="2.600" stroke-linejoin="round"') + L('M30 12q8 6 6 16M48-2q8 12 4 26M68-4q4 14 0 28M86 6q0 14-4 24', '#8fc3d4', 2) + L('M15 34.500C38 24 64 25 87 40', '#8fc3d4', 3.5) + '<rect x="72.500" y="37" width="17" height="26" rx="8" fill="#ffd45e" stroke="#1d1411" stroke-width="2.600"/>');
+    me.shirt('#34516e'); me.add('head', NET);
     me.over(['#1d1411', 8.5, '#f4f7d0', 5.5].reduce((o, c, i, a) => (i % 2 ? o : o + L('M40.500 108q20.500 6 42 0M46 88l1 20M76 88l1.500 20', c, a[i + 1])), ''));
     const PIT = 84, X0 = 20, TOP = 290, LAB = ['#0d6670', '#d8321f', '#e8a33a'], N = 7, BAD = 3;
     const can = (id, i) => `<g id="${id}">${R(-14, -48, 28, 48, '#dfe7e6', 5)}${R(-11, -51, 22, 5, '#b4c2c1', 2)}${i < 0 ? L('M-8-34l6 9-5 8', '#9aabaa', 2.5) : R(-14, -38, 28, 25, LAB[i % 3]) + P('M-14-13l9-13 6 7 5-9 8 15z', '#fff', 'opacity=".85"')}${R(-14, -48, 7, 48, '#fff', 4, 'opacity=".35"')}</g>`;
@@ -216,15 +223,12 @@ SCENES.cans = {
 };
 
 /* put the scenes in, and only run the ones on screen */
-const running = new Set(); let paused = false;
 const watch = (node, tl, still) => {
   if (calm) { tl.pause().time(still); return; }
   tl.pause(0);
-  new IntersectionObserver(([e]) => { e.isIntersecting ? running.add(tl) : running.delete(tl); tl.paused(paused || !e.isIntersecting); node.classList.toggle('off', paused || !e.isIntersecting); }, { rootMargin: '40px' }).observe(node);
+  new IntersectionObserver(([e]) => { tl.paused(!e.isIntersecting); node.classList.toggle('off', !e.isIntersecting); }, { rootMargin: '40px' }).observe(node);
 };
 document.querySelectorAll('.sc').forEach((n) => soon(() => { const s = SCENES[n.dataset.s]; n.innerHTML = `<svg viewBox="0 0 640 400" role="img" aria-label="${s.label}">${s.svg()}</svg>`; watch(n, ...s.play()); }));
-$('still').hidden = calm;
-$('still').onclick = () => { paused = !paused; $('still').textContent = paused ? 'Play the pictures' : 'Pause the pictures'; running.forEach((t) => t.paused(paused)); document.querySelectorAll('.sc').forEach((n) => n.classList.toggle('off', paused)); };
 
 // Words must stay readable, so a narrow screen shows part of a wide scene and the view follows the story.
 const follow = (box, X, W, H) => {
@@ -330,8 +334,8 @@ soon(() => {
   const mark = (n, x, y, s, more = '') => `<g transform="${T(x, y)} scale(${s})" ${more}>${logo(n)}</g>`;
 
   const eye = (x) => C(x, -157, 7.5, '#8ff0d0', 'class="ey"');
-  // An agent: a small robot whose one job is to text me, so the Telegram mark is on its chest.
-  const bot = (k, x, c, d) => `<g transform="${T(x, 372)} scale(.86)">${R(-42, 0, 84, 8, '#03141a', 4, 'opacity=".5"')}${[-25, 25].map((x) => C(x, -11, 13, '#061c24') + C(x, -11, 4.5, '#8fb9b8')).join('')}${R(-42, -36, 84, 18, d, 9)}<g id="nt-u${k}">${L('M-34-88l-15 24', d, 11)}${R(-37, -104, 74, 72, c, 14)}<g color="#fff">${mark('telegram', -21, -89, 1.75, 'fill="currentColor"')}</g>${R(-9, -114, 18, 12, d)}${L('M0-196v-15', '#8fb9b8', 4)}${C(0, -214, 6, '#ffe07a', 'class="tw"')}${R(-55, -166, 12, 28, '#ffe07a', 5)}${R(43, -166, 12, 28, '#ffe07a', 5)}${R(-47, -198, 94, 88, '#dfeae6', 22)}${R(-36, -183, 72, 56, '#0c2529', 14)}${eye(-15)}${eye(15)}${L('M-9-141q9 7 18 0', '#8ff0d0', 3.5)}<g id="nt-r${k}">${L('M34-88l26 12', d, 11)}${L('M60-76l13-9M60-76l14 6', '#ffe07a', 6)}</g></g></g>`;
+  // An agent: a small robot whose one job is to text me. sign is the badge on its chest.
+  const bot = (k, x, c, d, sign) => `<g transform="${T(x, 372)} scale(.86)">${R(-42, 0, 84, 8, '#03141a', 4, 'opacity=".5"')}${[-25, 25].map((x) => C(x, -11, 13, '#061c24') + C(x, -11, 4.5, '#8fb9b8')).join('')}${R(-42, -36, 84, 18, d, 9)}<g id="nt-u${k}">${L('M-34-88l-15 24', d, 11)}${R(-37, -104, 74, 72, c, 14)}${sign}${R(-9, -114, 18, 12, d)}${L('M0-196v-15', '#8fb9b8', 4)}${C(0, -214, 6, '#ffe07a', 'class="tw"')}${R(-55, -166, 12, 28, '#ffe07a', 5)}${R(43, -166, 12, 28, '#ffe07a', 5)}${R(-47, -198, 94, 88, '#dfeae6', 22)}${R(-36, -183, 72, 56, '#0c2529', 14)}${eye(-15)}${eye(15)}${L('M-9-141q9 7 18 0', '#8ff0d0', 3.5)}<g id="nt-r${k}">${L('M34-88l26 12', d, 11)}${L('M60-76l13-9M60-76l14 6', '#ffe07a', 6)}</g></g></g>`;
 
   const draw = () => R(0, 0, W, H, '#17434f', 0, 'id="nt-w"') + R(0, 338, W, 62, '#0a2730') + R(0, 332, W, 8, '#0f3641')
     // window over the bed
@@ -353,7 +357,7 @@ soon(() => {
     + R(1254, 278, 60, 72, '#8a5a32', 4) + R(1250, 272, 68, 10, '#a86b3c', 3) + C(1284, 306, 4, '#fff6df')
     + `<g id="nt-ph">${R(1265, 200, 38, 72, '#04090b', 7)}${R(1269, 206, 30, 60, '#153c47', 4, 'id="nt-sc"')}<g id="nt-tg" opacity="0" color="#26a5e4">${C(1284, 236, 12, '#fff')}${mark('telegram', 1272, 224, 1, 'fill="currentColor"')}</g></g>`
     + `<g id="nt-b">${R(1130, 130, 182, 48, '#fff', 10)}${P('M1270 176h28l-12 16z', '#fff')}<g color="#26a5e4">${mark('telegram', 1139, 139, 1.25, 'fill="currentColor"')}</g>${TX(1178, 160, '')}</g>`
-    + bot(1, 790, '#1b848b', '#0a4a53') + bot(2, 890, '#d8321f', '#8f1c0f')
+    + bot(1, 790, '#1f6fc4', '#12427a', `<circle cy="-68" r="20" fill="#fff"/><g color="#12427a">${mark('hermes', -16, -84.500, 1.340, 'fill="currentColor"')}</g>`) + bot(2, 890, '#d8321f', '#8f1c0f', `<g color="#fff">${mark('telegram', -21, -89, 1.750, 'fill="currentColor"')}</g>`)
     + card('nt-a') + card('nt-d') + plane('nt-p1') + plane('nt-p2') + plane('nt-p3');
 
   function run() {

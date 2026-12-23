@@ -55,8 +55,11 @@ gsap.matchMedia().add({ wide: '(min-width: 761px) and (prefers-reduced-motion: n
     .fromTo('#n-top', { xPercent: 0, y: 0, scale: 1, rotation: 0 }, { xPercent: 70, y: () => -H() * .35, scale: 1.9, rotation: 10, duration: .8 }, 0)
     .fromTo('#intro', { y: 0, opacity: 1 }, { y: () => H() * .2, opacity: 0, duration: .5 }, 0)
     .fromTo('#farroad', { y: -70 }, { y: 0 }, 0).fromTo('#bush', { y: -34 }, { y: 0 }, 0).fromTo('.van', { y: -46 * m }, { y: 0 }, 0)
-    .fromTo('.title', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .1 }, .9)
+    .fromTo('.title', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .08 }, .83)
     .fromTo('#down', { autoAlpha: 1 }, { autoAlpha: 0, duration: .2 }, 0);
+  // Past that, the heading waits under the header and fades, so it is never cut in half.
+  gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#road', start: () => `top+=${$('car-h').offsetTop - 12} 56px`, end: '+=130', scrub: true, invalidateOnRefresh: true } })
+    .fromTo('#car-h', { y: 0 }, { y: 130, duration: 130 }, 0).fromTo('#car-h', { opacity: 1 }, { opacity: 0, duration: 75 }, 55);
   ScrollTrigger.create({ trigger: '#car', start: 'top 45%', once: true, onEnter: Road.arrive });
 
   // The layers also lean with the mouse.

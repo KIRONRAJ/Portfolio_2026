@@ -11,34 +11,57 @@ const PHONE = ['+64 22', '131', '9495'].join(' '); // put together here so numbe
 const copy = async (text) => { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } };
 
 /* ---------- sound ---------- */
-// Off until the visitor turns it on. Every sound is made here, so there are no files to load. The numbers are set so the loudest moment reaches 40% for the locks and 20% for the engine, horn and printer.
+// On at half volume, but browsers keep every page silent until the first click, tap or key press. Every sound is made here, so there are no files to load.
 {
-  let ctx, out, noise, engine, on = false;
+  const VOLUME = .5, KEEP = 'kr-sound'; // KEEP: a visitor who turns it off stays off next time
+  let ctx, out, noise, engine, on = true;
+  try { on = localStorage.getItem(KEEP) !== 'off'; } catch { /* storage blocked: stay on */ }
   const env = (v, at, len, fade = .012) => { const g = ctx.createGain(), t = ctx.currentTime + at; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + fade); g.gain.setValueAtTime(v, t + Math.max(fade, len - fade)); g.gain.linearRampToValueAtTime(0, t + len); g.connect(out); return g; };
-  const filter = (type, f, to) => { const n = ctx.createBiquadFilter(); n.type = type; n.frequency.value = f; n.connect(to); return n; };
+  const filter = (type, f, to, gain = 0) => { const n = ctx.createBiquadFilter(); n.type = type; n.frequency.value = f; n.gain.value = gain; n.connect(to); return n; };
   const tone = (type, f, at, len, to, end = f) => { const o = ctx.createOscillator(), t = ctx.currentTime + at; o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(end, t + len); o.connect(to); o.start(t); o.stop(t + len + .05); };
   const hiss = (at, len, to) => { const n = ctx.createBufferSource(); n.buffer = noise; n.connect(to); n.start(ctx.currentTime + at, Math.random()); n.stop(ctx.currentTime + at + len + .05); };
-  const beep = (at, len) => tone('triangle', 2350, at, len, env(.4, at, len, .006));
-  const bolts = (at) => { hiss(at, .05, filter('lowpass', 900, env(.2, at, .05, .003))); tone('sine', 150, at, .09, env(.25, at, .09, .004), 60); }; // the door locks moving
+  const chirp = (at) => tone('triangle', 2100, at, .06, env(.36, at, .06, .005), 2900);
+  const bolts = (at, k) => { hiss(at, .05, filter('lowpass', 700 + 900 * (1 - k), env(.26 * k, at, .05, .003))); tone('sine', 190 - 80 * k, at, .12, env(.3 * k, at, .12, .004), 48); }; // the door locks moving, k is how heavy
+  const mix = (a, b, x) => a + (b - a) * Math.min(1, Math.max(0, x));
+  // A four cylinder engine, one firing at a time: each is a thump and a puff of exhaust, and no two cylinders are quite equal. crank is how long the starter turns first, 0 when the car is arriving.
+  const motor = (sec, crank) => {
+    const sr = ctx.sampleRate, len = crank + sec + .5, buf = ctx.createBuffer(1, sr * len, sr), d = buf.getChannelData(0);
+    let beat = 0, since = 9, hit = 0, k = 0, low = 0;
+    for (let i = 0; i < d.length; i++) {
+      const t = i / sr, run = t - crank, u = run / sec, r = Math.random() * 2 - 1; low += (r - low) * .06; since += 1 / sr;
+      if (run < 0) { const turn = .5 + .5 * Math.sin(t * 2 * Math.PI * 8.5); d[i] = Math.min(1, t * 20) * (.25 + .75 * turn) * (.16 * ((t * 172) % 1 - .5) + .1 * ((t * 431) % 1 - .5) + low * .5); continue; }
+      const rpm = !crank ? mix(1900, 850, u * 1.25) : run < .3 ? mix(1500, 1050, run / .3) : u < .62 ? mix(1050, 2700, (u - .1) / .52) : u < .7 ? mix(2700, 1750, (u - .62) / .08) : mix(1750, 2500, (u - .7) / .3);
+      if ((beat += rpm / 30 / sr) >= 1) { beat += Math.random() * .05 - 1.025; since = 0; hit = [1, .8, .93, .74][k++ % 4] * (.9 + Math.random() * .2); }
+      const push = crank && run > .3 ? .8 + .2 * u : .7, far = crank ? mix(1, .25, (u - .45) / .55) : mix(.45, 1, u * 1.6), stop = 1 - mix(0, 1, (run - sec - (crank ? 0 : .2)) / .25);
+      d[i] = far * stop * (push * hit * (Math.exp(-since * 170) * Math.cos(since * 700) + r * .42 * Math.exp(-since * 190)) + low * .22 * (rpm / 2700));
+    }
+    return buf;
+  };
   const KIT = {
-    unlock: () => { beep(0, .07); bolts(.08); beep(.18, .07); },
-    lock: () => { beep(0, .11); bolts(.12); },
-    engine: (sec, leaving) => {
-      const g = ctx.createGain(), t = ctx.currentTime, low = filter('lowpass', 620, g), end = t + sec + .35; g.connect(out); engine = g;
-      g.gain.setValueAtTime(leaving ? .043 : .007, t); g.gain.linearRampToValueAtTime(.072, t + sec * .45); g.gain.linearRampToValueAtTime(leaving ? .007 : .036, t + sec); g.gain.linearRampToValueAtTime(0, end);
-      for (const [type, k] of [['sawtooth', 1], ['sawtooth', 1.02], ['square', .5]]) tone(type, (leaving ? 62 : 118) * k, 0, sec + .35, low, (leaving ? 128 : 48) * k);
+    unlock: () => { chirp(0); chirp(.13); bolts(.2, .45); }, // two quick chirps going up, then a light click
+    lock: () => { bolts(0, 1); const g = filter('lowpass', 1500, env(.17, .17, .13, .008)); tone('square', 415, .17, .13, g); tone('square', 494, .17, .13, g); }, // a heavy clunk, then one short toot of the horn
+    engine: (sec, crank) => {
+      const g = ctx.createGain(), n = ctx.createBufferSource(); g.gain.value = .09; g.connect(out); engine = g; n.buffer = motor(sec, crank);
+      n.connect(filter('highpass', 70, filter('peaking', 340, filter('peaking', 760, filter('lowpass', 1700, g), 7), 8))); n.start(); // the bumps are what small speakers can play
     },
-    hush: () => engine?.gain.cancelScheduledValues(0).setTargetAtTime(0, ctx.currentTime, .05),
+    hush: () => engine?.gain.setTargetAtTime(0, ctx.currentTime, .05),
     horn: () => { const g = filter('lowpass', 520, env(.095, 0, 1.7, .12)); tone('sawtooth', 98, 0, 1.7, g); tone('sawtooth', 123.5, 0, 1.7, g); },
     printer: () => { for (let i = 0; i < 8; i++) { hiss(i * .17, .12, filter('bandpass', i % 2 ? 1500 : 2100, env(.2, i * .17, .12, .02))); tone('square', i % 2 ? 210 : 260, i * .17, .12, env(.02, i * .17, .12)); } },
   };
-  const seen = (n) => { const b = n.getBoundingClientRect(); return b.bottom > 60 && b.top < innerHeight; };
-  window.Snd = (name, where, ...a) => { if (on && !document.hidden && seen(where)) KIT[name](...a); };
-  $('ear').onclick = () => {
-    on = !on; $('ear').setAttribute('aria-pressed', on); $('ear').title = on ? 'Sound is on' : 'Sound is off';
-    if (!ctx) { ctx = new (window.AudioContext || webkitAudioContext)(); out = ctx.createGain(); out.connect(ctx.destination); noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
-    ctx.resume(); out.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, .02); if (on) KIT[scrollY < innerHeight * .6 ? 'horn' : 'unlock']();
+  const wake = () => {
+    if (!on) return;
+    if (!ctx) { ctx = new (window.AudioContext || webkitAudioContext)(); out = ctx.createGain(); out.gain.value = VOLUME; out.connect(ctx.destination); noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    if (ctx.state !== 'running') ctx.resume();
   };
+  for (const e of ['pointerup', 'keydown', 'click']) addEventListener(e, wake, true);
+  const seen = (n) => { const b = n.getBoundingClientRect(); return b.bottom > 60 && b.top < innerHeight; };
+  window.Snd = (name, where, ...a) => { if (on && ctx?.state === 'running' && !document.hidden && seen(where)) KIT[name](...a); };
+  const show = () => { $('ear').setAttribute('aria-pressed', on); $('ear').title = on ? 'Sound is on' : 'Sound is off'; };
+  $('ear').onclick = () => {
+    on = !on; show(); try { localStorage.setItem(KEEP, on ? 'on' : 'off'); } catch { /* not remembered */ }
+    wake(); out?.gain.setTargetAtTime(on ? VOLUME : 0, ctx.currentTime, .02); if (on) KIT[scrollY < innerHeight * .6 ? 'horn' : 'unlock']();
+  };
+  show();
   document.querySelector('.ferry').addEventListener('animationiteration', () => Snd('horn', $('intro')));
 }
 
@@ -213,7 +236,7 @@ $('lights').innerHTML = Array.from({ length: 46 }, (_, i) => { const x = (i * 13
     c.beginPath(); c.lineWidth = 2.5; const mid = (h - 56) / 2, amp = mid - 14;
     for (let x = 0; x <= w; x += 2) { const env = .62 + .38 * Math.sin(x / 46 + ph * .7), y = mid + amp * (s * env * Math.sin(x / 9 + ph * 3) + (1 - s) * (Math.random() * 1.5 - .75)); x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke();
   }
-  function sound() { if (!audio) return; const s = signal(), t = audio.ctx.currentTime; audio.noise.gain.setTargetAtTime(on ? (1 - s) * .07 : 0, t, .05); audio.tone.gain.setTargetAtTime(on ? s * .11 : 0, t, .05); }
+  function sound() { if (!audio) return; const s = signal(), t = audio.ctx.currentTime; audio.noise.gain.setTargetAtTime(on ? (1 - s) * .035 : 0, t, .05); audio.tone.gain.setTargetAtTime(on ? s * .055 : 0, t, .05); }
   function change() {
     const s = signal(), d = +$('dist').value, off = STATION - $('mhz').value;
     $('mhz-o').textContent = (+$('mhz').value).toFixed(1); $('dist-o').textContent = d;
@@ -325,7 +348,7 @@ $('lights').innerHTML = Array.from({ length: 46 }, (_, i) => { const x = (i * 13
   $('sv-facts').append(...[...document.querySelectorAll('.stub>div')].map((n) => n.cloneNode(true)));
   const open = () => { box.showModal(); box.scrollTop = 0; window.lenis?.stop(); };
   $('short').onclick = open; box.onclose = () => window.lenis?.start();
-  box.onclick = (e) => e.target === box && box.close(); // a click outside it
+  box.onclick = (e) => { if (e.target === box) box.close(); }; // a click outside it. Never return false here: that cancels the Close button and every link inside
   if (location.hash === '#short') addEventListener('load', open); // so the link can be sent to someone
 }
 
