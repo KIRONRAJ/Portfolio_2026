@@ -53,7 +53,7 @@ const LOCAL = [
 ];
 const KNOW = [
   ['Used on the job', [['Linux servers', 'terminal-2'], ['Windows servers', 'brand-windows'], ['Hardening and patching', 'shield-lock'], ['cPanel and WHM', 'layout-dashboard'], ['VPS and dedicated servers', 'server-2'], ['VLANs', 'network'], ['Network monitoring', 'activity-heartbeat'], ['Load balancing', 'arrows-split-2'], ['DNS', 'world'], ['Huawei GPON', 'router'], ['Ticketing and SLAs', 'ticket'], ['Carrier escalation', 'phone-call'], ['Remote support', 'headset'], ['HTML', 'brand-html5'], ['CSS', 'brand-css3'], ['JavaScript, jQuery, AJAX', 'brand-javascript'], ['Basic SQL', 'database']]],
-  ['Used in my own builds', [['React', 'brand-react'], ['TypeScript', 'brand-typescript'], ['Node and Express', 'brand-nodejs'], ['Python', 'brand-python'], ['Docker and Pi-hole on a Raspberry Pi', 'brand-docker'], ['Telegram bots', 'brand-telegram'], ['Model Context Protocol', 'plug-connected'], ['Basic PowerShell', 'brand-powershell'], ['Arduino, relays and sensors', 'cpu']]],
+  ['Used in my own builds', [['React', 'brand-react'], ['TypeScript', 'brand-typescript'], ['Node and Express', 'brand-nodejs'], ['Python', 'brand-python'], ['Docker and Pi-hole on a Raspberry Pi', 'brand-docker'], ['Telegram bots', 'brand-telegram'], ['AI coding agents', 'robot'], ['Model Context Protocol', 'plug-connected'], ['Basic PowerShell', 'brand-powershell'], ['Arduino, relays and sensors', 'cpu']]],
   ['Studied', [['Cyber security', 'shield-check'], ['Identity and access', 'id'], ['Routing and switching', 'route'], ['AWS architecture', 'cloud'], ['Django', 'brand-django'], ['UX research and Figma', 'brand-figma']]],
 ];
 const EDU = [
@@ -318,7 +318,7 @@ $('lights').innerHTML = Array.from({ length: 46 }, (_, i) => { const x = (i * 13
 
 /* ---------- short version ---------- */
 {
-  const box = $('sv'), want = ['Linux servers', 'Windows servers', 'VLANs', 'Network monitoring', 'Hardening and patching', 'cPanel and WHM', 'Ticketing and SLAs', 'JavaScript, jQuery, AJAX', 'React', 'TypeScript', 'Python'];
+  const box = $('sv'), want = ['Linux servers', 'Windows servers', 'VLANs', 'Network monitoring', 'Hardening and patching', 'cPanel and WHM', 'Ticketing and SLAs', 'JavaScript, jQuery, AJAX', 'React', 'TypeScript', 'Python', 'AI coding agents'];
   $('sv-skills').append(...want.map((t) => [...document.querySelectorAll('#know li')].find((l) => l.textContent.trim() === t).cloneNode(true)));
   $('sv-facts').append(...[...document.querySelectorAll('.stub>div')].map((n) => n.cloneNode(true)));
   const open = () => { box.showModal(); box.scrollTop = 0; window.lenis?.stop(); };

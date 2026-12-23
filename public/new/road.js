@@ -52,25 +52,21 @@ const done = (t) => (calm ? (t.progress(1), Promise.resolve()) : new Promise((r)
 const wait = (s) => done(gsap.delayedCall(s, () => {}));     // on the same clock, so "Skip ahead" speeds it up too
 
 /* The thief is the same figure as you, with a hood and a transmitter. */
+$('owner').querySelector('.man').innerHTML = MAN;
 $('thief').innerHTML = $('owner').innerHTML.replace('id="otag">You', 'id="ttag">Thief');
 {
   const t = $('thief');
-  t.querySelector('.man').style.cssText = '--sk:#20282c;--sk2:#20282c;--sl:#60737c;--sl2:#3b4a51;--bd:#52656e;--bd2:#41525a;--fa:#60737c;--fa2:#3b4a51;--tr:#38464d;--tr2:#29343a;--sh:#8f9b9d;--sh2:#6f7c7f';
-  t.querySelector('.head').innerHTML = '<path d="M42 74C34 44 40 14 62 12c22 0 30 26 22 62-10 8-32 8-42 0z" fill="#60737c"/><path d="M42 74c-5-20-5-40 2-51 0 20 2 38 10 54z" fill="#4c5e67"/><path d="M43 40c2-12 10-17 18-15 6 2 8 10 6 20-2 9-7 16-13 16-7 0-12-9-11-21z" fill="#12181b"/><path d="M44 48c6 4 16 4 22-1-1 9-6 15-12 15-6 0-9-6-10-14z" fill="#d8321f"/><path d="M47 41l6 1.500M58 42.500l5-1.500" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/><path d="M52 78v15M58 79v12" stroke="#2c383e" stroke-width="2" stroke-linecap="round"/>';
-  t.querySelector('.prop').innerHTML = '<rect x="50" y="130" width="24" height="34" rx="4" fill="#12181b"/><rect x="54" y="135" width="16" height="10" rx="1.500" fill="var(--glow)"/><g fill="var(--lemon)"><circle cx="57" cy="153" r="2.200"/><circle cx="67" cy="153" r="2.200"/></g><path d="M62 164v34M54 176h16M56 186h12" stroke="#dfe7e5" stroke-width="3" stroke-linecap="round"/>';
+  t.querySelector('.man').style.cssText = '--sk:#20282c;--sk2:#20282c;--sl:#60737c;--sl2:#3b4a51;--bd:#52656e;--bd2:#41525a;--tr:#38464d;--tr2:#29343a;--sh:#8f9b9d;--sh2:#6f7c7f;--ac:#5d6b70;--co:#2c383e';
+  t.querySelector('.head').innerHTML = THIEF;
+  t.querySelector('.prop').innerHTML = '<rect x="50" y="130" width="24" height="34" rx="4" fill="#26343a" stroke="#1d1411" stroke-width="2.400"/><rect x="54" y="135" width="16" height="10" rx="1.500" fill="var(--glow)"/><g fill="var(--lemon)"><circle cx="57" cy="153" r="2.200"/><circle cx="67" cy="153" r="2.200"/></g><path d="M62 164v34M54 176h16M56 186h12" stroke="#dfe7e5" stroke-width="3" stroke-linecap="round"/>';
   // Heads for the driver's seat.
-  const seatHead = (n, c) => `<g class="${c}" transform="translate(170 41) scale(.46)"><path d="M38 96c1-20 8-28 24-28s24 8 25 28z" fill="${c === 'man' ? 'var(--bd)' : '#52656e'}"/>${n.querySelector('.head').innerHTML}</g>`;
-  $('driver').innerHTML = seatHead($('owner'), 'man') + seatHead(t, 'hood');
+  const seatHead = (n, c, look) => `<g class="${c}" style="${look}" transform="translate(192.500 52) scale(.36)"><path d="M26 92c0-12 12-17 36-17s36 5 36 17z" fill="var(--bd)" stroke="#1d1411" stroke-width="4"/>${n.querySelector('.head').innerHTML}</g>`;
+  $('driver').innerHTML = seatHead($('owner'), 'man', '') + seatHead(t, 'hood', '--sl:#60737c;--bd:#52656e');
 }
 
+$('owner').querySelector('.face').insertAdjacentHTML('beforeend', TEARS);
+
 // Walking: joint angles come from distance covered, so the feet never skate.
-const J = { legF: [59, 118], legB: [61, 118], shinF: [59, 158], shinB: [61, 158], armF: [62, 76], armB: [61, 74], foreF: [62, 103], foreB: [61, 101] };
-window.Rig = (n) => {
-  const part = Object.fromEntries(Object.keys(J).map((k) => [k, n.querySelector('.' + k)]));
-  const turn = (k, a) => part[k].setAttribute('transform', `rotate(${a.toFixed(1)} ${J[k][0]} ${J[k][1]})`);
-  const legs = (s, c) => { turn('legF', 25 * s + 3); turn('legB', -25 * s - 4); turn('shinF', -44 * Math.max(0, c)); turn('shinB', -44 * Math.max(0, -c)); };
-  return { part, turn, legs };
-};
 function figure(id) {
   const n = $(id), man = n.querySelector('.man'), { turn, legs } = Rig(n);
   let face = 1; // 1 faces left, -1 faces right
@@ -90,9 +86,14 @@ function figure(id) {
     return done(gsap.fromTo(n, a, { ...b, duration: dist / (speed * u()), ease: 'none', onUpdate() { const p = this.progress(); size(); pose((p * dist / (46 * u())) * Math.PI / 1.4, Math.min(1, (1 - p) * 6)); } })).then(() => look(face));
   };
   const aim = (on) => { const o = { a: on ? 0 : 1 }; return done(gsap.to(o, { a: on ? 1 : 0, duration: .24, onUpdate() { turn('armF', 62 * o.a); turn('foreF', 34 * o.a); } })); };
+  // Down on the knees, one arm out after the car, in tears. The sobbing itself is in style.css.
+  const cry = (on) => {
+    n.classList.toggle('cry', on); window.face(n, on ? 'sleep' : 'left'); const o = { a: on ? 0 : 1 };
+    return done(gsap.to(o, { a: on ? 1 : 0, duration: on ? .5 : .01, ease: 'power2.in', onUpdate() { const { a } = o; turn('legF', 3 + 9 * a); turn('legB', -4 + 6 * a); turn('shinF', -118 * a); turn('shinB', -112 * a); turn('armF', 66 * a); turn('foreF', 16 * a); turn('armB', 20 * a); turn('foreB', 24 * a); man.setAttribute('transform', `translate(${face < 0 ? 120 : 0} ${(42 * a).toFixed(1)}) scale(${face} 1)`); } }));
+  };
   const show = (on) => gsap.set(n, { autoAlpha: on ? 1 : 0 });
   gsap.set(n, { transformOrigin: '50% 100%', autoAlpha: 0 });
-  return { n, look, walk, aim, show, set: (v) => { gsap.set(n, v); size(); }, hand: () => { const b = n.getBoundingClientRect(), r = road.getBoundingClientRect(); return [b.left - r.left + b.width * (face < 0 ? .92 : .08), b.top - r.top + b.height * .42]; } };
+  return { n, look, walk, aim, cry, show, set: (v) => { gsap.set(n, v); size(); }, hand: () => { const b = n.getBoundingClientRect(), r = road.getBoundingClientRect(); return [b.left - r.left + b.width * (face < 0 ? .92 : .08), b.top - r.top + b.height * .42]; } };
 }
 const you = figure('owner'), thief = figure('thief');
 const doorX = (p) => auto.offsetLeft + 205 * u() - mid(p.n);
@@ -128,7 +129,7 @@ const slide = (open) => done(gsap.to('#vdoor', { x: open ? 62 : 0, duration: .55
 const home = $('house'), spot = (x, up, scale) => ({ x: home.offsetLeft + x * u() - mid(you.n), y: -up * u(), scale }), DOOR = () => spot(251, 148, .53), GATE = () => spot(256, 98, .68);
 const swing = (id, open) => done(gsap.to(id, { scaleX: open ? .16 : 1, svgOrigin: id === '#gate' ? '234 240' : '235 150', duration: .35, ease: 'power2.inOut' }));
 const lights = (on) => home.classList.toggle('lit', on);
-const leaveHouse = async () => { await swing('#hdoor', true); you.set(DOOR()); you.show(true); swing('#gate', true); await you.walk(GATE(), 190); swing('#hdoor', false); await you.walk({ x: 0, y: 0, scale: 1 }, 260); swing('#gate', false); };
+const leaveHouse = async (hurry = 1) => { await swing('#hdoor', true); you.set(DOOR()); you.show(true); swing('#gate', true); await you.walk(GATE(), 190 * hurry); swing('#hdoor', false); await you.walk({ x: 0, y: 0, scale: 1 }, 260 * hurry); swing('#gate', false); };
 const enterHouse = async () => { swing('#gate', true); await you.walk(GATE(), 260); swing('#hdoor', true); await you.walk(DOOR(), 190); swing('#gate', false); you.show(false); await swing('#hdoor', false); lights(true); };
 const atVan = () => ({ x: van.offsetLeft + X(van) + 139 * u() - mid(thief.n), y: -118 * u(), scale: .62 }); // the van's side door, across the road
 
@@ -199,7 +200,7 @@ const leave = async () => {
   await leaveHouse(); you.look(-1); tape = press('UNLOCK'); await you.aim(true); vtag('Recording', 'hot'); await send(you.hand(), tape, 'o-un'); await you.aim(false);
   heard(tape); look2('open flash'); tag('Unlocked'); vtag('Got the unlock', 'hot');
   if (fitted) tell(`${tape.n} is new, so the car opens`, `The press count went up too. The car opens, then crosses ${tape.n} off for good.`);
-  else tell('You drive away. The van keeps a copy', 'The thief cannot read what was said, and does not need to. The same sounds should work again.');
+  else tell('You drive to the shops. The van keeps a copy', 'The thief cannot read what was said, and does not need to. The same sounds should work again.');
   await wait(.4); await getIn(you, 'you'); tag('Driving off'); await driveOff();
 };
 const comeHome = async () => {
@@ -210,7 +211,7 @@ const comeHome = async () => {
   if (fitted) tell('Home again, car locked', 'The van has fresh copies of both signals. The car has crossed off both numbers.');
   else tell('You are inside, and the car is locked', 'The van now has both signals. A lock is no use to a thief. This morning’s unlock is.');
 };
-const day = async () => { await leave(); await wait(.5); await comeHome(); };
+const day = async () => { await leave(); await wait(.8); await comeHome(); };
 
 // The thief crosses the road and plays the unlock. What the car does next depends on whether the check is fitted.
 const crossing = async () => {
@@ -223,7 +224,12 @@ const steal = async () => {
   await crossing(); look2('open flash stolen'); tag('Unlocked');
   tell('It opens for a stranger', 'That sounded just like your key, and this car never asks whether it has heard those words before.');
   await thief.aim(false); await wait(.5); await getIn(thief, 'thief'); slide(false); tag('Stolen'); await wait(.3);
-  await Promise.all([driveOff(1.7), wait(.9).then(vanOff)]);
+  await Promise.all([driveOff(1.7), wait(.9).then(vanOff), runOut()]); await you.cry(true);
+};
+// You hear it go, run out, and there is only the empty driveway.
+const runOut = async () => {
+  await wait(.5); bag(false); window.face($('owner'), 'wow'); await leaveHouse(1.35); you.look(-1);
+  tell('You run out, but the car is gone', 'No alarm went off. As far as the car knows, that was your key.'); await wait(.5);
 };
 const refused = async () => {
   await crossing(); memory(tape.n); slot('o-air', 1).className = 'on bad'; look2('no flash'); tag('Refused');
@@ -233,14 +239,14 @@ const refused = async () => {
 };
 // Back to the first morning: car locked in the driveway, you indoors, van across the road.
 async function morning() {
-  ['o-air', 'o-un', 'o-lock'].forEach(wipe); memory(); night(false); lights(false); you.show(false); thief.show(false); $('vman').style.display = ''; seat('');
+  ['o-air', 'o-un', 'o-lock'].forEach(wipe); memory(); night(false); lights(false); you.show(false); you.cry(false); thief.show(false); $('vman').style.display = ''; seat('');
   await Promise.all([vanBack(), away.has(auto) ? driveIn(1.6, '') : 0]); look2(''); tag('Locked'); vtag('Listening');
 }
 const fit = async () => { fitted = true; used = []; tell('The same day again, with my check fitted', 'The car now keeps a list of the numbers it has used, and the last press count.'); await morning(); look2('flash'); tag('Check fitted'); };
 const again = async () => { fitted = false; used = []; tell(...START); await morning(); };
-const PLAN = [[leave, 'Unlock and drive away'], [comeHome, 'Come home and lock it'], [steal, 'Send in the thief'], [fit, 'Fit my check'], [day, 'Live the day again'], [refused, 'Send in the thief'], [again, 'Start again']];
+const PLAN = [[day, 'Go shopping'], [steal, 'Send in the thief'], [fit, 'Fit my check'], [day, 'Live the day again'], [refused, 'Send in the thief'], [again, 'Start again']];
 
-// One click plays one scene. A click while it plays runs it at four times the speed.
+// One click plays one scene: the first is the whole trip, out to the shops, home, locked and indoors. A click while it plays runs it at four times the speed.
 let arrived = false;
 const go = $('go');
 async function play(scene) {

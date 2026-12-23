@@ -10,15 +10,18 @@ const L = (d, s, w, more = '') => `<path d="${d}" fill="none" stroke="${s}" stro
 const TX = (x, y, t, c = '', more = '') => `<text x="${x}" y="${y}" class="${c}" ${more}>${t}</text>`;
 
 /* ================= the person ================= */
-// The same drawing as in the car story, in different clothes. foot is the drawing's height at the sole: 210 standing, 170 sitting down.
-const MAN = $('owner').querySelector('.man').innerHTML;
+// The drawing in person.js, in different clothes. foot is the drawing's height at the sole: 210 standing, 170 sitting down.
 const person = (id, x, y, s, { flip, foot = 210 } = {}) => `<g id="${id}" transform="${T(x, y)} scale(${flip ? -s : s} ${s}) translate(-60 ${-foot})"><g class="man">${MAN}</g></g>`;
 // c: sleeve, body, trousers, each with its shaded side, then the sleeve colours again if the sleeves are long.
 function dress(id, c, look = '') {
   const n = $(id), keys = ['sl', 'sl2', 'bd', 'bd2', 'tr', 'tr2', 'fa', 'fa2'];
   n.querySelector('.man').style.cssText = keys.map((k, i) => (c[i] ? `--${k}:${c[i]};` : '')).join('') + look;
-  n.querySelectorAll('.bag,.prop').forEach((m) => m.remove());
-  return Object.assign(Rig(n), { n, add: (part, svg) => n.querySelector('.' + part).insertAdjacentHTML('beforeend', svg) });
+  const drop = (s) => n.querySelectorAll(s).forEach((m) => m.remove()), add = (part, svg) => [...n.querySelectorAll('.' + part)].pop().insertAdjacentHTML('beforeend', svg);
+  // over: on the chest, under the near arm. shirt: a collar in place of the hood.
+  const over = (svg) => n.querySelector('.head').insertAdjacentHTML('afterend', svg), INK = 'stroke="#1d1411" stroke-width="2.400" stroke-linejoin="round"';
+  const shirt = (c = 'var(--bd)') => { drop('.hoodie'); over(P('M46.500 78 60.800 88 54 97.500 42 86z', c, INK) + P('M77 77.500 60.800 88 69.500 98 82 84z', c, INK)); };
+  drop('.bag,.prop');
+  return Object.assign(Rig(n), { n, drop, add, over, shirt, look: (f) => face(n, f) });
 }
 const sit = (r) => { r.turn('legF', 88); r.turn('shinF', -88); r.turn('legB', 82); r.turn('shinB', -78); };
 const type = (r, a = 0, b = 0) => { r.turn('armF', 45); r.turn('foreF', 62 + a); r.turn('armB', 42); r.turn('foreB', 64 + b); };
@@ -58,6 +61,7 @@ SCENES.dev = {
     const wide = Object.fromEntries(Object.keys(phone).map((k) => [k, box(pick(k))])), to = (set) => (tl, at) => Object.keys(phone).forEach((k) => tl.to(pick(k), { attr: { x: set[k][0], y: set[k][1], width: set[k][2], height: set[k][3] }, duration: .9, ease: 'power3.inOut' }, at));
     const tl = gsap.timeline({ repeat: -1, repeatDelay: .4, onUpdate: typing(me, o) });
     tl.from('#dv-win .b', { scale: 0, ...f, duration: .45, stagger: .3, ease: 'back.out(1.7)' }, .2).to(o, { on: 0, duration: .2 }, 2.9);
+    [['down', 0], ['left', 2.9], ['wow', 6.7], ['down', 7.9], ['happy', 9.6], ['left', 11.4]].forEach(([f, at]) => tl.call(me.look, [f], at));
     to(phone)(tl, 3.3); tl.to('#dv-dots', { x: 90, duration: .9, ease: 'power3.inOut' }, 3.3); to(wide)(tl, 5.4); tl.to('#dv-dots', { x: 0, duration: .9, ease: 'power3.inOut' }, 5.4);
     tl.set('#dv-bug', { x: 345, y: 236, rotation: -80 }, 6.6).to('#dv-bug', { opacity: 1, duration: .1 }, 6.6).to('#dv-bug', { x: 196, y: 208, duration: 1.2, ease: 'none' }, 6.6).to(q('c2'), { rotation: 9, y: 8, fill: '#f3a08f', transformOrigin: '0 0', duration: .3, ease: 'back.out(3)' }, 7.7)
       .to(o, { on: 1, duration: .1 }, 7.9).fromTo('#dv-cur', { x: 320, y: 270, opacity: 0 }, { x: 196, y: 206, opacity: 1, duration: .8, ease: 'power2.inOut' }, 8).to('#dv-cur', { scale: .8, duration: .1, yoyo: true, repeat: 1 }, 8.8)
@@ -82,7 +86,7 @@ SCENES.support = {
     + `<g id="sp-bub" opacity="0"><path d="M-26-26h52a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8H8L0 32l-8-12h-18a8 8 0 0 1-8-8v-30a8 8 0 0 1 8-8z" fill="#fff"/><g id="sp-bad">${L('M0-16V2', '#d8321f', 7)}${C(0, 12, 4, '#d8321f')}</g><g id="sp-good" opacity="0">${L('M-11-2l8 8 14-16', '#2f9e63', 6)}</g></g>${C(0, 0, 8, '#ff6a4d', 'id="sp-dot" opacity="0"')}`,
   play: () => {
     const me = dress('sp-man', ['#efb24a', '#b67c1f', '#e8a33a', '#bd8223']); sit(me); type(me);
-    me.add('head', `${L('M79 36C85 15 73 7 56 11.500', '#12181b', 5)}<rect x="71" y="32" width="14" height="20" rx="6" fill="#d8321f"/>${L('M76 51C72 62 60 64 49 59', '#12181b', 2.6)}<ellipse cx="48" cy="58.500" rx="4.200" ry="3" fill="#12181b"/>`);
+    me.add('head', L('M82 42C92 12 76-5 56-4.500', '#1d1411', 8) + L('M82 42C92 12 76-5 56-4.500', '#4d6a74', 4) + L('M80 60C75 73 60 76 46 70', '#1d1411', 3.4) + '<ellipse cx="44" cy="69.500" rx="5.500" ry="4" fill="#1d1411"/><rect x="72.500" y="37" width="17" height="26" rx="8" fill="#d8321f" stroke="#1d1411" stroke-width="2.600"/><rect x="77" y="43" width="8" height="14" rx="4" fill="#ff8a78"/>');
     const o = { on: 0 }, arc = $('sp-arc'), len = arc.getTotalLength(), ride = { p: 1 }, put = () => { const p = arc.getPointAtLength(len * ride.p); $('sp-dot').setAttribute('cx', p.x); $('sp-dot').setAttribute('cy', p.y); };
     const tl = gsap.timeline({ repeat: -1, onUpdate: typing(me, o) }), N = 3.6;
     [1, 0, 2].forEach((i, k) => {
@@ -113,7 +117,7 @@ SCENES.noc = {
   },
   play: () => {
     const me = dress('nc-man', ['#7fb8dc', '#4b86ad', '#69a7d0', '#4b86ad', '#33424c', '#222e36', '#7fb8dc', '#4b86ad']); me.y = 368;
-    me.add('head', L('M50 72l8 38M72 72l-12 38', '#d8321f', 2.5) + R(51, 108, 15, 19, '#fff', 2) + R(54, 112, 9, 7, '#0d6670', 1));
+    me.shirt(); me.over(L('M49 84l5.500 22M66 92l-7 14', '#d8321f', 2.8) + R(48, 104, 16, 20, '#fff', 2.5, 'stroke="#1d1411" stroke-width="2"') + R(51.5, 108, 9, 8, '#0d6670', 1) + R(51.5, 118.5, 9, 2, '#9fb0ae', 1));
     const COL = ['#ffd45e', '#ff6a4d', '#5fd3e0'], A = [[127, 105], [127, 167], [127, 229]], B = [[500, 116], [500, 198], [500, 280]], g = $('nc-cables');
     g.innerHTML = COL.map((c, i) => L('', c, 5, `id="nc-c${i}" opacity="0"`) + R(-7, -6, 14, 12, c, 2, `id="nc-e${i}" opacity="0"`)).join('');
     const path = (i, bx, by, y) => { const [ax, ay] = A[i], d = Math.sign(bx - ax) || 1; $('nc-c' + i).setAttribute('d', `M${ax} ${ay}C${ax + 44 + i * 6} ${ay} ${ax + 34 + i * 6} ${y} ${ax + 60 + i * 6} ${y}L${Math.max(ax + 62, bx - 44).toFixed(1)} ${y}C${(bx - 18 * d).toFixed(1)} ${y} ${(bx - 30 * d).toFixed(1)} ${by} ${bx.toFixed(1)} ${by.toFixed(1)}`); $('nc-e' + i).setAttribute('transform', T(bx.toFixed(1), by.toFixed(1))); };
@@ -121,7 +125,7 @@ SCENES.noc = {
     const swing = (ph, k) => { me.turn('armB', 24 * Math.sin(ph) * k); me.turn('foreB', 14 * k); };
     const tl = gsap.timeline({ repeat: -1, repeatDelay: .2 }), N = 4.3;
     COL.forEach((c, i) => {
-      const at = .2 + i * N, y = 356 + i * 5, hand = (x, d) => [x - d * 56 * 1.12, 368 - 122 * 1.12], up = { y, bx: 0, by: 0 };
+      const at = .2 + i * N, y = 356 + i * 5, hand = (x, d) => [x - d * 45 * 1.12, 368 - 110 * 1.12], up = { y, bx: 0, by: 0 };
       tl.set([`#nc-c${i}`, `#nc-e${i}`], { opacity: 1 }, at);
       walk(tl, me, 196, 424, 1.75, at, 1.12, (x, ph, k, d) => { hold(1); swing(ph, k); const h = hand(x, d); path(i, h[0], h[1], y); });
       tl.to(up, { y: 0, duration: .35, onUpdate() { const p = this.progress(), h = hand(424, -1); hold(1, (132 - B[i][1] + 100) * .16 * p); path(i, h[0] + (B[i][0] - h[0]) * p, h[1] + (B[i][1] - h[1]) * p, y); } }, at + 1.8)
@@ -129,7 +133,7 @@ SCENES.noc = {
       const lift = { y }; tl.to(lift, { y: 42 - i * 1, duration: .8, ease: 'power2.inOut', onUpdate: () => path(i, ...B[i], lift.y) }, at + 2.3);
       walk(tl, me, 424, 196, 1.6, at + 2.5, 1.12, (x, ph, k) => { me.turn('armF', -24 * Math.sin(ph) * k); me.turn('foreF', 14 * k); swing(ph, k); });
     });
-    tl.to('#nc-cables>*', { opacity: 0, duration: .5 }, .2 + 3 * N + .9).to(['#nc-l0', '#nc-l1', '#nc-l2'], { attr: { fill: '#f0a63a' }, duration: .3 }, .2 + 3 * N + 1.1);
+    tl.call(me.look, ['smile'], .2 + 3 * N - .4).call(me.look, ['left'], .2 + 3 * N + 1.3); tl.to('#nc-cables>*', { opacity: 0, duration: .5 }, .2 + 3 * N + .9).to(['#nc-l0', '#nc-l1', '#nc-l2'], { attr: { fill: '#f0a63a' }, duration: .3 }, .2 + 3 * N + 1.1);
     return [tl, .2 + N + 1.2];
   },
 };
@@ -145,14 +149,12 @@ SCENES.pizza = {
     + person('pz-man', 190, 366, .84, { flip: true }),
   play: () => {
     $('pz-in').innerHTML = person('pz-cus', 474, 300, .56);
-    const cus = dress('pz-cus', ['#a98bc4', '#6d5188', '#977ab3', '#6d5188', '#4a5257', '#353c40', '#a98bc4', '#6d5188'], '--sk:#f0c3a0;--sk2:#cf9b76;--hr:#b9573a');
-    cus.n.querySelector('.face').innerHTML = P('M42 88 80 66c-3 18-2 38 4 54-14 8-34 8-46-2 4-9 5-19 4-30z', 'var(--sk2)') + C(98, 30, 15, 'var(--hr)') + P('M24 44C14 16 40 4 62 8c24 4 34 26 30 48-3 14-8 20-14 24z', 'var(--hr)')
-      + P('M20 40c-3 7-4 13-2 20-3 5-3 10-1 15 0 15 11 27 29 27 20 0 34-13 36-33l3-27c0-17-14-26-33-26-17 0-28 8-32 24z', 'var(--sk)') + '<ellipse cx="85" cy="63" rx="6" ry="9" fill="var(--sk)"/>' + P('M17 48C14 20 34 8 56 10c22 2 34 18 33 44-10-4-18-12-23-23-14 8-32 10-49 17z', 'var(--hr)')
-      + C(26, 57, 4.5, '#2a160e') + C(54, 57, 4.5, '#2a160e') + L('M26 72q6 4 12 0', 'var(--sk2)', 2.6) + L('M27 84q13 9 26-2', '#a5483a', 3.4) + C(62, 74, 7, '#e58f73', 'opacity=".45"');
+    const cus = dress('pz-cus', ['#a98bc4', '#6d5188', '#977ab3', '#6d5188', '#4a5257', '#353c40'], '--sk:#f0c3a0;--sk2:#cf9b76;--hr:#b9573a');
+    cus.n.querySelector('.head').innerHTML = CUSTOMER;
     cus.turn('armF', 40); cus.turn('foreF', 50); cus.turn('armB', 40); cus.turn('foreB', 50);
-    const BOX = (id) => `<g id="${id}">${R(0, 100, 56, 9, '#0b5fa5', 2)}${R(0, 109, 56, 6, '#d8321f', 2)}${R(0, 86, 56, 9, '#0b5fa5', 2)}${R(0, 94, 56, 6, '#d8321f', 2)}<g class="steam">${L('M14 80q-5-7 0-13t0-12M29 80q-5-7 0-13t0-12M44 80q-5-7 0-13t0-12', '#fff', 3)}</g></g>`;
-    const me = dress('pz-man', ['#1f7cc9', '#0b4f8a', '#0f69b4', '#0b4f8a', '#2c3b42', '#1c272c']); me.y = 366;
-    me.add('head', P('M37 28c-4-17 9-24 25-24 16 0 24 10 23 27-15-6-32-7-48-3z', '#d8321f') + P('M42 25q-15 0-21 6 9 4 24-1z', '#a32314'));
+    const BOX = (id) => `<g id="${id}">${R(0, 86, 56, 29, '#1d1411', 2, 'stroke="#1d1411" stroke-width="4"')}${R(0, 100, 56, 9, '#0b5fa5', 2)}${R(0, 109, 56, 6, '#d8321f', 2)}${R(0, 86, 56, 9, '#0b5fa5', 2)}${R(0, 94, 56, 6, '#d8321f', 2)}<g class="steam">${L('M14 80q-5-7 0-13t0-12M29 80q-5-7 0-13t0-12M44 80q-5-7 0-13t0-12', '#fff', 3)}</g></g>`;
+    const me = dress('pz-man', ['#3b4046', '#23272b', '#33383d', '#23272b', '#2b2f34', '#1b1e22', 'var(--sk)', 'var(--sk2)'], '--sh:#3b4046;--sh2:#23272b;--ac:#3b4046;--so:#8d979b'); me.y = 366; me.shirt('#4a5057'); me.drop('.rib');
+    me.add('head', P('M15 34C11 8 32-9 60-9 89-8 103 12 99 38 77 26 42 25 15 34z', '#3b4046', 'stroke="#1d1411" stroke-width="2.600" stroke-linejoin="round"') + P('M15 34C11 8 32-9 60-9 89-8 103 12 99 38 77 26 42 25 15 34z', 'url(#vol)') + L('M60-9C50 0 46 14 47 27', '#1d1411', 1.6, 'opacity=".4"') + P('M20 31C8 28-3 31-9 38 6 44 26 41 44 33 36 29 28 29 20 31z', '#23272b', 'stroke="#1d1411" stroke-width="2.600" stroke-linejoin="round"'));
     me.add('man', BOX('pz-box')); cus.add('man', BOX('pz-got')); gsap.set('#pz-got', { autoAlpha: 0 });
     const carry = (on) => { me.turn('armF', on ? 34 : 0); me.turn('foreF', on ? 58 : 8); me.turn('armB', on ? 30 : 0); me.turn('foreB', on ? 60 : 8); };
     const wheels = () => { const a = gsap.getProperty('#pz-car', 'x') * -2.4; document.querySelectorAll('#pz-car .sp').forEach((w, i) => w.setAttribute('transform', `rotate(${a.toFixed(0)} ${i ? 408 : 118} 150)`)); };
@@ -182,8 +184,8 @@ SCENES.cans = {
     + `<g id="cn-box"><g id="cn-in"></g>${P('M566 330h70v56h-70z', '#c98f4e')}${P('M566 330h70v9h-70z', '#a87238')}${R(586, 352, 30, 14, '#a87238', 2)}</g>`,
   play: () => {
     const me = dress('cn-man', ['#34516e', '#223850', '#ff8a1f', '#d96c0c', '#2f4a66', '#223850', '#34516e', '#223850']);
-    me.add('head', P('M35 29c-4-18 9-26 27-26 17 0 26 11 24 30-16-8-34-9-51-4z', '#bfe2ee') + L('M35 29q26-7 51 4', '#8fc3d4', 3) + '<rect x="71" y="32" width="14" height="20" rx="6" fill="#ffd45e"/>');
-    me.part.armF.insertAdjacentHTML('beforebegin', L('M49 71l1 49M76 71l1 49', '#f4f7d0', 4.5) + L('M44 101q18 5 36 0', '#f4f7d0', 5.5));
+    me.shirt('#34516e'); me.add('head', P('M14 36C8 8 31-10 60-10 94-10 109 14 104 42 102 56 97 64 92 65 88 60 90 50 87 42 64 27 38 26 14 36z', '#cfeaf3', 'stroke="#1d1411" stroke-width="2.600" stroke-linejoin="round"') + L('M30 12q8 6 6 16M48-2q8 12 4 26M68-4q4 14 0 28M86 6q0 14-4 24', '#8fc3d4', 2) + L('M15 34.500C38 24 64 25 87 40', '#8fc3d4', 3.5) + '<rect x="72.500" y="37" width="17" height="26" rx="8" fill="#ffd45e" stroke="#1d1411" stroke-width="2.600"/>');
+    me.over(['#1d1411', 8.5, '#f4f7d0', 5.5].reduce((o, c, i, a) => (i % 2 ? o : o + L('M40.500 108q20.500 6 42 0M46 88l1 20M76 88l1.500 20', c, a[i + 1])), ''));
     const PIT = 84, X0 = 20, TOP = 290, LAB = ['#0d6670', '#d8321f', '#e8a33a'], N = 7, BAD = 3;
     const can = (id, i) => `<g id="${id}">${R(-14, -48, 28, 48, '#dfe7e6', 5)}${R(-11, -51, 22, 5, '#b4c2c1', 2)}${i < 0 ? L('M-8-34l6 9-5 8', '#9aabaa', 2.5) : R(-14, -38, 28, 25, LAB[i % 3]) + P('M-14-13l9-13 6 7 5-9 8 15z', '#fff', 'opacity=".85"')}${R(-14, -48, 7, 48, '#fff', 4, 'opacity=".35"')}</g>`;
     $('cn-cans').innerHTML = Array.from({ length: N }, (_, i) => can('cn-' + i, i === BAD ? -1 : i)).join(''); $('cn-in').innerHTML = [0, 1, 2, 3, 4, 5].map((i) => `<g transform="${T(578 + (i % 3) * 23, i < 3 ? 344 : 352)} scale(.78)" opacity="0">${can('cn-b' + i, i)}</g>`).join('');
@@ -193,7 +195,7 @@ SCENES.cans = {
       let bad = 0;
       for (let i = 0; i < N; i++) { // can i sits at slot s and moves one slot each beat
         const s = (i + beat) % N, at = s + mv, n = $('cn-' + i); let x = X0 - PIT + at * PIT, y = TOP, r = 0, op = 1;
-        if (i === BAD && s === 4) { bad = rest; const p = Math.min(1, rest * 1.1); y -= 120 * Math.sin(p * Math.PI * .5); x -= 26 * p; r = -14 * p; }
+        if (i === BAD && s === 4) { bad = rest; const p = Math.min(1, rest * 1.1); y -= 50 * Math.sin(p * Math.PI * .5); x -= 57 * p; r = -14 * p; }
         if (i === BAD && s > 4) op = 0;
         if (s === N - 1) { const p = mv; x = X0 - PIT + s * PIT + p * 78; y = TOP + (p > .45 ? ((p - .45) / .55) ** 2 * 60 : 0); r = p > .45 ? (p - .45) * 40 : 0; if (p >= 1) op = 0; }
         n.setAttribute('transform', `${T(x.toFixed(1), y.toFixed(1))} rotate(${r.toFixed(1)})`); n.setAttribute('opacity', op);
@@ -205,7 +207,7 @@ SCENES.cans = {
       for (let k = 1; k <= N; k++) { const b = (start + k) % N; if (b === beat) { if (sent(b) !== BAD && mv >= 1) got++; break; } if (sent(b) !== BAD) got++; }
       const swap = beat === start; inBox.forEach((c, i) => c.setAttribute('opacity', (swap ? f < .5 : i < got) ? 1 : 0)); $('cn-box').setAttribute('transform', T(swap ? (f < .5 ? 130 * ease(f * 2) : 130 * (1 - ease(f * 2 - 1))) : 0, 0));
       const lift = Math.sin(Math.min(1, bad * 1.1) * Math.PI * .5), look = Math.sin(o.t * Math.PI * 2) * 3;
-      me.turn('armF', bad ? 30 + 78 * lift : 26 + look); me.turn('foreF', bad ? 34 : 44 - look); me.turn('armB', 24 - look); me.turn('foreB', 46 + look);
+      me.turn('armF', bad ? 30 + 67 * lift : 26 + look); me.turn('foreF', bad ? 34 - 24 * lift : 44 - look); me.turn('armB', 24 - look); me.turn('foreB', 46 + look);
       me.n.querySelector('.head').setAttribute('transform', `rotate(${(-7 - lift * 6 + look * .5).toFixed(1)} 60 66)`);
     };
     const tl = gsap.timeline({ repeat: -1 }).to(o, { t: N, duration: N * 1.25, ease: 'none', onUpdate: draw }); draw();
@@ -310,4 +312,91 @@ $('still').onclick = () => { paused = !paused; $('still').textContent = paused ?
   // It runs by itself the first time it is seen, and waits while it is off screen.
   if (!calm) { let begun = false; new IntersectionObserver(([e]) => { if (!e.isIntersecting) tl.pause(); else if (begun || e.intersectionRatio > .5) { begun = true; tl.play(); } }, { threshold: [0, .55] }).observe(box); }
 }
+
+/* ================= the night shift ================= */
+// The app reads the ads; my agents only text me. Plays once when it is first seen, then again on the button.
+{
+  const box = $('nt'), X = 110, W = 1320, H = 400, say = (t) => ($('ntsay').textContent = t);
+  const cam = { c: 0 }; let vw = W, tl;
+  // Words must stay readable, so a narrow screen shows part of the room and the view follows the story.
+  const view = () => box.setAttribute('viewBox', `${Math.max(X, Math.min(W - vw, cam.c - vw / 2)).toFixed(1)} 0 ${vw} ${H}`);
+  const fit = () => { vw = Math.round(Math.min(W - X, Math.max(430, box.clientWidth / .77))); view(); };
+  new ResizeObserver(fit).observe(box.parentNode);
+  const row = (y, a, b) => R(194, y, 160, 28, '#fff', 4) + R(203, y + 7, a, 6, '#0c2529', 3) + R(203, y + 17, b, 5, '#a9bfbb', 2);
+  const card = (id) => `<g id="${id}">${R(-60, -25, 120, 50, '#ffe07a', 5)}${TX(0, 6, 'New job', '', 'text-anchor="middle"')}</g>`;
+  const plane = (id) => `<g id="${id}" opacity="0">${P('M-22-13 24 0-22 13-13 0z', '#fff')}${P('M-13 0 24 0-22 13z', '#8fd0f2')}</g>`;
+  const mark = (n, x, y, s, more = '') => `<g transform="${T(x, y)} scale(${s})" ${more}>${logo(n)}</g>`;
+
+  const eye = (x) => C(x, -157, 7.5, '#8ff0d0', 'class="ey"');
+  // An agent: a small robot whose one job is to text me, so the Telegram mark is on its chest.
+  const bot = (k, x, c, d) => `<g transform="${T(x, 372)} scale(.86)">${R(-42, 0, 84, 8, '#03141a', 4, 'opacity=".5"')}${[-25, 25].map((x) => C(x, -11, 13, '#061c24') + C(x, -11, 4.5, '#8fb9b8')).join('')}${R(-42, -36, 84, 18, d, 9)}<g id="nt-u${k}">${L('M-34-88l-15 24', d, 11)}${R(-37, -104, 74, 72, c, 14)}<g color="#fff">${mark('telegram', -21, -89, 1.75, 'fill="currentColor"')}</g>${R(-9, -114, 18, 12, d)}${L('M0-196v-15', '#8fb9b8', 4)}${C(0, -214, 6, '#ffe07a', 'class="tw"')}${R(-55, -166, 12, 28, '#ffe07a', 5)}${R(43, -166, 12, 28, '#ffe07a', 5)}${R(-47, -198, 94, 88, '#dfeae6', 22)}${R(-36, -183, 72, 56, '#0c2529', 14)}${eye(-15)}${eye(15)}${L('M-9-141q9 7 18 0', '#8ff0d0', 3.5)}<g id="nt-r${k}">${L('M34-88l26 12', d, 11)}${L('M60-76l13-9M60-76l14 6', '#ffe07a', 6)}</g></g></g>`;
+
+  const draw = () => R(0, 0, W, H, '#17434f', 0, 'id="nt-w"') + R(0, 338, W, 62, '#0a2730') + R(0, 332, W, 8, '#0f3641')
+    // window over the bed
+    + `<defs><clipPath id="nt-c"><rect x="925" y="40" width="146" height="132" rx="6"/></clipPath><clipPath id="nt-s"><rect x="186" y="136" width="176" height="100"/></clipPath></defs><g clip-path="url(#nt-c)">${R(925, 40, 146, 132, '#0a1f33', 0, 'id="nt-sky"')}<g id="nt-st">${[[944, 60], [968, 88], [1000, 56], [1052, 104], [1018, 96], [940, 112]].map(([x, y]) => C(x, y, 1.8, '#fff2c2')).join('')}</g><g id="nt-mo">${C(1040, 74, 14, '#fff2c2')}</g><g id="nt-su">${C(984, 196, 22, '#ffd45e')}</g>${P('M918 180v-34q40-32 76-12 38-24 84 4v42z', '#0f4a43', 'id="nt-hl"')}</g>${R(925, 40, 146, 132, 'none', 6, 'stroke="#fff6df" stroke-width="7"')}${L('M998 42v128M927 106h142', '#fff6df', 5)}`
+    + P('M930 176h136l110 162H880z', '#ffe9a8', 'id="nt-ry" opacity="0"')
+    // clock
+    + `<g transform="${T(872, 82)}">${C(0, 0, 30, '#fff6df')}${C(0, 0, 30, 'none', 'stroke="#d8321f" stroke-width="6"')}<g id="nt-h">${L('M0 0v-13', '#0c2529', 5)}</g><g id="nt-m">${L('M0 0v-20', '#0c2529', 3.5)}</g></g>`
+    // job ads on a screen
+    + R(176, 96, 196, 150, '#061c24', 10) + R(186, 106, 176, 130, '#dfeae6', 3) + `<g clip-path="url(#nt-s)"><g id="nt-ad">${Array.from({ length: 34 }, (_, i) => row(140 + i * 34, 60 + (i * 37) % 70, 50 + (i * 23) % 80)).join('')}</g></g>` + R(186, 106, 176, 30, '#0d6670', 3) + TX(196, 127, 'Job ads', 'w')
+    + R(262, 246, 24, 26, '#061c24') + R(150, 270, 250, 12, '#a86b3c', 3) + L('M170 282v66M380 282v66', '#7d4d28', 9)
+    // JobFinder on the wall, plugged into that screen
+    + R(368, 164, 76, 14, '#061c24') + R(186, 0, 176, 4, '#ffe07a', 2, 'id="nt-scan"') + R(440, 42, 300, 216, '#061c24', 12) + R(450, 52, 280, 196, '#f6f3ec', 5) + P('M455 52h270a5 5 0 0 1 5 5v35H450V57a5 5 0 0 1 5-5z', '#3b6a00') + TX(464, 79, 'JobFinder', 'hd') + TX(716, 79, '', 'w', 'text-anchor="end" id="nt-n"')
+    + [[462, 104], [598, 104]].map(([x, y]) => R(x, y, 120, 60, 'none', 6, 'stroke="#a9b59a" stroke-width="2.500" stroke-dasharray="6 6"')).join('') + [[462, 176], [598, 176]].map(([x, y]) => R(x, y, 120, 60, '#fff', 6) + R(x + 12, y + 14, 74, 8, '#0c2529', 4) + R(x + 12, y + 32, 94, 7, '#a9bfbb', 3)).join('')
+    // bed
+    + R(1230, 176, 16, 174, '#7d4d28', 7) + R(946, 298, 290, 24, '#7d4d28', 6) + L('M960 320v32M1222 320v32', '#7d4d28', 9) + R(950, 270, 282, 32, '#dfeae6', 10) + `<g transform="rotate(-4 1186 258)">${R(1136, 240, 94, 34, '#fff', 15)}</g>`
+    + `<g id="nt-me" transform="translate(1085 228) rotate(90) scale(1.200) translate(-60 -118)"><g class="man">${MAN}</g></g>` + P('', '#d8321f', 'id="nt-bl"') + L('', '#ffb3a6', 6, 'id="nt-be"')
+    + `<g id="nt-z">${[0, 1, 2].map((i) => TX(1112 - i * 14, 184 - i * 14, 'z', 'z', `style="font-size:${17 + i * 3}px"`)).join('')}</g>`
+    // bedside table and phone
+    + R(1254, 278, 60, 72, '#8a5a32', 4) + R(1250, 272, 68, 10, '#a86b3c', 3) + C(1284, 306, 4, '#fff6df')
+    + `<g id="nt-ph">${R(1265, 200, 38, 72, '#04090b', 7)}${R(1269, 206, 30, 60, '#153c47', 4, 'id="nt-sc"')}<g id="nt-tg" opacity="0" color="#26a5e4">${C(1284, 236, 12, '#fff')}${mark('telegram', 1272, 224, 1, 'fill="currentColor"')}</g></g>`
+    + `<g id="nt-b">${R(1130, 130, 182, 48, '#fff', 10)}${P('M1270 176h28l-12 16z', '#fff')}<g color="#26a5e4">${mark('telegram', 1139, 139, 1.25, 'fill="currentColor"')}</g>${TX(1178, 160, '')}</g>`
+    + bot(1, 790, '#1b848b', '#0a4a53') + bot(2, 890, '#d8321f', '#8f1c0f')
+    + card('nt-a') + card('nt-d') + plane('nt-p1') + plane('nt-p2') + plane('nt-p3');
+
+  function run() {
+    tl?.kill(); box.innerHTML = draw(); cam.c = 0; view();
+    const q = (s) => box.querySelector(s), me = dress('nt-me', ['#5f7fa8', '#46648a', '#6c8db8', '#4d6d95', '#46648a', '#35506f', '#5f7fa8', '#46648a']);
+    me.drop('.shoe'); me.shirt(); // no shoes in bed
+    me.look('sleep');
+    const bed = { k: 0, a: 0, f: 0, b: 0 }, lie = () => {
+      const { k } = bed, th = 90 - 87 * k;
+      me.n.setAttribute('transform', `translate(1085 ${228 + 20 * k}) rotate(${th.toFixed(1)}) scale(1.200) translate(-60 -118)`);
+      me.turn('legF', 88 * k); me.turn('legB', 88 * k); me.turn('armF', 10 * k - 6 + bed.a); me.turn('armB', 10 * k - 6 + bed.a * .8); me.turn('foreF', bed.f); me.turn('foreB', bed.f * .8);
+      const r = 1138 - 14 * k, top = 194 + 36 * k, foot = 201 + 28 * k; q('#nt-bl').setAttribute('d', `M946 304V${foot + 23}q4-22 40-23L${r - 10} ${top}q12 0 12 14V304z`); q('#nt-be').setAttribute('d', `M${r - 8} ${top + 3}q7 2 7 12V300`);
+    }; lie();
+    gsap.set(['#nt-a', '#nt-d'], { x: 274, y: 190, scale: 0, transformOrigin: '50% 50%' }); gsap.set('#nt-b', { scale: 0, transformOrigin: '85% 100%' }); gsap.set('#nt-h', { rotation: 330, svgOrigin: '0 0' }); gsap.set('#nt-m', { rotation: 0, svgOrigin: '0 0' });
+    tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut' }, onUpdate: view });
+    const look = (c, at, d = 1) => tl.to(cam, { c, duration: d }, at), tell = (t, at) => tl.call(say, [t], at);
+    // The app spots a good ad and pulls it into JobFinder by itself.
+    const file = (id, slot, n, at) => { tl.to(id, { scale: 1, duration: .35, ease: 'back.out(2)' }, at).to(id, { x: slot, y: 134, duration: .9 }, at + .5).call(() => { q('#nt-n').textContent = n + ' new'; }, null, at + 1.4).fromTo(id, { scale: 1 }, { scale: 1.1, duration: .12, yoyo: true, repeat: 1, immediateRender: false }, at + 1.4); return at + 1.6; };
+    // An agent throws a paper plane, and it lands on the phone as a text.
+    const fly = (id, k, text, at, d) => {
+      const x = k > 1 ? 954 : 854, y = 300; tl.to('#nt-r' + k, { rotation: 38, svgOrigin: '34 -88', duration: .25 }, at - .45).to('#nt-r' + k, { rotation: -58, svgOrigin: '34 -88', duration: .2, ease: 'power3.in' }, at - .2).to('#nt-r' + k, { rotation: 0, svgOrigin: '34 -88', duration: .5 }, at + .15);
+      const o = { t: 0 }, bz = (a, b, c, t) => (1 - t) ** 2 * a + 2 * t * (1 - t) * b + t * t * c, sl = (a, b, c, t) => 2 * (1 - t) * (b - a) + 2 * t * (c - b), cx = (x + 1284) / 2, cy = -70;
+      tl.set(id, { opacity: 1 }, at).to(o, { t: 1, duration: d, ease: 'power1.inOut', onUpdate() { const t = o.t; q(id).setAttribute('transform', `${T(bz(x, cx, 1284, t).toFixed(1), bz(y, cy, 206, t).toFixed(1))} rotate(${(Math.atan2(sl(y, cy, 206, t), sl(x, cx, 1284, t)) * 57.3).toFixed(1)}) scale(${(1 - .35 * t).toFixed(2)})`); } }, at).set(id, { opacity: 0 }, at + d)
+        .call(() => { q('#nt-b text').textContent = text; }, null, at + d).set('#nt-tg', { opacity: 1 }, at + d).set('#nt-sc', { attr: { fill: '#dff1fa' } }, at + d).fromTo('#nt-b', { scale: .6 }, { scale: 1, duration: .4, ease: 'back.out(2.4)', immediateRender: false }, at + d).fromTo('#nt-ph', { rotation: -3 }, { rotation: 3, transformOrigin: '50% 100%', duration: .06, repeat: 7, yoyo: true, immediateRender: false }, at + d).set('#nt-ph', { rotation: 0 }, at + d + .5);
+      return at + d;
+    };
+    tl.to('#nt-ad', { y: -34 * 28, duration: 14, ease: 'none' }, 0).to('#nt-h', { rotation: 570, duration: 13, ease: 'none', svgOrigin: '0 0' }, 0).to('#nt-m', { rotation: 2880, duration: 13, ease: 'none', svgOrigin: '0 0' }, 0)
+      .fromTo('#nt-z text', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .7, stagger: .35, repeat: 5, repeatDelay: .8, ease: 'power1.out' }, 0).set('#nt-z', { opacity: 0 }, 11.9)
+      .fromTo('#nt-scan', { y: 140 }, { y: 230, duration: .9, yoyo: true, repeat: 14, ease: 'sine.inOut' }, 0)
+      .to('#nt-u1', { y: -5, duration: .5, yoyo: true, repeat: 27, ease: 'sine.inOut' }, 0).to('#nt-u2', { y: -5, duration: .58, yoyo: true, repeat: 23, ease: 'sine.inOut' }, .2).to('#nt .ey', { keyframes: { scaleY: [1, .1, 1] }, transformOrigin: '50% 50%', duration: .2, repeat: 6, repeatDelay: 1.7 }, 1);
+    tell('It is 11 at night. The app is reading new job ads.', 0); look(215, 0, .1);
+    look(540, 1.9, 1); tell('It puts the good ones in JobFinder.', 2.3); let t = file('#nt-a', 522, 1, 1.3);
+    tell('My agents text me on Telegram.', t + .3); look(850, t + .2, .8); look(1105, t + 1.3, 1.2); t = fly('#nt-p1', 1, 'New job found', t + 1.2, 1.4);
+    look(560, t + .5, .9); const u = file('#nt-d', 658, 2, t + .5); tell('They only text. The app does the rest.', t + 1); look(890, u - .1, .7); look(1105, u + .7, 1.1); t = fly('#nt-p2', 2, '2 new jobs', u + .6, 1.3);
+    t = fly('#nt-p3', 1, 'Good morning', t + .7, 1.2) + .1;
+    // morning
+    tl.to('#nt-sky', { fill: '#f2b38e', duration: .9, ease: 'none' }, t).to('#nt-sky', { fill: '#8fd0d6', duration: 1.1, ease: 'none' }, t + .9).to('#nt-st', { opacity: 0, duration: .6 }, t).to('#nt-mo', { y: 130, duration: 1.4, ease: 'power1.in' }, t - .4).to('#nt-su', { y: -112, duration: 2 }, t).to('#nt-hl', { fill: '#2f7d55', duration: 1.6 }, t).to('#nt-w', { fill: '#2b6b74', duration: 1.8 }, t).to('#nt-ry', { opacity: .2, duration: 1.8 }, t + .2);
+    tell('I wake up to a short list, and I decide where to apply.', t + .7);
+    tl.to('#nt-b', { scale: 0, duration: .25, ease: 'back.in(2)' }, t + 1).to(bed, { k: 1, duration: .9, ease: 'power2.inOut', onUpdate: lie }, t + 1.1).call(me.look, ['smile'], t + 1.9).to(bed, { a: 150, f: 24, duration: .5, onUpdate: lie }, t + 1.9).call(me.look, ['down'], t + 2.9).to(bed, { a: 38, f: 74, duration: .5, onUpdate: lie }, t + 2.7).to('#nt-ph', { x: -246, y: -36, scale: .72, rotation: -8, transformOrigin: '50% 50%', duration: .6, ease: 'power2.inOut' }, t + 2.8);
+    if (calm) tl.progress(1); return tl;
+  }
+  $('ntgo').hidden = calm; $('ntgo').onclick = () => run().play();
+  run(); if (!calm) say('The app and my agents keep going after I go to bed.');
+  if (!calm) { let begun = false; new IntersectionObserver(([e]) => { box.classList.toggle('off', !e.isIntersecting); if (!e.isIntersecting) tl.pause(); else if (begun || e.intersectionRatio > .5) { begun = true; tl.play(); } }, { threshold: [0, .55] }).observe(box); }
+}
+
+document.querySelectorAll('[data-logo]').forEach((n) => (n.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true">${logo(n.dataset.logo)}</svg>`));
 }
