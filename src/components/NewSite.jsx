@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import './NewSite.css'
 
 const URL_NEW = '/new/'
-const FILES = ['', 'style.css', 'gsap.min.js', 'ScrollTrigger.min.js', 'main.js', 'road.js', 'motion.js', 'kiron.jpg', 'jobfinder-laptop.webp', 'jobfinder-phone.webp']
+const FILES = ['', 'style.css', 'gsap.min.js', 'ScrollTrigger.min.js', 'main.js', 'road.js', 'motion.js', 'jobfinder-laptop.webp', 'jobfinder-phone.webp']
 const KEY = 'new-site-card'
 
 // Invite card, then the curtain that carries the visitor to /new/.

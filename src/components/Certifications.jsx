@@ -21,7 +21,7 @@ export default function Certifications() {
         <div className="section-head cert-head" data-reveal>
           <span className="section-index">✦</span>
           <h2 className="section-title">Certifications</h2>
-          <span className="section-kicker">// {certifications.length} verified credentials</span>
+          <span className="section-kicker">// {certifications.length} certificates</span>
         </div>
 
         <div className="cert-grid" data-reveal-group>

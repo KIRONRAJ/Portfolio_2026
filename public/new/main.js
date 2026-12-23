@@ -249,10 +249,10 @@ $('lights').innerHTML = Array.from({ length: 46 }, (_, i) => { const x = (i * 13
     experience: () => { jobs(JOBS); jobs(LOCAL); },
     education: () => EDU.forEach(([a, b, c]) => { p(a, 'c'); p('  ' + b + ', ' + c, 'd'); }),
     certs: () => CERTS.forEach(([a, b, c]) => { p(a, 'c'); p('  ' + b + ', ' + c, 'd'); }),
-    projects: () => { link('Replay Attack Prevention in Smart Car IoT Systems', '#car'); link('JobFinder', 'https://github.com/KIRONRAJ/JobFinder'); link('Intelligent Aqua Farms', 'https://kironraj.com/Projects/INTELLIGENT%20AQUA%20FARMS.pdf'); link('Wireless hearing assistance', 'https://kironraj.com/Projects/WIRELESS%20HEARING%20ASSISTANCE.pdf'); },
+    projects: () => { link('Replay Attack Prevention in Smart Car IoT Systems', '#car'); link('JobFinder', 'https://github.com/KIRONRAJ/JobFinder'); link('Intelligent Aqua Farms', '/Projects/INTELLIGENT%20AQUA%20FARMS.pdf'); link('Wireless hearing assistance', '/Projects/WIRELESS%20HEARING%20ASSISTANCE.pdf'); },
     skills: () => document.querySelectorAll('.know>div').forEach((d) => { p(d.children[0].textContent, 'c'); p('  ' + d.children[1].textContent, 'd'); }),
     contact: () => { link('contact@kironraj.com', 'mailto:contact@kironraj.com'); link('linkedin.com/in/kironrajop', 'https://linkedin.com/in/kironrajop'); link('github.com/KIRONRAJ', 'https://github.com/KIRONRAJ'); },
-    resume: () => link('Open resume.pdf', 'https://kironraj.com/resume.pdf'),
+    resume: () => link('Open resume.pdf', '/resume.pdf'),
     hire: () => go('hiring', 'Opening the short version.'),
     traceroute: async () => { p('traceroute to kironraj, 5 hops max', 'd'); for (const h of ['1  thrissur.in      electronics degree', '2  keralavision     L2 NOC, 24/7', '3  poornam.kochi    Linux and Windows servers', '4  freelance        client websites', '5  wellington.nz    Master’s with Merit. Reached.']) { await wait(320); p(h); out.scrollTop = 1e6; } },
     date: () => p(new Date().toString()), ls: () => p('about  certs  contact  education  experience  projects  resume.pdf  skills'), pwd: () => p('/home/visitor'),
@@ -275,5 +275,16 @@ $('lights').innerHTML = Array.from({ length: 46 }, (_, i) => { const x = (i * 13
 
 /* ---------- contact ---------- */
 $('copy').onclick = async () => { $('copy').textContent = (await copy('contact@kironraj.com')) ? 'Copied' : 'Select it to copy'; setTimeout(() => ($('copy').textContent = 'Copy'), 2200); };
-$('mform').onsubmit = async (e) => { e.preventDefault(); const ok = await copy(`${$('f-msg').value}\n\n${$('f-name').value}\n${$('f-email').value}`); $('fsay').textContent = ok ? 'Copied. Paste it into an email to contact@kironraj.com.' : 'Your browser blocked copying. Please email contact@kironraj.com.'; };
+// Netlify form "contact", the same one the main site uses, so both arrive in one inbox.
+$('mform').onsubmit = async (e) => {
+  e.preventDefault();
+  const f = e.target, b = f.querySelector('button'), say = (t) => ($('fsay').textContent = t);
+  b.disabled = true; say('Sending.');
+  try {
+    const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'form-name=contact&' + new URLSearchParams(new FormData(f)) });
+    if (!r.ok) throw 0;
+    f.reset(); say('Sent. I will reply by email.');
+  } catch { say('That did not send. Please email contact@kironraj.com.'); }
+  b.disabled = false;
+};
 }

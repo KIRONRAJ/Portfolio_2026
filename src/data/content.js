@@ -28,8 +28,8 @@ export const about = {
     'Across prior roles as a Software and NOC Engineer I built proven expertise in Linux server hardening, firewalls and performance tuning. Now I’m leveraging a strong foundation in Python-Django and network configuration to transition into advanced cybersecurity — committed to adaptability and continuous learning in the protection of digital infrastructures.',
   ],
   stats: [
-    { value: '8+', label: 'Years across IT, networks & dev' },
-    { value: '11', label: 'Professional certifications' },
+    { value: 'Merit', label: 'Master’s degree result' },
+    { value: '11', label: 'Certificates earned' },
     { value: '4', label: 'Industry roles held' },
     { value: '∞', label: 'Curiosity for security' },
   ],
@@ -96,8 +96,8 @@ export const skills = [
 ]
 
 export const certifications = [
-  { name: 'Red Hat Certified System Administrator (RHCSA)', issuer: 'Red Hat', year: '2018' },
-  { name: 'AWS Certified Solutions Architect – Associate', issuer: 'Udemy / AWS', year: '2020' },
+  { name: 'Red Hat Certified System Administrator (RHCSA)', issuer: 'Red Hat', year: '2017' },
+  { name: 'AWS Solutions Architect – Associate (training course)', issuer: 'Udemy', year: '2020' },
   { name: 'cPanel Professional Certification (CPP)', issuer: 'cPanel', year: '2021' },
   { name: 'cPanel & WHM System Administrator I (CWSA-1)', issuer: 'cPanel', year: '2021' },
   { name: 'cPanel & WHM Sales Professional (CPSP)', issuer: 'cPanel', year: '2021' },
@@ -205,7 +205,7 @@ export const academicProjects = [
     blurb:
       'A compact FM transmitter explored as a discreet, low-cost wireless hearing aid.',
     description:
-      'A compact device that transmits FM waves, amplifying and modulating audio via a BC547 transistor and supporting components — a 15-metre range on a single 9V battery. Tuning is done from a phone or by adjusting the capacitor while monitoring radio output. Beyond broadcasting, the project explores assistive technology, serving as a discreet wireless hearing aid and a low-cost solution for people with hearing impairments.',
+      'A compact device that transmits FM waves, amplifying and modulating audio via a BC548 transistor and supporting components — a range of 30 to 100 metres on a single 9V battery, with speech clear to about 30 metres. Tuning is done from a phone or by adjusting the capacitor while monitoring radio output. Beyond broadcasting, the project explores assistive technology, serving as a discreet wireless hearing aid and a low-cost solution for people with hearing impairments.',
     tags: ['Electronics', 'Signal Processing', 'Hardware', 'Assistive Tech'],
     link: '/Projects/WIRELESS%20HEARING%20ASSISTANCE.pdf',
     linkLabel: 'View Project Documentation (PDF) ↗',
