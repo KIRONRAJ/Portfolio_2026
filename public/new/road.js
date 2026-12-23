@@ -62,15 +62,20 @@ $('thief').innerHTML = $('owner').innerHTML.replace('id="otag">You', 'id="ttag">
 
 // Walking: joint angles come from distance covered, so the feet never skate.
 const J = { legF: [59, 118], legB: [61, 118], shinF: [59, 158], shinB: [61, 158], armF: [62, 76], armB: [61, 74], foreF: [62, 103], foreB: [61, 101] };
-function figure(id) {
-  const n = $(id), part = Object.fromEntries(['man', ...Object.keys(J)].map((k) => [k, n.querySelector('.' + k)]));
+window.Rig = (n) => {
+  const part = Object.fromEntries(Object.keys(J).map((k) => [k, n.querySelector('.' + k)]));
   const turn = (k, a) => part[k].setAttribute('transform', `rotate(${a.toFixed(1)} ${J[k][0]} ${J[k][1]})`);
+  const legs = (s, c) => { turn('legF', 25 * s); turn('legB', -25 * s); turn('shinF', -44 * Math.max(0, c)); turn('shinB', -44 * Math.max(0, -c)); };
+  return { part, turn, legs };
+};
+function figure(id) {
+  const n = $(id), man = n.querySelector('.man'), { turn, legs } = Rig(n);
   let face = 1; // 1 faces left, -1 faces right
   const pose = (ph, amt = 1) => {
     const s = Math.sin(ph) * amt, c = Math.cos(ph) * amt;
-    turn('legF', 25 * s); turn('legB', -25 * s); turn('shinF', -44 * Math.max(0, c)); turn('shinB', -44 * Math.max(0, -c));
+    legs(s, c);
     turn('armF', -24 * s); turn('armB', 24 * s); turn('foreF', 14 * amt); turn('foreB', 14 * amt);
-    part.man.setAttribute('transform', `translate(${face < 0 ? 120 : 0} ${(-2.5 * Math.abs(s) + 2.5 * amt).toFixed(1)}) scale(${face} 1)`);
+    man.setAttribute('transform', `translate(${face < 0 ? 120 : 0} ${(-2.5 * Math.abs(s) + 2.5 * amt).toFixed(1)}) scale(${face} 1)`);
   };
   const label = n.querySelector('.tag'), size = () => gsap.set(label, { xPercent: -50, x: 0, scale: 1 / at('scale'), transformOrigin: '50% 100%' }); // the name tag stays readable at any distance
   const look = (f) => { face = f; pose(0, 0); };

@@ -73,16 +73,18 @@ gsap.matchMedia().add({ wide: '(min-width: 761px) and (prefers-reduced-motion: n
   });
   drift('#aqua .fr path', { x: -120 }, { x: 120 }, '#aqua .ridge'); drift('#aqua .bk path', { x: 120 }, { x: -120 }, '#aqua .ridge');
   document.querySelectorAll('.deepbg i').forEach((o) => drift(o, { y: 380 * m }, { y: -380 * m }, o.closest('section')));
-  for (const [sel, d] of [['.band h2', 22], ['.lap', 44], ['.pho', 130], ['.nums', 34], ['.rig', 56], ['.radio', 56], ['.ticket', 34], ['.term', 40], ['.arch', 46], ['#mform', 46]]) document.querySelectorAll(sel).forEach((n) => drift(n, { y: d * m }, { y: -d * m }, n.closest('section')));
+  for (const [sel, d] of [['.band h2', 22], ['.lap', 44], ['.pho', 130], ['.mach', 26], ['.nums', 34], ['.rig', 56], ['.radio', 56], ['.ticket', 34], ['.term', 40], ['.arch', 46], ['#mform', 46]]) document.querySelectorAll(sel).forEach((n) => drift(n, { y: d * m }, { y: -d * m }, n.closest('section')));
   if (!slim) document.querySelectorAll('.know>div').forEach((n, i) => drift(n, { y: [10, 40, 70][i] }, { y: [-10, -40, -70][i] }, '.know'));
   document.querySelectorAll('.contact [data-y]').forEach((n) => drift(n, { y: 1.8 * n.dataset.y * m }, { y: 0 }, '#contact', 'top bottom', 'bottom bottom'));
 
   /* scroll effects: big pieces tilt and grow into place, words rise, everything else floats up in turn */
   const flat = { scale: 1, rotation: 0, rotationX: 0 }, tilt = { transformPerspective: 1100, transformOrigin: '50% 100%' };
-  for (const [sel, a] of [['.lap', { scale: .8, rotationX: 28, ...tilt }], ['.pho', { scale: .6, rotation: 12 }], ['.rig', { scale: .84, rotation: -3 }], ['.radio', { scale: .84, rotation: 3.5 }], ['.arch', { scale: .8, rotation: -5 }], ['.ticket', { scale: .88, rotation: -2.5 }], ['.term', { scale: .84, rotationX: 20, ...tilt }], ['#mform', { scale: .9, rotation: 2.2 }]])
+  for (const [sel, a] of [['.mach', { scale: .9, rotation: -1.6 }], ['.lap', { scale: .7, rotationX: 62, ...tilt }], ['.pho', { scale: .6, rotation: 12 }], ['.rig', { scale: .84, rotation: -3 }], ['.radio', { scale: .84, rotation: 3.5 }], ['.arch', { scale: .8, rotation: -5 }], ['.ticket', { scale: .88, rotation: -2.5 }], ['.term', { scale: .84, rotationX: 20, ...tilt }], ['#mform', { scale: .9, rotation: 2.2 }]])
     drift(sel, { ...flat, ...a }, flat, sel, 'top bottom', 'clamp(top 42%)');
+  document.querySelectorAll('.nums dd').forEach((d) => { const o = { n: 0 }, end = +d.textContent; gsap.to(o, { n: end, duration: 1.6, ease: 'power3.out', onUpdate: () => (d.textContent = Math.round(o.n)), scrollTrigger: { trigger: d, start: 'clamp(top 88%)', once: true } }); });
+  document.querySelectorAll('.seal').forEach((n) => gsap.from(n, { rotationY: -200, scale: .5, transformPerspective: 500, duration: 1.2, ease: 'back.out(1.5)', scrollTrigger: { trigger: n.closest('li'), start: 'clamp(top 88%)', toggleActions: 'play none none reverse' } }));
   HEADS.forEach((h) => gsap.from(h.querySelectorAll('.w>span'), { yPercent: 118, rotation: 7, transformOrigin: '0 100%', duration: 1.1, ease: 'power4.out', stagger: .055, scrollTrigger: { trigger: h, start: 'clamp(top 90%)', toggleActions: 'play none none reverse' } }));
-  const all = [...document.querySelectorAll('.band h3,.band p,.band li,.jobs article,.plaint tr,.nums>div,.btns,.contact p,.links li,#mform>*,footer>*,.chips button')].filter((n) => !n.closest('.ticket,.rig,.radio,.ridge,.tbody'));
+  const all = [...document.querySelectorAll('.band h3,.band p,.band li,.jobs article>div,.nums>div,.btns,.contact p,.links li,#mform>*,footer>*,.chips button')].filter((n) => !n.closest('.mach,.ticket,.rig,.radio,.ridge,.tbody'));
   const rise = all.filter((n) => !all.some((o) => o !== n && o.contains(n))), low = { opacity: 0, y: 54 * m };
   gsap.set(rise, low);
   ScrollTrigger.batch(rise, { start: 'clamp(top 94%)', onEnter: (b) => gsap.to(b, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: .08, overwrite: true }), onLeaveBack: (b) => gsap.to(b, { ...low, duration: .45, ease: 'power2.in', overwrite: true }) });

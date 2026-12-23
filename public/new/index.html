@@ -210,26 +210,25 @@
 <section class="band white" id="work">
   <div class="wrap">
     <h2>JobFinder, the job search system I built and run</h2>
+    <p class="lead">It tracks every application, reads job ads, and drafts tailored CVs that can only claim what is on file. Pick an ad and send it through.</p>
+    <div class="mach">
+      <svg id="cvm" viewBox="0 0 1320 440" role="img" aria-label="A machine on a conveyor belt. A job ad goes through a reader, each requirement is looked up in drawers marked Jobs, Degrees, Projects and Courses, a printer makes a CV from the facts found, and a gate stamps it as passed or stops it."></svg>
+      <p id="cvsay" role="status"></p>
+      <div class="btns"><span class="btns" id="cvads" role="group" aria-label="Job ad"><button type="button">Network engineer</button><button type="button">IT support</button><button type="button">Web developer</button></span><button type="button" id="cvlie">Slip in a false claim</button></div>
+    </div>
     <div class="jf">
       <div class="shots">
         <img class="lap" src="/new/jobfinder-laptop.webp" width="1440" height="900" alt="JobFinder dashboard on a laptop with a greeting, application counts and today’s tasks, using demo data">
         <img class="pho" src="/new/jobfinder-phone.webp" width="520" height="1125" alt="The same dashboard on a phone">
       </div>
       <div class="facts">
-        <p class="lead">It tracks every application, reads job ads, and drafts tailored CVs that can only claim what is on file. I direct AI coding agents to build it, and I test what they write.</p>
+        <h3>The real thing</h3>
+        <p>I direct AI coding agents to build it, and I test what they write. Agents can use the same API through MCP.</p>
         <dl class="nums"><div><dt>API routes</dt><dd>72</dd></div><div><dt>automated tests</dt><dd>226</dd></div></dl>
         <p class="small">Public release 7.3.1. React 18, TypeScript, Express and Python. Screens show demo data.</p>
         <p><a class="go" href="https://github.com/KIRONRAJ/JobFinder">See the code on GitHub</a></p>
       </div>
     </div>
-    <h3>How an ad becomes a CV</h3>
-    <ol class="flow">
-      <li><b>Read the ad</b>The full text is saved with the role, so the advert can vanish and nothing is lost.</li>
-      <li><b>Match evidence</b>Each requirement is tied to a recorded fact, or marked as a gap. Nothing is invented.</li>
-      <li><b>Build</b>A Python generator writes the document from those facts.</li>
-      <li><b>Gate</b>A script rejects the draft for wrong page count, private data or an unsupported claim.</li>
-      <li><b>Report</b>A Telegram bot sends the result to my phone. AI agents use the same API through MCP.</li>
-    </ol>
   </div>
 </section>
 
@@ -308,10 +307,10 @@
         <p>I have an open work visa with full work rights, a full New Zealand driver licence and a car. I can start with one week’s notice.</p>
       </div>
     </div>
-    <h3>IT and engineering</h3>
+    <div class="hrow"><h3>IT and engineering</h3><button type="button" id="still">Pause the pictures</button></div>
     <div class="jobs" id="jobs"></div>
     <h3>Work experience in New Zealand</h3>
-    <div class="jobs" id="jobs2"></div>
+    <div class="jobs pair" id="jobs2"></div>
   </div>
 </section>
 
@@ -319,15 +318,11 @@
 <section class="band lemon" id="skills">
   <div class="wrap">
     <h2>What I know, and how I know it</h2>
-    <div class="know">
-      <div><h3>Used on the job</h3><p>Linux and Windows server administration, hardening and patching. cPanel and WHM. VPS and dedicated servers, manual migrations. VLANs, network monitoring, load balancing, DNS. Huawei GPON OLTs and ONTs. Ticketing, SLAs, carrier escalation, remote support. HTML, CSS, JavaScript, jQuery, AJAX, basic SQL.</p></div>
-      <div><h3>Used in my own builds</h3><p>React, TypeScript, Node, Express, Python, Model Context Protocol, Telegram Bot API. Docker on a Raspberry Pi home lab with Pi-hole. Basic PowerShell. Arduino, relays, sensors and discrete circuits on degree team projects.</p></div>
-      <div><h3>Studied</h3><p>Cyber security, information security standards and operations, identity and access concepts. Routing and switching. AWS architecture. Django. UX research, wireframing and Figma.</p></div>
-    </div>
-    <div class="two">
-      <div><h3>Education</h3><table class="plaint" id="edu"><tbody></tbody></table></div>
-      <div><h3>Certificates and training</h3><table class="plaint" id="certs"><tbody></tbody></table></div>
-    </div>
+    <div class="know" id="know"></div>
+    <h3>Education</h3>
+    <ol class="edu" id="edu"></ol>
+    <h3>Certificates and training</h3>
+    <ul class="certs" id="certs"></ul>
   </div>
 </section>
 
@@ -406,8 +401,10 @@
 <script src="/new/gsap.min.js"></script>
 <script src="/new/ScrollTrigger.min.js"></script>
 <script src="/new/lenis.min.js"></script>
+<script src="/new/icons.js"></script>
 <script src="/new/main.js"></script>
 <script src="/new/road.js"></script>
+<script src="/new/scenes.js"></script>
 <script src="/new/motion.js"></script>
 </body>
 </html>

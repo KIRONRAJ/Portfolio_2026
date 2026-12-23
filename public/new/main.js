@@ -8,36 +8,45 @@ const glide = (id) => (window.lenis ? lenis.scrollTo('#' + id) : $(id).scrollInt
 const copy = async (text) => { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } };
 
 /* ---------- content ---------- */
+// say: the one line that is always shown. points: the detail, folded away.
 const JOBS = [
-  { role: 'Freelance web developer', org: 'Self-employed, Thrissur, India', when: 'July 2021 to June 2025', points: ['Built and looked after client websites in HTML, CSS, JavaScript, jQuery, AJAX and JSON.', 'Took requirements straight from clients and turned them into plans, then working responsive sites.', 'Tested and debugged each site before launch, and fixed what clients reported afterwards.'] },
-  { role: 'Software engineer, remote server support', org: 'Poornam Infovision (Bobcares), Kochi', when: 'April to July 2021', points: ['Supported Linux and Windows servers and web hosting around the clock, on shifts, for overseas hosting companies.', 'Hardened, patched and tuned servers, and set up VPS and dedicated machines.', 'Moved accounts and whole servers by hand, and found root causes with clients by phone, chat, email and ticket.'] },
-  { role: 'L2 NOC engineer', org: 'Keralavision Broadband, Thrissur', when: 'November 2017 to June 2019', points: ['Worked the tier between L1 support and L3 engineering on a 24/7 roster at a major Kerala internet provider.', 'Raised and chased faults with carriers Jio, Airtel, Vodafone and Powertel, and kept service to SLA.', 'Configured VLANs, monitoring and load balancing, and advised operators on Huawei GPON equipment.', 'Trained new starters, ran shift handovers and wrote procedures for repeat faults.'] },
+  { art: 'dev', role: 'Freelance web developer', org: 'Self-employed, Thrissur, India', when: 'July 2021 to June 2025', say: 'Client websites, from the first conversation to the last bug.', points: ['Built and looked after client websites in HTML, CSS, JavaScript, jQuery, AJAX and JSON.', 'Took requirements straight from clients and turned them into plans, then working responsive sites.', 'Tested and debugged each site before launch, and fixed what clients reported afterwards.'] },
+  { art: 'support', role: 'Software engineer, remote server support', org: 'Poornam Infovision (Bobcares), Kochi', when: 'April to July 2021', say: 'Linux and Windows servers for overseas hosting companies, on shifts, around the clock.', points: ['Hardened, patched and tuned servers, and set up VPS and dedicated machines.', 'Moved accounts and whole servers by hand.', 'Found root causes with clients by phone, chat, email and ticket.'] },
+  { art: 'noc', role: 'L2 NOC engineer', org: 'Keralavision Broadband, Thrissur', when: 'November 2017 to June 2019', say: 'The tier between L1 support and L3 engineering at a major internet provider, on a 24/7 roster.', points: ['Raised and chased faults with carriers Jio, Airtel, Vodafone and Powertel, and kept service to SLA.', 'Configured VLANs, monitoring and load balancing, and advised operators on Huawei GPON equipment.', 'Trained new starters, ran shift handovers and wrote procedures for repeat faults.'] },
 ];
 const LOCAL = [
-  { role: 'Delivery driver, part-time', org: 'Domino’s Pizza, Upper Hutt', when: 'November 2026 to now', points: ['Deliver orders in my own car, working to an under-15-minute out-the-door target.', 'Serve customers, take orders, handle cash and help in the kitchen between runs.'] },
-  { role: 'Production labourer', org: 'Tuatara Brewery, Brewtown, Upper Hutt', when: 'February to March 2026', points: ['Packed bottles and cans, and checked every batch for labels and fill levels before it left the line.'] },
+  { art: 'pizza', role: 'Delivery driver', org: 'Domino’s Pizza, Upper Hutt, part-time', when: 'November 2026 to now', say: 'Hot orders to the door in my own car, against an under-15-minute out-the-door target.', points: ['Serve customers, take orders, handle cash and help in the kitchen between runs.'] },
+  { art: 'cans', role: 'Production labourer', org: 'Tuatara Brewery, Brewtown, Upper Hutt', when: 'February to March 2026', say: 'Packed bottles and cans on the line.', points: ['Checked every batch for labels and fill levels before it left the line.'] },
+];
+const KNOW = [
+  ['Used on the job', [['Linux servers', 'terminal-2'], ['Windows servers', 'brand-windows'], ['Hardening and patching', 'shield-lock'], ['cPanel and WHM', 'layout-dashboard'], ['VPS and dedicated servers', 'server-2'], ['VLANs', 'network'], ['Network monitoring', 'activity-heartbeat'], ['Load balancing', 'arrows-split-2'], ['DNS', 'world'], ['Huawei GPON', 'router'], ['Ticketing and SLAs', 'ticket'], ['Carrier escalation', 'phone-call'], ['Remote support', 'headset'], ['HTML', 'brand-html5'], ['CSS', 'brand-css3'], ['JavaScript, jQuery, AJAX', 'brand-javascript'], ['Basic SQL', 'database']]],
+  ['Used in my own builds', [['React', 'brand-react'], ['TypeScript', 'brand-typescript'], ['Node and Express', 'brand-nodejs'], ['Python', 'brand-python'], ['Docker and Pi-hole on a Raspberry Pi', 'brand-docker'], ['Telegram bots', 'brand-telegram'], ['Model Context Protocol', 'plug-connected'], ['Basic PowerShell', 'brand-powershell'], ['Arduino, relays and sensors', 'cpu']]],
+  ['Studied', [['Cyber security', 'shield-check'], ['Identity and access', 'id'], ['Routing and switching', 'route'], ['AWS architecture', 'cloud'], ['Django', 'brand-django'], ['UX research and Figma', 'brand-figma']]],
 ];
 const EDU = [
-  ['Master of Information Technology (Cyber Security specialisation), with Merit', 'Whitecliffe College, Wellington. A grades in both security papers', '2025 to 2026'],
-  ['Web development, full stack', 'Mashupstack, Thiruvananthapuram', '2021 to 2022'],
-  ['Routing and switching, CCNA training', 'Vidya Engineering College, Thrissur', '2017 to 2018'],
-  ['Bachelor of Technology, Electronics and Communication Engineering', 'Jyothi Engineering College, Thrissur', '2013 to 2017'],
+  ['Master of Information Technology (Cyber Security specialisation), with Merit', 'Whitecliffe College, Wellington. A grades in both security papers', '2025 to 2026', 'school'],
+  ['Web development, full stack', 'Mashupstack, Thiruvananthapuram', '2021 to 2022', 'code'],
+  ['Routing and switching, CCNA training', 'Vidya Engineering College, Thrissur', '2017 to 2018', 'router'],
+  ['Bachelor of Technology, Electronics and Communication Engineering', 'Jyothi Engineering College, Thrissur', '2013 to 2017', 'circuit-resistor'],
 ];
 const CERTS = [
-  ['Google Cybersecurity Professional Certificate', '5 of 8 courses done', 'In progress'],
-  ['Advent of Cyber 2024 and 2025', 'TryHackMe', '2024, 2025'],
-  ['Google UX Design Professional Certificate', 'Coursera, all 7 courses', '2024'],
-  ['Responsive Web Design', 'freeCodeCamp, about 300 hours', '2021'],
-  ['cPanel Professional, WHM Administrator, System Administrator I and Sales Professional', 'cPanel', '2021'],
-  ['LiteSpeed web server proficiency', 'cPanel University', '2021'],
-  ['AWS Solutions Architect Associate course', 'Udemy course, not the AWS exam', '2020'],
-  ['Red Hat Certified System Administrator (RHCSA, RHEL 7)', 'Red Hat, three-year certification', 'Earned 2017'],
+  ['Google Cybersecurity Professional Certificate', '5 of 8 courses done', 'In progress', 'brand-google', 5 / 8],
+  ['Advent of Cyber 2024 and 2025', 'TryHackMe', '2024, 2025', 'flag'],
+  ['Google UX Design Professional Certificate', 'Coursera, all 7 courses', '2024', 'brush'],
+  ['Responsive Web Design', 'freeCodeCamp, about 300 hours', '2021', 'device-laptop'],
+  ['cPanel and WHM administration', 'cPanel, four certificates', '2021', 'server-cog'],
+  ['LiteSpeed web server proficiency', 'cPanel University', '2021', 'bolt'],
+  ['AWS Solutions Architect Associate course', 'Udemy course, not the AWS exam', '2020', 'brand-aws'],
+  ['Red Hat Certified System Administrator (RHCSA, RHEL 7)', 'Red Hat, three-year certification', 'Earned 2017', 'brand-redhat'],
 ];
 
-const jobRows = (list) => list.map((j) => el('article', {}, el('header', {}, el('h4', { textContent: j.role }), el('p', { textContent: j.org }), el('p', { textContent: j.when })), el('ul', {}, ...j.points.map((p) => el('li', { textContent: p })))));
-$('jobs').append(...jobRows(JOBS)); $('jobs2').append(...jobRows(LOCAL));
-const rows = (id, data) => $(id).tBodies[0].append(...data.map(([a, b, c]) => el('tr', {}, el('td', {}, a, el('small', { textContent: b })), el('td', { textContent: c }))));
-rows('edu', EDU); rows('certs', CERTS);
+const html = (id, list, f) => ($(id).innerHTML = list.map(f).join(''));
+const job = (j) => `<article><div class="sc" data-s="${j.art}"></div><div><h4>${j.role}</h4><p class="org">${j.org}<br>${j.when}</p><p>${j.say}</p><details><summary>More about this job</summary><ul>${j.points.map((p) => `<li>${p}</li>`).join('')}</ul></details></div></article>`;
+html('jobs', JOBS, job); html('jobs2', LOCAL, job);
+html('know', KNOW, ([t, list]) => `<div><h3>${t}</h3><ul class="chipset">${list.map(([n, i]) => `<li>${icon(i)}${n}</li>`).join('')}</ul></div>`);
+html('edu', EDU, ([a, b, c, i]) => `<li><span class="em">${icon(i)}</span><b>${a}</b><span>${b}</span><span>${c}</span></li>`);
+// A seal for each one. The ring shows how much of it is done.
+html('certs', CERTS, ([a, b, c, i, done = 1]) => `<li><span class="seal"><svg class="rib" viewBox="0 0 88 40" aria-hidden="true"><path d="M20 0h20L30 40l-9-9-12 3zM68 0H48l10 40 9-9 12 3z"/></svg><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="46" pathLength="100" stroke-dasharray="${done * 100} 100"/></svg>${icon(i)}</span><b>${a}</b><span>${b}</span><span>${c}</span></li>`);
 
 /* ---------- harbour lights ---------- */
 $('lights').innerHTML = Array.from({ length: 46 }, (_, i) => { const x = (i * 131) % 1590; const y = 494 + (i * 29) % 46 + (x > 860 && x < 1260 ? 34 : 0); return `<rect x="${x}" y="${y}" width="5" height="7" opacity="${.5 + (i % 5) / 10}"/>`; }).join('');
@@ -251,7 +260,7 @@ $('lights').innerHTML = Array.from({ length: 46 }, (_, i) => { const x = (i * 13
     education: () => EDU.forEach(([a, b, c]) => { p(a, 'c'); p('  ' + b + ', ' + c, 'd'); }),
     certs: () => CERTS.forEach(([a, b, c]) => { p(a, 'c'); p('  ' + b + ', ' + c, 'd'); }),
     projects: () => { link('Replay Attack Prevention in Smart Car IoT Systems', '#car'); link('JobFinder', 'https://github.com/KIRONRAJ/JobFinder'); link('Intelligent Aqua Farms', '/Projects/INTELLIGENT%20AQUA%20FARMS.pdf'); link('Wireless hearing assistance', '/Projects/WIRELESS%20HEARING%20ASSISTANCE.pdf'); },
-    skills: () => document.querySelectorAll('.know>div').forEach((d) => { p(d.children[0].textContent, 'c'); p('  ' + d.children[1].textContent, 'd'); }),
+    skills: () => document.querySelectorAll('.know>div').forEach((d) => { p(d.children[0].textContent, 'c'); p('  ' + [...d.querySelectorAll('li')].map((l) => l.textContent.trim()).join(', '), 'd'); }),
     contact: () => { link('contact@kironraj.com', 'mailto:contact@kironraj.com'); link('linkedin.com/in/kironrajop', 'https://linkedin.com/in/kironrajop'); link('github.com/KIRONRAJ', 'https://github.com/KIRONRAJ'); },
     resume: () => link('Open resume.pdf', '/resume.pdf'),
     hire: () => go('hiring', 'Opening the short version.'),
