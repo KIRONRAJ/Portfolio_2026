@@ -214,7 +214,7 @@ addEventListener('tab', () => again.restart(true));
 // A car on a night road drives to the hills, the lights come on, the sun rises, and the page opens out of the sun.
 const veil = $('veil');
 const ready = Promise.race([Promise.all([document.fonts.ready, new Promise((r) => (document.readyState === 'complete' ? r() : addEventListener('load', r)))]), new Promise((r) => setTimeout(r, 4000))]).then(() => soon(() => {}));
-if (calm || location.hash) { veil.remove(); ready.then(() => { ScrollTrigger.refresh(); $(location.hash.slice(1))?.scrollIntoView(); }); }
+if (calm || location.hash) { veil.remove(); ready.then(() => { ScrollTrigger.refresh(); location.hash === '#short' ? scrollTo(0, 0) : $(location.hash.slice(1))?.scrollIntoView(); }); }
 else {
   lenis.stop();
   // same road as the drawing: t is 1 next to you and 0 at the horizon
