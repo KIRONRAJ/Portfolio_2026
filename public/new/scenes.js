@@ -234,7 +234,7 @@ document.querySelectorAll('.sc').forEach((n) => soon(() => { const s = SCENES[n.
 const follow = (box, X, W, H) => {
   const cam = { c: X }; let vw = W - X, was;
   const view = () => { const v = `${Math.max(X, Math.min(W - vw, cam.c - vw / 2)).toFixed(1)} 0 ${vw} ${H}`; if (v !== was) box.setAttribute('viewBox', was = v); };
-  new ResizeObserver(() => { vw = Math.round(Math.min(W - X, box.clientWidth / .77 || W)); view(); }).observe(box.parentNode);
+  new ResizeObserver(() => { vw = Math.round(Math.min(W - X, box.clientWidth / (box.clientWidth > 700 ? .68 : .77) || W)); view(); }).observe(box.parentNode);
   return [cam, view];
 };
 

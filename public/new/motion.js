@@ -12,7 +12,7 @@ lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add((t) => lenis.raf(t * 1
 /* ---------- skylines between sections ---------- */
 const box = (x, w, h) => `M${x} 220V${160 - h}h${w}V220z`;
 const city = [[0, 60, 40], [66, 44, 84], [116, 70, 58], [192, 38, 112], [236, 64, 70], [306, 52, 96], [470, 46, 78], [522, 74, 52], [602, 40, 120], [648, 66, 82], [720, 54, 60], [1010, 60, 92], [1076, 42, 128], [1124, 76, 66], [1206, 48, 104], [1260, 68, 74], [1334, 40, 118], [1380, 70, 56], [1456, 52, 90], [1514, 86, 48]];
-const lit = city.map(([x, w, h], i) => [0, 1, 2, 3].map((k) => (i * 7 + k * 5) % 3 ? `<rect x="${x + 9 + (k % 2) * (w / 2 - 4)}" y="${172 - h + (k >> 1) * 20}" width="7" height="9"/>` : '').join('')).join('');
+const lit = city.map(([x, w, h], i) => [0, 1, 2, 3].map((k) => (i * 7 + k * 5) % 3 && 172 - h + (k >> 1) * 20 < 148 ? `<rect x="${x + 9 + (k % 2) * (w / 2 - 4)}" y="${172 - h + (k >> 1) * 20}" width="7" height="9"/>` : '').join('')).join('');
 const beehive = 'M800 220v-54h14l8-22h12l8-20h12l8-16h36l8 16h12l8 20h12l8 22h14v54z';
 const wave = (y, a) => { let d = `M-200 ${y}`; for (let x = -200; x < 1800; x += 200) d += `q50 ${-a} 100 0t100 0`; return d + 'V220H-200z'; };
 const tree = (x, s) => `M${x} 160l${-15 * s} 0 ${10 * s} ${-24 * s} ${-7 * s} 0 ${12 * s} ${-28 * s} ${12 * s} ${28 * s} ${-7 * s} 0 ${10 * s} ${24 * s}z`;
@@ -40,8 +40,12 @@ for (const [id, [bk, fr, extra = '']] of Object.entries(RIDGE)) soon(() => {
 const HEADS = [...document.querySelectorAll('.band h2,.contact h2')];
 if (!calm) HEADS.forEach((h) => h.replaceChildren(...h.textContent.split(' ').flatMap((w) => { const o = document.createElement('span'), i = document.createElement('span'); o.className = 'w'; i.textContent = w; o.append(i); return [o, ' ']; })));
 
-gsap.matchMedia().add({ wide: '(min-width: 761px) and (prefers-reduced-motion: no-preference)', slim: '(max-width: 760px) and (prefers-reduced-motion: no-preference)' }, (self) => {
-  const { slim } = self.conditions; let off;
+// Where an element sits on the page, whatever is moving it at the time.
+const yOf = (n) => { let y = 0; for (; n; n = n.offsetParent) y += n.offsetTop; return y; };
+const PLATES = '(min-width: 761px) and (min-height: 560px) and (min-aspect-ratio: 1/1)', BAR = 56; // same as in style.css; the header's height
+
+gsap.matchMedia().add({ wide: '(min-width: 761px) and (prefers-reduced-motion: no-preference)', slim: '(max-width: 760px) and (prefers-reduced-motion: no-preference)', dock: PLATES + ' and (prefers-reduced-motion: no-preference)' }, (self) => {
+  const { slim, dock } = self.conditions; let off;
   const then = (f) => soon(() => off || self.add(f)); // a piece of the set-up, dropped if the screen has changed size meanwhile
   const m = slim ? .5 : 1, H = () => $('stage').offsetHeight, k = () => $('l-near').clientWidth / 1600, S = () => $('road').offsetHeight;
   // Opening. The eye moves forward and down to the road: each layer has its own speed and its own growth, set by how far away it is.
@@ -71,6 +75,8 @@ gsap.matchMedia().add({ wide: '(min-width: 761px) and (prefers-reduced-motion: n
   }
 
   const drift = (el, from, to, trigger = el, start = 'top bottom', end = 'bottom top') => gsap.fromTo(el, from, { ...to, ease: 'none', scrollTrigger: { trigger, start, end, scrub: .7 } });
+  // A block that fills the screen shows all of its text just before it comes to rest, however low the text sits.
+  const when = (t) => Math.max(1, Math.min(yOf(t.trigger) - innerHeight * .94, yOf(t.trigger.closest('.plate:not(:has(.sub)),.sub,section')) - innerHeight * .2));
   for (const id in RIDGE) then(() => { const r = $(id).querySelector('.ridge');
     drift(r.querySelector('.bk'), { y: 130 * m }, { y: -80 * m }, r); drift(r.querySelector('.fr'), { y: 34 * m }, { y: 0 }, r, 'top bottom', 'top 35%');
     drift(r.querySelector('.nl'), { y: 190 * m, x: -60 * m }, { y: -120 * m, x: 0 }, r); drift(r.querySelector('.nr'), { y: 240 * m, x: 70 * m }, { y: -150 * m, x: 0 }, r);
@@ -80,31 +86,31 @@ gsap.matchMedia().add({ wide: '(min-width: 761px) and (prefers-reduced-motion: n
   drift('#aqua .fr path', { x: -120 }, { x: 120 }, '#aqua .ridge'); drift('#aqua .bk path', { x: 120 }, { x: -120 }, '#aqua .ridge');
   document.querySelectorAll('.deepbg i').forEach((o) => drift(o, { y: 380 * m }, { y: -380 * m }, o.closest('section')));
   });
-  for (const [sel, d] of [['.band h2', 22], ['.lap', 44], ['.pho', 130], ['.mach', 26], ['.shift', 26], ['.nums', 34], ['.rig', 56], ['.radio', 56], ['.ticket', 34], ['.term', 40], ['.arch', 46], ['#mform', 46]]) then(() => document.querySelectorAll(sel).forEach((n) => drift(n, { y: d * m }, { y: -d * m }, n.closest('section'))));
+  for (const [sel, d] of [['.band h2', 22], ['.lap', 44], ['.pho', 130], ['.mach', 26], ['.shift', 26], ['.nums', 34], ['.rig', 56], ['.radio', 56], ['.ticket', 34], ['.term', 40], ['.arch', 46], ['#mform', 46]]) then(() => document.querySelectorAll(sel).forEach((n) => drift(n, { y: d * m }, { y: -d * m }, n.closest('.plate,section'))));
   then(() => {
-  if (!slim) document.querySelectorAll('.know>div').forEach((n, i) => drift(n, { y: [10, 40, 70][i] }, { y: [-10, -40, -70][i] }, '.know'));
+  if (!slim) document.querySelectorAll('.know>div').forEach((n, i) => drift(n, { y: [10, 40, 70][i] }, { y: [-10, -40, -70][i] }, n.closest('.plate')));
   document.querySelectorAll('.contact [data-y]').forEach((n) => drift(n, { y: 1.8 * n.dataset.y * m }, { y: 0 }, '#contact', 'top bottom', 'bottom bottom'));
   });
 
   /* scroll effects: big pieces tilt and grow into place, words rise, everything else floats up in turn */
   const flat = { scale: 1, rotation: 0, rotationX: 0 }, tilt = { transformPerspective: 1100, transformOrigin: '50% 100%' };
   for (const [sel, a] of [['.mach', { scale: .9, rotation: -1.6 }], ['.shift', { scale: .9, rotation: 1.6 }], ['.lap', { scale: .7, rotationX: 62, ...tilt }], ['.pho', { scale: .6, rotation: 12 }], ['.rig', { scale: .84, rotation: -3 }], ['.radio', { scale: .84, rotation: 3.5 }], ['.arch', { scale: .8, rotation: -5 }], ['.ticket', { scale: .88, rotation: -2.5 }], ['.term', { scale: .84, rotationX: 20, ...tilt }], ['#mform', { scale: .9, rotation: 2.2 }]])
-    then(() => drift(sel, { ...flat, ...a }, flat, sel, 'top bottom', 'clamp(top 42%)'));
+    then(() => { const n = document.querySelector(sel); dock ? drift(n, { ...flat, ...a }, flat, n.closest('.plate,section'), 'top bottom', 'top 14%') : drift(n, { ...flat, ...a }, flat, n, 'top bottom', 'clamp(top 42%)'); });
   then(() => {
   document.querySelectorAll('.nums dd').forEach((d) => { const o = { n: 0 }, end = +(d.dataset.n ??= d.textContent); // kept, in case the phone is turned while it counts
     gsap.to(o, { n: end, duration: 1.6, ease: 'power3.out', onUpdate: () => (d.textContent = Math.round(o.n)), scrollTrigger: { trigger: d, start: 'clamp(top 88%)', once: true } }); });
-  document.querySelectorAll('.seal').forEach((n) => gsap.from(n, { rotationY: -200, scale: .5, transformPerspective: 500, duration: 1.2, ease: 'back.out(1.5)', scrollTrigger: { trigger: n.closest('li'), start: 'clamp(top 88%)', toggleActions: 'play none none reverse' } }));
+  document.querySelectorAll('.seal').forEach((n) => gsap.from(n, { rotationY: -200, scale: .5, transformPerspective: 500, duration: 1.2, ease: 'back.out(1.5)', scrollTrigger: { trigger: n.closest('li'), start: dock ? when : 'clamp(top 88%)', toggleActions: 'play none none reverse' } }));
   });
   HEADS.forEach((h) => then(() => gsap.from(h.querySelectorAll('.w>span'), { yPercent: 118, rotation: 7, transformOrigin: '0 100%', duration: 1.1, ease: 'power4.out', stagger: .055, scrollTrigger: { trigger: h, start: 'clamp(top 90%)', toggleActions: 'play none none reverse' } })));
   then(() => {
   const all = [...document.querySelectorAll('.band h3,.band p,.band li,.jobs article>div,.nums>div,.btns,.contact p,.links li,#mform>*,footer>*,.chips button')].filter((n) => !n.closest('.mach,.shift,.ticket,.rig,.radio,.ridge,.tbody'));
   const rise = all.filter((n) => !all.some((o) => o !== n && o.contains(n))), low = { opacity: 0, y: 54 * m };
   gsap.set(rise, low);
-  ScrollTrigger.batch(rise, { start: 'clamp(top 94%)', onEnter: (b) => gsap.to(b, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: Math.min(.08, .5 / b.length), overwrite: true }), onLeaveBack: (b) => gsap.to(b, { ...low, duration: .45, ease: 'power2.in', overwrite: true }) });
+  ScrollTrigger.batch(rise, { start: dock ? when : 'clamp(top 94%)', onEnter: (b) => gsap.to(b, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: Math.min(.08, .5 / b.length), overwrite: true }), onLeaveBack: (b) => gsap.to(b, { ...low, duration: .45, ease: 'power2.in', overwrite: true }) });
   });
   then(() => {
-  // The section you leave sinks back a little as the next one comes over it.
-  document.querySelectorAll('.band>.wrap').forEach((w) => gsap.fromTo(w, { scale: 1, opacity: 1 }, { scale: .93, opacity: .3, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: { trigger: w, start: 'bottom 42%', end: 'bottom -10%', scrub: true } }));
+  // What you leave falls behind: it moves up more slowly, shrinks and fades as the next thing comes over it.
+  document.querySelectorAll('.plate').forEach((w) => gsap.fromTo(w, { scale: 1, opacity: 1, y: 0 }, { scale: .9, opacity: dock ? 0 : .3, y: () => (dock ? innerHeight * .2 : 0), transformOrigin: '50% 100%', ease: 'none', scrollTrigger: { trigger: w, start: dock ? 'bottom 96%' : 'bottom 42%', end: dock ? 'bottom 30%' : 'bottom -10%', scrub: true, invalidateOnRefresh: true } }));
   // The little car in the header shows how far down the page you are.
   const car = document.querySelector('.prog'), way = gsap.quickTo(car, 'scaleX', { duration: .25 });
   gsap.fromTo(car, { x: 0 }, { x: () => car.parentElement.clientWidth - car.clientWidth, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .5, onUpdate: (s) => way(-s.direction) } });
@@ -117,6 +123,82 @@ ScrollTrigger.addEventListener('refresh', () => ScrollTrigger.getAll().forEach((
   if (t.vars.scrub || !t.progress) return;
   t.animation?.play(); t.vars.onEnter?.(t); if (t.vars.once) t.kill(false, true);
 }));
+
+/* ---------- one thing at a time ---------- */
+// A stop is a scroll position where whole blocks sit under the header. On a wide screen one push of the wheel, or one key, glides to the next stop.
+// Whatever else moves the page (a finger, the scrollbar, the Tab key) comes to rest on the nearest stop.
+const idle = gsap.delayedCall(.18, () => settle()).pause();
+let stops = [], at = 0, goal = 0, began = -1e4, ends = 0, finger = false, seek = null;
+const near = (y, list = stops) => list.reduce((a, b) => (Math.abs(b - y) < Math.abs(a - y) ? b : a), list[0]);
+const plates = () => !calm && matchMedia(PLATES).matches;
+function plan() {
+  if (calm) return;
+  const room = innerHeight - BAR, dock = plates(), max = document.documentElement.scrollHeight - innerHeight, all = [0];
+  // a plate made of two parts is one stop if it fits, and one stop for each part if it does not
+  const list = [...document.querySelectorAll('#car,.plate,#contact')].flatMap((n) => (n.offsetHeight > room + 2 && n.querySelector('.sub') ? [...n.querySelectorAll('.sub')] : [n]));
+  for (const n of list) {
+    const y = yOf(n) - BAR, h = n.id === 'car' ? yOf($('lab').querySelector('.paper')) + $('lab').querySelector('.paper').offsetHeight + 18 - yOf(n) : n.offsetHeight;
+    if (!dock) { all.push(n.id === 'car' ? y : y - 20); continue; }
+    const k = Math.max(1, Math.ceil((h - 24) / room)); // too tall for this screen: stop at its top, then again at its end
+    for (let i = 0; i < k; i++) all.push(y + (k > 1 ? (h - room) * i / (k - 1) : 0));
+  }
+  stops = [...new Set(all.map((y) => Math.round(Math.min(max, Math.max(0, y)))))].sort((a, b) => a - b);
+}
+window.STOPS = () => stops;
+const travelling = () => performance.now() < ends;
+const to = (y, sec) => { goal = y; began = performance.now(); ends = began + sec * 1000; lenis.scrollTo(y, { duration: sec, easing: gsap.parseEase('power2.inOut'), force: true }); };
+const step = (dir) => {
+  const y = travelling() ? goal : lenis.scroll, next = dir > 0 ? stops.find((s) => s > y + 4) : stops.filter((s) => s < y - 4).pop();
+  if (next !== undefined) to(next, Math.min(y, next) < stops[1] ? 1.7 : 1.05); // the flight down to the road is the longest
+};
+function settle() {
+  if (!stops.length || finger || travelling() || lenis.isStopped || lenis.isScrolling === 'smooth' || $('sv').open) return;
+  const y = lenis.scroll, dock = plates(), fits = (n) => { const a = yOf(n); return stops.filter((s) => a >= s + BAR && a + n.offsetHeight <= s + innerHeight); };
+  const shown = seek ? fits(seek) : []; seek = null;
+  const s = near(y, shown.length ? shown : stops), gap = s - y, dir = lenis.direction || 1;
+  at = stops.indexOf(s);
+  if (Math.abs(gap) < 1.5) return;
+  // On a phone the text is taller than the screen, so only help when a block has almost arrived.
+  if (!dock && (gap * dir < -40 || gap * dir > innerHeight * .2 || document.activeElement.matches('input,textarea'))) return;
+  to(s, dock ? .7 : .45);
+}
+if (!calm) {
+  lenis.on('scroll', () => idle.restart(true));
+  let last = 0, seen = -1e4, ready = true, sum = 0, speed = 0, low = 0;
+  addEventListener('wheel', (e) => {
+    if (!plates() || e.ctrlKey || lenis.isStopped || $('sv').open) return;
+    let d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX; if (e.deltaMode) d *= 40;
+    if (!d) return;
+    // A trackpad keeps sending smaller and smaller pushes after the fingers lift. Only a pause, a turn, a clear speeding up or a steady wheel counts as a new one.
+    // It is the speed that is compared, smoothed, because a busy computer sends its pushes late and several rolled into one.
+    const now = performance.now(), size = Math.abs(d), gap = e.timeStamp - seen, same = size === last && size >= 40 && gap > 40, pause = gap > 450 || (gap > 160 && (size < 8 || same)) || d * sum < 0;
+    seen = e.timeStamp; last = size;
+    if (pause) speed = low = sum = 0;
+    if (gap < 70) { speed += (size / Math.max(1, gap / 16) - speed) * .35; low = Math.min(low, speed); }
+    const more = same || speed > low * 1.5 + 6;
+    for (let n = e.target; n && n !== document.body; n = n.parentElement) // the terminal scrolls by itself until it reaches its end
+      if (n.scrollHeight > n.clientHeight + 1 && (d > 0 ? n.scrollTop + n.clientHeight < n.scrollHeight - 1 : n.scrollTop > 0) && /auto|scroll/.test(getComputedStyle(n).overflowY)) { ready = false; return; }
+    e.preventDefault(); e.stopPropagation();
+    if (now - began < 700) { ready = false; low = speed; sum = d; return; }
+    if (pause) ready = true; else if (more && !travelling()) ready = true;
+    sum += d;
+    if (ready && Math.abs(sum) >= 10) { ready = false; step(Math.sign(d)); }
+  }, { capture: true, passive: false });
+  addEventListener('keydown', (e) => {
+    const dir = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key];
+    if (!dir || !plates() || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || lenis.isStopped || $('sv').open) return;
+    if (e.target.closest(e.key === ' ' ? 'input,textarea,button,a,summary,[tabindex]' : 'input,textarea,[tabindex],[popover]')) return;
+    e.preventDefault(); if (performance.now() - began > 500) step(dir);
+  });
+  addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) { seek = e.target; idle.restart(true); } });
+  addEventListener('touchstart', () => { finger = true; }, { passive: true });
+  for (const n of ['touchend', 'touchcancel']) addEventListener(n, (e) => { finger = e.touches.length > 0; idle.restart(true); }, { passive: true });
+}
+// After the window changes size the same thing is still in front of you.
+ScrollTrigger.addEventListener('refresh', () => {
+  const was = stops.length; plan();
+  if (was === stops.length && plates() && !travelling() && !finger && !lenis.isStopped) lenis.scrollTo(stops[at], { immediate: true, force: true }); else idle.restart(true);
+});
 
 // Clouds, birds, the ferry and the water stop while their section is out of view, so a phone is not drawing them for nothing.
 const eye = new IntersectionObserver((l) => l.forEach((e) => e.target.classList.toggle('away', !e.isIntersecting)), { rootMargin: '10%' });

@@ -87,11 +87,16 @@ h1{font-size:clamp(60px,10vw,136px);font-weight:800;letter-spacing:-.035em;line-
 #air{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .pkt{position:absolute;left:0;top:0;pointer-events:none;font:600 16px/1 var(--mono);padding:8px 10px;border-radius:5px;background:var(--c);color:#0c2529;white-space:nowrap}
 
+/* the button that plays the story glows until it is pressed */
+.labin{isolation:isolate}#go:not(.busy)::before,#go:not(.busy)::after{content:'';position:absolute;inset:0;z-index:-1;border-radius:6px;pointer-events:none}
+#go:not(.busy)::before{box-shadow:0 0 0 4px #ffe07a99,0 0 30px 10px #ffe07ad9;opacity:.75}
+@media(prefers-reduced-motion:no-preference){#go:not(.busy)::before{animation:glow 1.3s ease-in-out infinite alternate}#go:not(.busy)::after{border:3px solid var(--lemon);animation:halo 2.6s ease-out infinite}@keyframes glow{from{opacity:.12}to{opacity:1}}@keyframes halo{0%{transform:none;opacity:1}55%,100%{transform:scale(1.2,1.75);opacity:0}}}
+
 /* what the signal says */
 .lab{position:relative;background:var(--deep);padding:clamp(20px,2.4vw,30px) var(--g) clamp(120px,14vw,200px)}
 .labin{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px clamp(32px,5vw,72px)}
 .story>div{min-height:142px}.story h3{font-size:clamp(25px,2.4vw,31px);margin-bottom:8px}.story p{margin:0;max-width:46ch}
-#go{background:var(--lemon);color:var(--deep);min-height:54px;min-width:210px;font-size:18px}#go:hover{background:#fff}#go.busy{background:#0c4751;color:#fff}#go.busy:hover{background:#0f5863}
+#go{position:relative;background:var(--lemon);color:var(--deep);min-height:54px;min-width:210px;font-size:18px}#go:hover{background:#fff}#go.busy{background:#0c4751;color:#fff}#go.busy:hover{background:#0f5863}
 .sig{display:grid;grid-template-columns:1fr 1fr;gap:18px clamp(20px,2.6vw,36px)}.sig p{font-weight:600;font-size:16px;margin:0 0 8px}
 .strip ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .strip ol+ol{margin-top:6px}.strip li{height:56px;padding:9px 9px 7px;border-radius:6px;background:#0c4751;display:flex;flex-direction:column;justify-content:space-between;transition:background .2s,color .2s}
@@ -134,7 +139,7 @@ table{border-collapse:collapse;width:100%}
 .shift{margin:22px 0 clamp(48px,6vw,76px);background:#0b4a52;color:#fff;border-radius:22px;padding:22px 22px 32px;box-shadow:inset 0 -12px 0 #06323a,inset 0 5px 0 #3b8f96}.shift>svg{display:block;width:100%;height:auto;border-radius:12px;background:#17434f}
 .shift text{font:600 18px 'Instrument Sans',sans-serif;fill:#0c2529}.shift .w{fill:#fff}.shift .hd{font:600 22px var(--disp);fill:#fff}.shift .z{font-family:var(--disp);fill:#cfe9e2}
 .sayrow{display:flex;gap:14px 28px;align-items:center;justify-content:space-between;margin-top:16px}.sayrow p{margin:0;max-width:none;font-weight:500;font-size:18px;min-height:1.6em}.sayrow button{flex:none}
-.ai{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:14px clamp(16px,2.5vw,34px)}.ai li{display:flex;align-items:center;gap:9px;font-weight:500;font-size:16px;line-height:1.2}.ai svg{display:block;width:26px;height:26px}@media(max-width:1100px){.ai{display:grid;grid-template-columns:repeat(4,auto);justify-content:start}}
+.ai{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:14px clamp(16px,2.5vw,34px)}.ai li{display:flex;align-items:center;gap:9px;font-weight:500;font-size:16px;line-height:1.2}.ai svg{display:block;width:26px;height:26px}@media(max-width:1100px){.ai{display:grid;grid-template-columns:repeat(5,auto);justify-content:start}}
 
 /* aqua rig */
 .rig{--wat:light-dark(#3aa7bd,#1f7488);--gls:light-dark(#fff,#0f3a42);--edge:light-dark(#0b4a52,#8fb9b8);--pip:light-dark(#a9bcb9,#5b7679);--root:light-dark(#f0dcb0,#e6cfa4);--soil:light-dark(#6b4a2e,#3e2a1a);--grain:light-dark(#8a6440,#5a3f28);--win2:light-dark(#e4f4e4,#0a2b31);background:#0b5a63;border-radius:22px;padding:22px 22px 30px;color:#fff;box-shadow:inset 0 -12px 0 #073f46,inset 0 5px 0 #3b8f96}@supports not (color:light-dark(#fff,#000)){/* aqua rig */
@@ -221,8 +226,44 @@ footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;ma
 @media(max-height:500px){.stage{min-height:260px}.layer{bottom:-44px}.intro{padding-top:18px}h1{font-size:52px}.intro p{max-width:50ch;font-size:16px;margin-top:6px}}
 @media(max-width:1100px){.links :is(a,button){gap:10px;padding-inline:12px}.links svg{width:26px;height:26px}.links span{font-size:15px;text-wrap:balance}}
 @media(max-width:380px){.svl .btn+.btn{grid-column:1/-1}}
-@media(max-width:600px){.ai{justify-content:space-between;gap:20px 6px}.shift{padding-inline:14px}.sayrow{flex-direction:column;align-items:stretch}.sayrow p{min-height:3.2em}.ai li{flex-direction:column;gap:7px;font-size:14px;text-align:center}.ai svg{width:28px;height:28px}}
-.jf~h3+p{max-width:none}
+@media(max-width:600px){.ai{grid-template-columns:repeat(3,1fr);gap:20px 6px}.shift{padding-inline:14px}.sayrow{flex-direction:column;align-items:stretch}.sayrow p{min-height:3.2em}.ai li{flex-direction:column;gap:7px;font-size:14px;text-align:center}.ai svg{width:28px;height:28px}}
+.oneline{max-width:none}
 @media(max-width:310px){.cta{gap:6px}.down{font-size:14px;padding:12px 10px}#short{padding-inline:10px}}
 @media(min-width:761px) and (max-width:900px){.top nav{margin-right:-5px}.top nav a{padding-inline:5px;font-size:15px}}
 main>.away *{animation-play-state:paused!important}
+/* One thing per screen. On a wide screen each .plate fills the space under the header, so nothing is cut when the page comes to rest (motion.js, "one thing at a time").
+   The strip under a section's last plate is where the next skyline comes up. */
+@media(min-width:761px) and (min-height:560px) and (min-aspect-ratio:1/1){
+:root{--room:calc(100svh - 56px)}html{scroll-padding-top:56px}
+.drive{scroll-margin-top:0;min-height:calc(var(--room) + clamp(110px,14vw,200px))}.road{flex-basis:clamp(236px,var(--room) - 372px,640px)}.lab{padding-bottom:calc(clamp(110px,14vw,200px) + 20px)}
+.band{padding-block:0 clamp(110px,14vw,200px)}#terminal{padding-bottom:0}.band h2{max-width:none}
+.plate{min-height:var(--room);padding-block:22px;display:grid;align-content:center}.plate:not(.two,.jf,.about){grid-template-columns:minmax(0,1fr)}
+.jf,.about,.know,.edu,.ticket{margin-block:0}.lead{margin-top:14px}
+.mach{width:100%;max-width:calc((var(--room) - 326px)*3 + 44px);margin:14px 0 0}
+.shift{width:100%;max-width:calc((var(--room) - 316px)*3.02 + 44px);margin:10px 0 30px}.ai{margin-top:4px}
+.about{grid-template-columns:clamp(280px,54svh,480px) 1fr}
+.jobs{display:block;margin:0}.jobs article{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.jobs.pair{display:grid;margin:8px 0 0}.jobs.pair .sc{width:100%;max-width:calc((var(--room) - 370px)*1.6)}
+.rig svg{max-height:calc(var(--room) - 500px)}
+.know,.ticket{margin-top:30px}.sub+.sub{margin-top:40px}.edu{margin-top:42px}.certs{margin:12px 0 0;gap:24px clamp(20px,3vw,40px)}.seal{margin-bottom:22px}
+.red .btns{margin:18px 0 0}#fwdsay{margin-top:8px}
+.tbody{height:clamp(180px,var(--room) - 330px,420px)}
+.contact{display:flex;flex-direction:column;min-height:var(--room);padding-block:28px 14px}.contact .wrap{width:100%}.contact .two{margin-block:auto}footer.wrap{margin-top:20px!important}
+}
+/* the same on a laptop with a short screen: smaller type and tighter boxes, and the certificates get a screen of their own */
+@media(min-width:761px) and (min-height:560px) and (max-height:880px) and (min-aspect-ratio:1/1){
+.plate:has(>.sub){display:block;min-height:0;padding:0}.sub{min-height:var(--room);display:grid;align-content:center;padding-block:14px}.sub+.sub{margin-top:0}
+}
+@media(min-width:761px) and (min-height:560px) and (max-height:800px) and (min-aspect-ratio:1/1){
+.plate{padding-block:12px}.band h2,.contact h2{font-size:clamp(32px,6svh,46px)}.lead{font-size:17.5px;margin:8px 0 10px;line-height:1.5}.plate>.lead{max-width:none}.plate p{margin-bottom:10px}
+.lab{padding-top:16px}.story>div{min-height:116px}.story h3{font-size:24px;margin-bottom:4px}.story p,.sig p,.paper{font-size:15.5px;line-height:1.45}.strip li{height:46px;padding:7px 8px 5px}.strip svg{height:13px}#go{min-height:48px}.labin{row-gap:12px}.sig{row-gap:8px}.road{flex-basis:clamp(236px,var(--room) - 316px,640px)}.title{padding-top:14px}.title h2{font-size:clamp(30px,6svh,44px)}
+.mach,.shift,.rig,.radio{padding:14px 16px 26px}.mach{max-width:calc((var(--room) - 268px)*3 + 32px);margin-top:4px}#cvsay{margin-top:10px;font-size:17px}.mach .btns{margin-top:8px}
+.shift{max-width:calc((var(--room) - 300px)*3.02 + 32px);margin:4px 0 18px}.sayrow{margin-top:10px}.sayrow p{font-size:17px}h3{margin-bottom:8px}
+.jobs.pair .sc{max-width:calc((var(--room) - 326px)*1.6)}.jobs h4{font-size:27px}
+#aqua .two{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:40px}.rig{display:grid;grid-template-columns:3fr 2fr;gap:0 16px;align-content:start}.rig svg{grid-row:1/span 5;max-height:none}.rig canvas{height:clamp(56px,var(--room) - 520px,96px);margin:0}.rig .lamps{gap:4px 14px;margin:10px 0 6px;font-size:14.5px}#aqsay{font-size:15.5px;line-height:1.35;min-height:4.1em}#valve{min-height:50px;font-size:20px;align-self:start}.rig .btns{gap:7px;margin-top:6px}.rig .btns button{min-height:44px;padding:8px 12px;font-size:15px}.lbl text{font-size:23px}
+.radio canvas{height:clamp(110px,var(--room) - 470px,190px)}
+.know{margin-top:18px;gap:18px clamp(28px,4vw,56px)}.chipset{gap:7px}.chipset li{min-height:37px;padding:5px 12px 5px 9px;font-size:15.5px}.chipset svg{width:20px;height:20px}
+.ticket{margin-top:12px}.ticket>*{padding:16px 24px}.punch label{min-height:44px;font-size:19px}.brief h3{font-size:29px}.brief ul{margin:12px 0}.brief li{margin-bottom:9px;font-size:16px;line-height:1.38}.brief li b{font-size:19px;margin-bottom:1px}.stub div+div{margin-top:12px}.stub dd{font-size:19px}.red .btns{margin-top:12px}#fwdsay{margin-top:4px}
+.term{margin-top:16px}.tbody{height:clamp(180px,var(--room) - 290px,420px)}
+.contact{padding-block:16px 6px}.mail{margin:12px 0;font-size:27px}.links :is(a,button){min-height:62px;padding-block:9px}#mform{padding:18px 24px}#mform input,#mform textarea{padding:9px 12px;margin-bottom:10px}#mform textarea{height:clamp(76px,var(--room) - 480px,150px)}#mform p{margin-top:8px;font-size:14.5px}#mform label{margin-bottom:3px}footer.wrap{margin-top:6px!important}
+}

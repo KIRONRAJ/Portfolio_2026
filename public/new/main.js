@@ -45,6 +45,8 @@ const copy = async (text) => { try { await navigator.clipboard.writeText(text); 
       n.connect(filter('highpass', 70, filter('peaking', 340, filter('peaking', 760, filter('lowpass', 1700, g), 7), 8))); n.start(); // the bumps are what small speakers can play
     },
     hush: () => engine?.gain.setTargetAtTime(0, ctx.currentTime, .05),
+    // a foot on the driveway: the heel lands, then the sole scuffs. near is 1 in front of you and less up the road
+    step: (left, near) => { hiss(0, .05, filter('lowpass', left ? 1500 : 1250, env(.26 * near, 0, .05, .002))); tone('sine', left ? 190 : 168, 0, .05, env(.06 * near, 0, .05, .002), 90); hiss(.045, .07, filter('bandpass', left ? 2500 : 2150, env(.26 * near, .045, .07, .012))); },
     horn: () => { const g = filter('lowpass', 520, env(.095, 0, 1.7, .12)); tone('sawtooth', 98, 0, 1.7, g); tone('sawtooth', 123.5, 0, 1.7, g); },
     printer: () => { for (let i = 0; i < 8; i++) { hiss(i * .17, .12, filter('bandpass', i % 2 ? 1500 : 2100, env(.2, i * .17, .12, .02))); tone('square', i % 2 ? 210 : 260, i * .17, .12, env(.02, i * .17, .12)); } },
   };
@@ -100,7 +102,7 @@ const CERTS = [
 
 const html = (id, list, f) => ($(id).innerHTML = list.map(f).join(''));
 const job = (j) => `<article><div class="sc" data-s="${j.art}"></div><div><h4>${j.role}</h4><p class="org">${j.org}<br>${j.when}</p><p>${j.say}</p><details><summary>More about this job</summary><ul>${j.points.map((p) => `<li>${p}</li>`).join('')}</ul></details></div></article>`;
-html('jobs', JOBS, job); html('jobs2', LOCAL, job);
+html('jobs', JOBS, (j, i) => `<div class="plate">${i ? '' : '<h3>IT and engineering</h3>'}${job(j)}</div>`); html('jobs2', LOCAL, job);
 html('know', KNOW, ([t, list]) => `<div><h3>${t}</h3><ul class="chipset">${list.map(([n, i]) => `<li>${icon(i)}${n}</li>`).join('')}</ul></div>`);
 html('edu', EDU, ([a, b, c, i]) => `<li><span class="em">${icon(i)}</span><b>${a}</b><span>${b}</span><span>${c}</span></li>`);
 // A seal for each one. The ring shows how much of it is done.

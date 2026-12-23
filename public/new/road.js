@@ -83,7 +83,11 @@ function figure(id) {
   const walk = (to, speed = 250) => {
     const a = { x: at('x'), y: at('y'), scale: at('scale') }, b = { ...a, ...to }, dist = Math.hypot(b.x - a.x, b.y - a.y); if (dist < 2) return Promise.resolve();
     if (Math.abs(b.x - a.x) > 1) face = b.x < a.x ? 1 : -1;
-    return done(gsap.fromTo(n, a, { ...b, duration: dist / (speed * u()), ease: 'none', onUpdate() { const p = this.progress(); size(); pose((p * dist / (46 * u())) * Math.PI / 1.4, Math.min(1, (1 - p) * 6)); } })).then(() => look(face));
+    let foot = 0; // steps taken. A foot lands each time the legs are furthest apart
+    return done(gsap.fromTo(n, a, { ...b, duration: dist / (speed * u()), ease: 'none', onUpdate() {
+      const p = this.progress(), steps = p * dist / (46 * u()) / 1.4, k = Math.floor(steps + .5); size(); pose(steps * Math.PI, Math.min(1, (1 - p) * 6));
+      if (k > foot) { foot = k; calm || gsap.globalTimeline.timeScale() > 1 || Snd('step', road, k % 2, at('scale')); }
+    } })).then(() => look(face));
   };
   const aim = (on) => { const o = { a: on ? 0 : 1 }; return done(gsap.to(o, { a: on ? 1 : 0, duration: .24, onUpdate() { turn('armF', 62 * o.a); turn('foreF', 34 * o.a); } })); };
   // Down on the knees, one arm out after the car, in tears. The sobbing itself is in style.css.
@@ -244,9 +248,9 @@ async function morning() {
   ['o-air', 'o-un', 'o-lock'].forEach(wipe); memory(); night(false); lights(false); you.show(false); you.cry(false); thief.show(false); $('vman').style.display = ''; seat('');
   await Promise.all([vanBack(), away.has(auto) ? driveIn(1.6, '') : 0]); look2(''); tag('Locked'); vtag('Listening');
 }
-const fit = async () => { fitted = true; used = []; tell('The same day again, with my check fitted', 'The car now keeps a list of the numbers it has used, and the last press count.'); await morning(); look2('flash'); tag('Check fitted'); };
+const fit = async () => { fitted = true; used = []; tell('The same day again, with the hybrid check added', 'Hybrid means two checks at once. The car keeps a list of the numbers it has used, and it remembers the last press count.'); await morning(); look2('flash'); tag('Hybrid check on'); };
 const again = async () => { fitted = false; used = []; tell(...START); await morning(); };
-const PLAN = [[day, 'Go shopping'], [steal, 'Send in the thief'], [fit, 'Fit my check'], [day, 'Live the day again'], [refused, 'Send in the thief'], [again, 'Start again']];
+const PLAN = [[day, 'Go shopping'], [steal, 'Send in the thief'], [fit, 'Add the hybrid check'], [day, 'Live the day again'], [refused, 'Send in the thief'], [again, 'Start again']];
 
 // One click plays one scene: the first is the whole trip, out to the shops, home, locked and indoors. A click while it plays runs it at four times the speed.
 let arrived = false;

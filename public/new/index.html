@@ -199,6 +199,7 @@
 <!-- ================= WORK ================= -->
 <section class="band white" id="work">
   <div class="wrap">
+    <div class="plate">
     <h2>JobFinder, the job search system I built and run</h2>
     <p class="lead">It tracks every application, reads job ads, and drafts tailored CVs that can only claim what is on file. Pick an ad and send it through.</p>
     <div class="mach">
@@ -206,7 +207,8 @@
       <p id="cvsay" role="status"></p>
       <div class="btns"><span class="btns" id="cvads" role="group" aria-label="Job ad"><button type="button">Network engineer</button><button type="button">IT support</button><button type="button">Web developer</button></span><button type="button" id="cvlie">Slip in a false claim</button></div>
     </div>
-    <div class="jf">
+    </div>
+    <div class="jf plate">
       <div class="shots">
         <img class="lap" src="/new/jobfinder-laptop.webp" srcset="/new/jobfinder-laptop-s.webp 800w, /new/jobfinder-laptop.webp 1440w" sizes="(max-width:1300px) 84vw, 1100px" loading="lazy" width="1440" height="900" alt="JobFinder dashboard on a laptop. It says Good morning, Kironraj, then shows application counts and today’s tasks, using demo data">
         <img class="pho" src="/new/jobfinder-phone.webp" srcset="/new/jobfinder-phone-s.webp 300w, /new/jobfinder-phone.webp 520w" sizes="(max-width:1300px) 22vw, 290px" loading="lazy" width="520" height="1125" alt="The same dashboard on a phone">
@@ -219,8 +221,9 @@
         <p><a class="go" href="https://github.com/KIRONRAJ/JobFinder">See the code on GitHub</a></p>
       </div>
     </div>
+    <div class="plate">
     <h3>My agents work the night shift</h3>
-    <p>The app looks for new jobs while I sleep, and my agents text me on Telegram.</p>
+    <p class="oneline">The app looks for new jobs while I sleep, and my agents text me on Telegram.</p>
     <div class="shift">
       <svg id="nt" viewBox="110 0 1210 400" role="img" aria-label="A room at night. A screen reads job ads and moves the good ones into JobFinder by itself. Two small robots, my agents, throw paper planes that land as Telegram texts on a phone beside the bed where I am asleep. In the morning I sit up and read them."></svg>
       <div class="sayrow"><p id="ntsay" role="status"></p><button type="button" id="ntgo">Run another night</button></div>
@@ -235,14 +238,16 @@
       <li><span data-logo="hermes"></span>Hermes</li>
       <li><span data-logo="openclaw"></span>OpenClaw</li>
       <li><span data-logo="ollama"></span>Ollama</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>and more</li>
     </ul>
+    </div>
   </div>
 </section>
 
 <!-- ================= EXPERIENCE ================= -->
 <section class="band white" id="experience">
   <div class="wrap">
-    <div class="about">
+    <div class="about plate">
       <span class="arch"><img src="/new/kiron.webp" srcset="/new/kiron-s.webp 400w, /new/kiron.webp 800w" sizes="(max-width:760px) 260px, 360px" width="800" height="800" loading="lazy" alt="Kironraj Odatt smiling at the camera, wearing glasses and a teal T-shirt"></span>
       <div>
         <h2>From the network floor to cyber security</h2>
@@ -250,15 +255,16 @@
         <p>I have an open work visa with full work rights, a full New Zealand driver licence and a car. I can start with one week’s notice.</p>
       </div>
     </div>
-    <h3>IT and engineering</h3>
     <div class="jobs" id="jobs"></div>
+    <div class="plate">
     <h3>Work experience in New Zealand</h3>
     <div class="jobs pair" id="jobs2"></div>
+    </div>
   </div>
 </section>
 
 <section class="band aqua" id="aqua" aria-label="Intelligent Aqua Farms">
-  <div class="wrap two mid">
+  <div class="wrap two mid plate">
     <div>
       <h2>Intelligent Aqua Farms</h2>
       <p class="lead">The fish eat and make waste. The pump lifts that water up to the plants, which feed on it and send it back clean for the fish. But the roots must be soaked, then drained so they can breathe, over and over, day and night. Five of us built a controller to do it.</p>
@@ -304,7 +310,7 @@
 </section>
 
 <section class="band ink" id="fm" aria-label="Wireless hearing assistance">
-  <div class="wrap two mid flip">
+  <div class="wrap two mid flip plate">
     <div class="radio">
       <canvas id="scope" role="img" aria-label="Received signal: noise that clears into a waveform when tuned"></canvas>
       <label for="mhz">Tune <b id="mhz-o">92.0</b> MHz</label><input type="range" id="mhz" min="88" max="108" step="0.1" value="92">
@@ -324,18 +330,26 @@
 <!-- ================= SKILLS / STUDY ================= -->
 <section class="band lemon" id="skills">
   <div class="wrap">
+    <div class="plate">
     <h2>What I know, and how I know it</h2>
     <div class="know" id="know"></div>
+    </div>
+    <div class="plate">
+    <div class="sub">
     <h3>Education</h3>
     <ol class="edu" id="edu"></ol>
+    </div>
+    <div class="sub">
     <h3>Certificates and training</h3>
     <ul class="certs" id="certs"></ul>
+    </div>
+    </div>
   </div>
 </section>
 
 <!-- ================= HIRING ================= -->
 <section class="band red" id="hiring">
-  <div class="wrap">
+  <div class="wrap plate">
     <h2>Hiring? Punch the role you have open</h2>
     <p class="lead">You get the short version for that job, ready to send to whoever makes the decision.</p>
     <div class="ticket">
@@ -355,7 +369,7 @@
 
 <!-- ================= TERMINAL ================= -->
 <section class="band ink" id="terminal">
-  <div class="wrap">
+  <div class="wrap plate">
     <h2>Prefer a terminal?</h2>
     <div class="term" id="term">
       <div class="tbody" id="tbody" role="region" tabindex="0" aria-label="Terminal output"></div>
