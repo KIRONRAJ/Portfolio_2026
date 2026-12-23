@@ -4,6 +4,7 @@ const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.crea
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = (ms) => new Promise((r) => setTimeout(r, calm ? 0 : ms));
 
+const glide = (id) => (window.lenis ? lenis.scrollTo('#' + id) : $(id).scrollIntoView());
 const copy = async (text) => { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } };
 
 /* ---------- content ---------- */
@@ -241,7 +242,7 @@ $('lights').innerHTML = Array.from({ length: 46 }, (_, i) => { const x = (i * 13
   const p = (t = '', c = '') => { out.append(el('div', { className: c, textContent: t || ' ' })); };
   const link = (t, u) => out.append(el('div', {}, el('a', { href: u, textContent: t })));
   const jobs = (l) => l.forEach((j) => { p(j.role, 'c'); p('  ' + j.org + ', ' + j.when, 'd'); });
-  const go = (id, t) => { p(t, 'd'); $(id).scrollIntoView(); };
+  const go = (id, t) => { p(t, 'd'); glide(id); };
   const C = {
     help: () => { p('whoami  about  experience  education  certs  projects  skills', 'c'); p('contact  resume  hire  traceroute  date  echo  clear', 'c'); p('Tab completes, up and down arrows recall.', 'd'); },
     whoami: () => { p('Kironraj Odatt Peringode'); p('Cyber security graduate, network and Linux support engineer, web developer', 'd'); },
@@ -281,10 +282,38 @@ $('mform').onsubmit = async (e) => {
   const f = e.target, b = f.querySelector('button'), say = (t) => ($('fsay').textContent = t);
   b.disabled = true; say('Sending.');
   try {
-    const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'form-name=contact&' + new URLSearchParams(new FormData(f)) });
+    const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() });
     if (!r.ok) throw 0;
     f.reset(); say('Sent. I will reply by email.');
   } catch { say('That did not send. Please email contact@kironraj.com.'); }
   b.disabled = false;
 };
+
+/* ---------- extras ---------- */
+// Right click and the view-source keys get a polite refusal. It is a joke about the project above: nothing sent to a browser can be hidden.
+{
+  const menu = $('ctx'), LINES = ['That number is already crossed off. Try one of these instead.', 'Same request, same answer. This page keeps a list too.', 'Third time. The good parts are on my GitHub.'];
+  let tries = 0;
+  const refuse = (x, y) => {
+    $('ctx-say').textContent = LINES[Math.min(tries++, 2)]; menu.showPopover();
+    menu.style.left = Math.max(8, Math.min(x, innerWidth - menu.offsetWidth - 8)) + 'px'; menu.style.top = Math.max(8, Math.min(y, innerHeight - menu.offsetHeight - 8)) + 'px';
+    menu.querySelector('button').focus({ preventScroll: true, focusVisible: false });
+  };
+  if (menu.showPopover) {
+    addEventListener('contextmenu', (e) => {
+      if (e.shiftKey || e.pointerType === 'touch' || e.pointerType === 'pen' || String(getSelection()) || e.target.closest('a,input,textarea')) return; // normal menu where people need it
+      e.preventDefault(); refuse(e.clientX, e.clientY);
+    });
+    addEventListener('keydown', (e) => { const k = e.key.toLowerCase(), c = e.ctrlKey || e.metaKey; if (k === 'f12' || (c && k === 'u' && !e.shiftKey) || (c && (e.shiftKey || e.altKey) && 'ijc'.includes(k))) { e.preventDefault(); refuse(innerWidth / 2 - 118, innerHeight / 2 - 120); } });
+    addEventListener('wheel', () => menu.matches(':popover-open') && menu.hidePopover(), { passive: true });
+    menu.onclick = async (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.do === 'mail') { b.textContent = (await copy('contact@kironraj.com')) ? 'Copied' : 'contact@kironraj.com'; setTimeout(() => { menu.hidePopover(); b.textContent = 'Copy my email'; }, 1100); return; }
+      menu.hidePopover(); glide(b.dataset.do);
+    };
+    menu.onkeydown = (e) => { const l = [...menu.querySelectorAll('button')], i = l.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); l[(i + d + l.length) % l.length].focus(); } };
+  }
+}
+// The browser tab notices when you leave.
+{ const name = document.title; document.addEventListener('visibilitychange', () => { document.title = document.hidden ? 'You left the car unlocked' : name; }); }
 }
