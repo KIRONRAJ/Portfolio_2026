@@ -16,6 +16,7 @@ import Certifications from './components/Certifications'
 import Terminal from './components/Terminal'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import NewSite from './components/NewSite'
 
 import useScrollReveal from './hooks/useScrollReveal'
 import useScramble from './hooks/useScramble'
@@ -88,6 +89,8 @@ export default function App() {
         <Contact />
         <Footer />
       </main>
+
+      {ready && <NewSite />}
     </>
   )
 }
