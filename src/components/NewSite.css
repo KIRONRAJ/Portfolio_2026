@@ -9,3 +9,4 @@
 .ns-curtain { position: fixed; inset: 0; z-index: 1100; visibility: hidden; background: #05292e; }
 @media (prefers-reduced-motion: reduce) { .ns-card { animation: none; } }
 @media (max-width: 600px) { .ns-card { right: 12px; bottom: 12px; width: calc(100vw - 24px); padding: 14px; } .ns-card p { margin-bottom: 10px; } .ns-card span { display: none; } }
+body:has(.nav-mobile.is-open) .ns-card { visibility: hidden; } /* it would cover the last link on a small phone */

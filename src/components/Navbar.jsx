@@ -72,7 +72,7 @@ export default function Navbar() {
             click()
             scrollToTop()
           }}
-          aria-label="Back to top"
+          aria-label="<KR/> Back to top"
         >
           <span className="nav-logo-b">{'<'}</span>KR
           <span className="nav-logo-slash">/</span>

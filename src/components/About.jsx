@@ -18,6 +18,8 @@ export default function About() {
               <img
                 src={profile.avatar}
                 alt={profile.fullName}
+                width="460"
+                height="460"
                 loading="lazy"
                 onError={(e) => {
                   e.currentTarget.style.display = 'none'

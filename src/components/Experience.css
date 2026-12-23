@@ -61,5 +61,8 @@
 
 @media (max-width: 760px) {
   .exp-row { grid-template-columns: 1fr; gap: 16px; padding: 32px 4px; }
+}
+/* the big number would sit on the text */
+@media (max-width: 900px) {
   .exp-num { font-size: 3rem; top: 12px; opacity: 0.35; }
 }

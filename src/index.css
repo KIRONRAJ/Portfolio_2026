@@ -1,3 +1,6 @@
+@font-face { font-family: 'Space Grotesk'; src: url('./fonts/space-grotesk.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('./fonts/jetbrains-mono.woff2') format('woff2'); font-weight: 100 800; font-display: swap; }
+
 /* ============================================================
    KIRONRAJ ODATT — PORTFOLIO  ·  global design system
    Hybrid cyber + 3D theme
@@ -8,14 +11,15 @@
   --bg-elev: #080c11;
   --bg-glass: rgba(8, 12, 17, 0.55);
   --green: #00ffa3;
+  --green-fill: #00ffa3;
   --green-soft: #14d98f;
   --green-deep: #0a8f63;
   --cyan: #3fe9ff;
   --amber: #ffcf6b;
   --text: #d7e4dd;
   --text-dim: #849990;
-  --text-mut: #5d6f67;
-  --muted: #5d6f67;
+  --text-mut: #7a8d84;
+  --muted: #7a8d84;
   --line: rgba(0, 255, 163, 0.16);
   --line-soft: rgba(255, 255, 255, 0.07);
   --glow: 0 0 24px rgba(0, 255, 163, 0.35);
@@ -43,14 +47,15 @@
   --bg: #eceeec;
   --bg-elev: #ffffff;
   --bg-glass: rgba(255, 255, 255, 0.72);
-  --green: #07a06a;
-  --green-soft: #0a8f64;
+  --green: #067248;
+  --green-fill: #07a06a;
+  --green-soft: #067248;
   --green-deep: #0c7d57;
-  --cyan: #0a9fbe;
+  --cyan: #087089;
   --text: #1d2a24;
   --text-dim: #495a51;
-  --text-mut: #6f8077;
-  --muted: #71837a;
+  --text-mut: #54645c;
+  --muted: #54645c;
   --line: rgba(7, 160, 106, 0.24);
   --line-soft: rgba(10, 30, 22, 0.1);
   --glow: 0 0 20px rgba(7, 160, 106, 0.22);
@@ -118,7 +123,7 @@ button {
 img { display: block; max-width: 100%; }
 
 ::selection {
-  background: var(--green);
+  background: var(--green-fill);
   color: #02110b;
 }
 
@@ -186,7 +191,7 @@ img { display: block; max-width: 100%; }
   width: 7px;
   height: 7px;
   margin: -3.5px 0 0 -3.5px;
-  background: var(--green);
+  background: var(--green-fill);
 }
 .cursor-ring {
   width: 38px;
@@ -205,7 +210,7 @@ img { display: block; max-width: 100%; }
 .cursor-ring.is-down { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
 .cursor-ring.is-text {
   width: 3px; height: 30px; margin: -15px 0 0 -1.5px; border-radius: 2px;
-  background: var(--green); border-color: transparent;
+  background: var(--green-fill); border-color: transparent;
 }
 @media (hover: none), (pointer: coarse) {
   .cursor-dot, .cursor-ring { display: none; }
@@ -292,7 +297,7 @@ img { display: block; max-width: 100%; }
   text-transform: uppercase;
   color: var(--green);
   border: 1px solid var(--line);
-  background: rgba(0, 255, 163, 0.03);
+  background: var(--bg-glass);
   overflow: hidden;
   transition: color 0.4s var(--ease), border-color 0.4s var(--ease);
   isolation: isolate;
@@ -301,7 +306,7 @@ img { display: block; max-width: 100%; }
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--green);
+  background: var(--green-fill);
   transform: translateY(101%);
   transition: transform 0.45s var(--ease);
   z-index: -1;
@@ -310,7 +315,7 @@ img { display: block; max-width: 100%; }
 .btn:hover::before { transform: translateY(0); }
 .btn--solid {
   color: #02110b;
-  background: var(--green);
+  background: var(--green-fill);
   border-color: var(--green);
   box-shadow: var(--glow);
 }
@@ -360,7 +365,7 @@ img { display: block; max-width: 100%; }
 }
 
 /* blinking caret */
-.caret { display: inline-block; width: 0.62ch; background: var(--green); animation: blink 1s steps(1) infinite; }
+.caret { display: inline-block; width: 0.62ch; background: var(--green-fill); animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
 .tag {

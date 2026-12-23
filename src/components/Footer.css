@@ -54,7 +54,7 @@
   padding: 12px 18px;
   transition: background 0.3s, color 0.3s;
 }
-.footer-top:hover { background: var(--green); color: #02110b; }
+.footer-top:hover { background: var(--green-fill); color: #02110b; }
 
 .footer-bottom {
   display: flex;
@@ -71,3 +71,5 @@
   .footer-grid { grid-template-columns: 1fr; gap: 24px; }
   .footer-col-end { align-items: flex-start; }
 }
+
+@media (max-width: 1024px) { .footer-col { gap: 0; } .footer-link, .footer-phone { min-height: 44px; align-items: center; } .footer-phone { display: inline-flex; } }

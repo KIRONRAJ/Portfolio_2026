@@ -213,9 +213,11 @@ function resolve(key, args, b) {
 /* ---------------- output builders ---------------- */
 function makeBuilders() {
   const banner = () => [
-    L('┌──────────────────────────────────────────────┐', 'green'),
-    L('│   KIRONRAJ ODATT · SECURE SHELL · v1.0       │', 'green'),
-    L('└──────────────────────────────────────────────┘', 'green'),
+    ...(innerWidth < 600 ? ['KIRONRAJ ODATT · SECURE SHELL · v1.0'] : [ // the box needs 48 characters on a line
+      '┌──────────────────────────────────────────────┐',
+      '│   KIRONRAJ ODATT · SECURE SHELL · v1.0       │',
+      '└──────────────────────────────────────────────┘',
+    ]).map((t) => L(t, 'green')),
     L(''),
     L(`${profile.fullName}  ·  ${profile.role}`, 'ok'),
     L(`${profile.location}  ·  ${profile.available}`, 'dim'),

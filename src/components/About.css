@@ -89,7 +89,7 @@
 .edu-period { font-size: 0.74rem; color: var(--green); letter-spacing: 1px; padding-top: 3px; }
 .edu-row.is-current .edu-period {
   color: #02110b;
-  background: var(--green);
+  background: var(--green-fill);
   padding: 2px 8px;
   align-self: start;
   width: max-content;

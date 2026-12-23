@@ -222,22 +222,28 @@ const watch = (node, tl, still) => {
   tl.pause(0);
   new IntersectionObserver(([e]) => { e.isIntersecting ? running.add(tl) : running.delete(tl); tl.paused(paused || !e.isIntersecting); node.classList.toggle('off', paused || !e.isIntersecting); }, { rootMargin: '40px' }).observe(node);
 };
-document.querySelectorAll('.sc').forEach((n) => { const s = SCENES[n.dataset.s]; n.innerHTML = `<svg viewBox="0 0 640 400" role="img" aria-label="${s.label}">${s.svg()}</svg>`; watch(n, ...s.play()); });
+document.querySelectorAll('.sc').forEach((n) => soon(() => { const s = SCENES[n.dataset.s]; n.innerHTML = `<svg viewBox="0 0 640 400" role="img" aria-label="${s.label}">${s.svg()}</svg>`; watch(n, ...s.play()); }));
 $('still').hidden = calm;
 $('still').onclick = () => { paused = !paused; $('still').textContent = paused ? 'Play the pictures' : 'Pause the pictures'; running.forEach((t) => t.paused(paused)); document.querySelectorAll('.sc').forEach((n) => n.classList.toggle('off', paused)); };
 
+// Words must stay readable, so a narrow screen shows part of a wide scene and the view follows the story.
+const follow = (box, X, W, H) => {
+  const cam = { c: X }; let vw = W - X, was;
+  const view = () => { const v = `${Math.max(X, Math.min(W - vw, cam.c - vw / 2)).toFixed(1)} 0 ${vw} ${H}`; if (v !== was) box.setAttribute('viewBox', was = v); };
+  new ResizeObserver(() => { vw = Math.round(Math.min(W - X, box.clientWidth / .77 || W)); view(); }).observe(box.parentNode);
+  return [cam, view];
+};
+
 /* ================= the CV machine ================= */
 // The ads are made up. The facts are real, and so is the rule: a claim with no fact behind it stops the CV.
-{
+soon(() => {
   const ADS = [
     { t: 'Network engineer', need: [['VLANs', 0, 'Keralavision'], ['Linux servers', 3, 'RHCSA, 2017'], ['Security', 1, 'Master’s degree'], ['Fluent French']] },
     { t: 'IT support', need: [['Remote support', 0, 'Bobcares'], ['Customer service', 0, 'Domino’s Pizza'], ['Home lab', 2, 'Docker, Pi-hole'], ['Forklift licence']] },
     { t: 'Web developer', need: [['JavaScript', 0, 'Freelance work'], ['TypeScript', 2, 'JobFinder'], ['UX design', 3, 'Google UX, 2024'], ['40 years of CSS']] },
   ], DRAWERS = ['Jobs', 'Degrees', 'Projects', 'Courses'];
-  const box = $('cvm'), W = 1320, H = 440, FLOOR = 370, slim = matchMedia('(max-width: 760px)');
+  const box = $('cvm'), W = 1320, H = 440, FLOOR = 370, [cam, view] = follow(box, 0, W, H);
   let pick = 0, lie = false, tl;
-  const cam = { x: 0 }, view = () => box.setAttribute('viewBox', slim.matches ? `${cam.x.toFixed(1)} 0 430 ${H}` : `0 0 ${W} ${H}`);
-  slim.addEventListener('change', view);
 
   const page = (ad, bad, id) => `<g id="${id}">${R(0, 0, 148, 176, '#fff', 5)}${R(12, 12, 34, 34, '#0d6670', 17)}${R(54, 16, 78, 10, '#0c2529', 3)}${R(54, 32, 56, 7, '#b9c9c5', 3)}${ad.need.filter((n) => n[2] || bad).map((n, i) => TX(13, 72 + i * 27, n[0], n[2] ? 'k' : 'k lie')).join('')}<g class="stamp" opacity="0"><g transform="${T(74, 104)} rotate(-13)">${R(-66, -23, 132, 46, '#fff', 6, `stroke="${bad ? '#d8321f' : '#1f8a54'}" stroke-width="5"`)}${TX(0, 8, bad ? 'Not on file' : 'Passed', 'st', `fill="${bad ? '#d8321f' : '#1f8a54'}"`)}</g></g></g>`;
   const draw = (ad) => R(-10, 0, W + 20, H, 'var(--wall)') + R(-10, 406, W + 20, 34, 'var(--floor)')
@@ -262,20 +268,20 @@ $('still').onclick = () => { paused = !paused; $('still').textContent = paused ?
 
   const say = (t) => ($('cvsay').textContent = t);
   function run(first) {
-    tl?.kill(); const ad = ADS[pick], gap = ad.need[3][0]; box.innerHTML = draw(ad); cam.x = 0; view();
+    tl?.kill(); const ad = ADS[pick], gap = ad.need[3][0]; box.innerHTML = draw(ad); cam.c = 0; view();
     const q = (s) => box.querySelector(s), belt = { x: 0 };
-    tl = gsap.timeline({ defaults: { ease: 'power2.inOut' }, paused: true, onUpdate: slim.matches ? view : null });
-    const look = (x, at, d = .9) => tl.to(cam, { x, duration: d }, at), roll = (px, at, d) => tl.to(belt, { x: '-=' + px, duration: d, onUpdate: () => q('#belt2').setAttribute('stroke-dashoffset', belt.x) }, at), lamp = (id, c, at) => tl.set(id, { attr: { fill: c } }, at);
+    tl = gsap.timeline({ defaults: { ease: 'power2.inOut' }, paused: true, onUpdate: view });
+    const look = (c, at, d = .9) => tl.to(cam, { c, duration: d }, at), roll = (px, at, d) => tl.to(belt, { x: '-=' + px, duration: d, onUpdate: () => q('#belt2').setAttribute('stroke-dashoffset', belt.x) }, at), lamp = (id, c, at) => tl.set(id, { attr: { fill: c } }, at);
     gsap.set('#ad', { x: first ? 34 : -210, y: 170 }); gsap.set('#msg', { scale: 0, transformOrigin: '50% 100%' }); gsap.set('#ad .hl', { scaleX: 0, transformOrigin: '0 50%' });
     let t = .1;
     tl.call(say, ['The full text of the ad is saved first, so nothing is lost when the ad is taken down.'], t);
     if (!first) { tl.to('#ad', { x: 34, duration: .6 }, t); roll(244, t, .6); t += .7; }
     // reader
-    tl.to('#ad', { x: 264, duration: .9 }, t); roll(230, t, .9); look(130, t); t += 1;
+    tl.to('#ad', { x: 264, duration: .9 }, t); roll(230, t, .9); look(345, t); t += 1;
     lamp('#lr', '#5fe0a0', t); tl.set('#beam2', { opacity: .9 }, t).fromTo('#beam2', { y: 172 }, { y: 362, duration: 1.3, ease: 'none', immediateRender: false }, t);
     ad.need.forEach((_, i) => tl.to('#hl' + i, { scaleX: 1, duration: .25, ease: 'power2.out' }, t + .35 + i * .25)); t += 1.35; tl.set('#beam2', { opacity: 0 }, t); lamp('#lr', '#08191d', t);
     // evidence
-    tl.call(say, ['Each requirement has to find a recorded fact about me.'], t); look(400, t + .1, 1); t += .5;
+    tl.call(say, ['Each requirement has to find a recorded fact about me.'], t); look(615, t + .1, 1); t += .5;
     ad.need.forEach(([name, d, fact], i) => {
       const from = { x: 350, y: 170 + 68 + i * 35 }, dy = d === undefined ? 219 : 119 + d * 70;
       tl.call(() => { q('#chip text').textContent = name; }, null, t).set('#chip', { ...from, scale: 1, opacity: 1 }, t).to('#hl' + i, { opacity: 0, duration: .1 }, t).to('#chip', { x: 618, y: dy, duration: .5 }, t); t += .5;
@@ -291,14 +297,14 @@ $('still').onclick = () => { paused = !paused; $('still').textContent = paused ?
     // print, stamp, and if there is a lie, do it again without it
     const go = (bad) => {
       const id = bad ? 'cvx' : 'cv';
-      look(660, t); tl.call(say, [bad || !lie ? 'A Python script writes the CV from those facts.' : 'The CV is written again, without the false claim.'], t).call(() => { q('#cvs').insertAdjacentHTML('beforeend', page(ad, bad, id)); gsap.set('#' + id, { x: 776, y: 194 }); Snd('printer', box); }, null, t)
+      look(875, t); tl.call(say, [bad || !lie ? 'A Python script writes the CV from those facts.' : 'The CV is written again, without the false claim.'], t).call(() => { q('#cvs').insertAdjacentHTML('beforeend', page(ad, bad, id)); gsap.set('#' + id, { x: 776, y: 194 }); Snd('printer', box); }, null, t)
         .to('#gear', { rotation: '+=360', svgOrigin: '830 249', duration: 1.5, ease: 'none' }, t).to('#gear2', { rotation: '-=360', svgOrigin: '870 249', duration: 1.5, ease: 'none' }, t); t += 1;
       const mv = { x: 776, y: 194, r: 0, s: 1 }, put = () => gsap.set('#' + id, { x: mv.x, y: mv.y, rotation: mv.r, scale: mv.s, transformOrigin: '50% 50%' });
-      tl.to(mv, { x: 972, duration: 1.1, onUpdate: put }, t); roll(196, t, 1.1); look(830, t, 1.1); t += 1.15;
+      tl.to(mv, { x: 972, duration: 1.1, onUpdate: put }, t); roll(196, t, 1.1); look(1045, t, 1.1); t += 1.15;
       tl.call(say, [bad ? `“${gap}” is not on file, so the gate stops the whole CV.` : 'Two pages, no private data, every claim on file. The gate lets it through.'], t).to('#arm', { y: 138, duration: .28, ease: 'power3.in' }, t + .3).call(() => { q(`#${id} .stamp`).setAttribute('opacity', 1); }, null, t + .58).to('#arm', { y: 0, duration: .4 }, t + .75); lamp('#lg', bad ? '#ff5a3c' : '#5fe0a0', t + .58); t += 1.5;
       if (bad) { tl.to(mv, { y: 480, r: 28, duration: .8, ease: 'power2.in', onUpdate: put }, t); lamp('#lg', '#08191d', t + .8); t += 1; }
       else {
-        look(890, t); tl.to(mv, { x: 1168, y: 178, s: .5, duration: .9, onUpdate: put }, t).call(() => q('#' + id).setAttribute('opacity', 0), null, t + .9); roll(150, t, .9); t += .9;
+        look(1160, t); tl.to(mv, { x: 1168, y: 178, s: .5, duration: .9, onUpdate: put }, t).call(() => q('#' + id).setAttribute('opacity', 0), null, t + .9); roll(150, t, .9); t += .9;
         tl.fromTo('#ph', { rotation: 0 }, { rotation: 3, transformOrigin: '50% 100%', duration: .06, repeat: 9, yoyo: true }, t).to('#msg', { scale: 1, duration: .45, ease: 'back.out(2)' }, t).call(say, ['A Telegram bot sends the finished CV to my phone.'], t + .1); lamp('#lg', '#08191d', t); t += .7;
       }
     };
@@ -311,17 +317,13 @@ $('still').onclick = () => { paused = !paused; $('still').textContent = paused ?
   paint(); run(true); if (!calm) say('Pick a job ad and it goes through the machine.');
   // It runs by itself the first time it is seen, and waits while it is off screen.
   if (!calm) { let begun = false; new IntersectionObserver(([e]) => { if (!e.isIntersecting) tl.pause(); else if (begun || e.intersectionRatio > .5) { begun = true; tl.play(); } }, { threshold: [0, .55] }).observe(box); }
-}
+});
 
 /* ================= the night shift ================= */
 // The app reads the ads; my agents only text me. Plays once when it is first seen, then again on the button.
-{
+soon(() => {
   const box = $('nt'), X = 110, W = 1320, H = 400, say = (t) => ($('ntsay').textContent = t);
-  const cam = { c: 0 }; let vw = W, tl;
-  // Words must stay readable, so a narrow screen shows part of the room and the view follows the story.
-  const view = () => box.setAttribute('viewBox', `${Math.max(X, Math.min(W - vw, cam.c - vw / 2)).toFixed(1)} 0 ${vw} ${H}`);
-  const fit = () => { vw = Math.round(Math.min(W - X, Math.max(430, box.clientWidth / .77))); view(); };
-  new ResizeObserver(fit).observe(box.parentNode);
+  const [cam, view] = follow(box, X, W, H); let tl;
   const row = (y, a, b) => R(194, y, 160, 28, '#fff', 4) + R(203, y + 7, a, 6, '#0c2529', 3) + R(203, y + 17, b, 5, '#a9bfbb', 2);
   const card = (id) => `<g id="${id}">${R(-60, -25, 120, 50, '#ffe07a', 5)}${TX(0, 6, 'New job', '', 'text-anchor="middle"')}</g>`;
   const plane = (id) => `<g id="${id}" opacity="0">${P('M-22-13 24 0-22 13-13 0z', '#fff')}${P('M-13 0 24 0-22 13z', '#8fd0f2')}</g>`;
@@ -396,7 +398,7 @@ $('still').onclick = () => { paused = !paused; $('still').textContent = paused ?
   $('ntgo').hidden = calm; $('ntgo').onclick = () => run().play();
   run(); if (!calm) say('The app and my agents keep going after I go to bed.');
   if (!calm) { let begun = false; new IntersectionObserver(([e]) => { box.classList.toggle('off', !e.isIntersecting); if (!e.isIntersecting) tl.pause(); else if (begun || e.intersectionRatio > .5) { begun = true; tl.play(); } }, { threshold: [0, .55] }).observe(box); }
-}
+});
 
 document.querySelectorAll('[data-logo]').forEach((n) => (n.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true">${logo(n.dataset.logo)}</svg>`));
 }

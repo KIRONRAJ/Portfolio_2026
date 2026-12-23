@@ -9,14 +9,14 @@
   # Vite 7 needs Node 20.19+ or 22.12+. Netlify's default can be older, so pin it.
   NODE_VERSION = "22"
 
-# Single-page app: serve index.html for any path (safe even for this one-page site)
+# One-page site: a wrong address shows the main page, with an honest "not found" status for search engines
 [[redirects]]
   from = "/*"
   to = "/index.html"
-  status = 200
+  status = 404
 
 # Sensible security headers — a nice touch for a cyber-security portfolio.
-# (No strict CSP here so Google Fonts / the GitHub avatar keep working.)
+# (No strict CSP here so the GitHub avatar keeps working.)
 [[headers]]
   for = "/*"
   [headers.values]
@@ -24,3 +24,24 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+# These files get a new name whenever they change, so browsers can keep them.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/new/spartan.woff2"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/new/instrument.woff2"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/new/jetbrains.woff2"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -1,3 +1,5 @@
+// Work that can wait is done in small pieces, one after the other, so the page never freezes while it starts.
+{ let last = Promise.resolve(); window.soon = (f) => (last = last.then(() => new Promise((r) => setTimeout(() => { try { f(); } finally { r(); } })))); }
 {
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };

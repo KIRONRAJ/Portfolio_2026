@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -6,7 +6,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Preloader from './components/Preloader'
 import Cursor from './components/Cursor'
 import ScrollProgress from './components/ScrollProgress'
-import ParticleField from './components/ParticleField'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -23,6 +22,7 @@ import useScramble from './hooks/useScramble'
 import { setLenis } from './lib/scroll'
 
 gsap.registerPlugin(ScrollTrigger)
+const ParticleField = lazy(() => import('./components/ParticleField')) // three.js is big, so the page does not wait for it
 
 export default function App() {
   const [ready, setReady] = useState(false)
@@ -70,7 +70,7 @@ export default function App() {
       <Preloader onDone={() => setReady(true)} />
       <Cursor />
       <ScrollProgress />
-      <ParticleField />
+      <Suspense fallback={null}><ParticleField /></Suspense>
 
       {/* atmosphere */}
       <div className="fx-layer fx-grain" />

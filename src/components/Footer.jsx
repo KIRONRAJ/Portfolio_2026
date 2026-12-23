@@ -54,7 +54,7 @@ export default function Footer() {
             <span className="footer-k">Coordinates</span>
             <span className="footer-meta">{profile.location}</span>
             <span className="footer-meta">
-              Wellington <span className="footer-clock">{clock}</span> NZST
+              Wellington <span className="footer-clock">{clock}</span> NZ time
             </span>
             <Phone className="footer-meta footer-phone" />
             <span className="footer-meta">{profile.available}</span>
