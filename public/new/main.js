@@ -418,6 +418,4 @@ $('mform').onsubmit = async (e) => {
     menu.onkeydown = (e) => { const l = [...menu.querySelectorAll('button')], i = l.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); l[(i + d + l.length) % l.length].focus(); } };
   }
 }
-// The browser tab notices when you leave.
-{ const name = document.title; document.addEventListener('visibilitychange', () => { document.title = document.hidden ? 'You left the car unlocked' : name; }); }
 }
