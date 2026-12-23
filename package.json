@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Kiron Raj — Cyber Security Portfolio. Hybrid cyber + 3D experience.",
+  "description": "Kironraj Odatt — Cyber Security Portfolio. Hybrid cyber + 3D experience.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

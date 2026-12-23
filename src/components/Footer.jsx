@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { profile, socials } from '../data/content'
+import Phone from './Phone'
 import { scrollToTop } from '../lib/scroll'
 import { click } from '../lib/sound'
 import './Footer.css'
@@ -55,9 +56,7 @@ export default function Footer() {
             <span className="footer-meta">
               Wellington <span className="footer-clock">{clock}</span> NZST
             </span>
-            <a className="footer-meta footer-phone" href={`tel:${profile.phone.replace(/\s+/g, '')}`}>
-              {profile.phone}
-            </a>
+            <Phone className="footer-meta footer-phone" />
             <span className="footer-meta">{profile.available}</span>
           </div>
 

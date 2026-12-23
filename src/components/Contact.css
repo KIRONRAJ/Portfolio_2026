@@ -36,7 +36,8 @@
 .contact-email:hover::after { transform: scaleX(1); }
 
 .contact-phone {
-  display: inline-block;
+  display: block;
+  width: max-content;
   font-size: 0.95rem;
   color: var(--text-dim);
   letter-spacing: 0.5px;

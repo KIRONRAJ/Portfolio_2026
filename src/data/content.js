@@ -4,7 +4,7 @@
 // ============================================================
 
 export const profile = {
-  name: 'Kiron Raj',
+  name: 'Kironraj Odatt',
   fullName: 'Kironraj Odatt Peringode',
   handle: 'kironraj',
   initials: 'KR',

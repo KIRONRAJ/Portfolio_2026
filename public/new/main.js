@@ -5,7 +5,40 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = (ms) => new Promise((r) => setTimeout(r, calm ? 0 : ms));
 
 const glide = (id) => (window.lenis ? lenis.scrollTo('#' + id) : $(id).scrollIntoView());
+const PHONE = ['+64 22', '131', '9495'].join(' '); // put together here so number collectors do not find it in the page
 const copy = async (text) => { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } };
+
+/* ---------- sound ---------- */
+// Off until the visitor turns it on. Every sound is made here, so there are no files to load. The numbers are set so the loudest moment reaches 40% for the locks and 20% for the engine, horn and printer.
+{
+  let ctx, out, noise, engine, on = false;
+  const env = (v, at, len, fade = .012) => { const g = ctx.createGain(), t = ctx.currentTime + at; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + fade); g.gain.setValueAtTime(v, t + Math.max(fade, len - fade)); g.gain.linearRampToValueAtTime(0, t + len); g.connect(out); return g; };
+  const filter = (type, f, to) => { const n = ctx.createBiquadFilter(); n.type = type; n.frequency.value = f; n.connect(to); return n; };
+  const tone = (type, f, at, len, to, end = f) => { const o = ctx.createOscillator(), t = ctx.currentTime + at; o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(end, t + len); o.connect(to); o.start(t); o.stop(t + len + .05); };
+  const hiss = (at, len, to) => { const n = ctx.createBufferSource(); n.buffer = noise; n.connect(to); n.start(ctx.currentTime + at, Math.random()); n.stop(ctx.currentTime + at + len + .05); };
+  const beep = (at, len) => tone('triangle', 2350, at, len, env(.4, at, len, .006));
+  const bolts = (at) => { hiss(at, .05, filter('lowpass', 900, env(.2, at, .05, .003))); tone('sine', 150, at, .09, env(.25, at, .09, .004), 60); }; // the door locks moving
+  const KIT = {
+    unlock: () => { beep(0, .07); bolts(.08); beep(.18, .07); },
+    lock: () => { beep(0, .11); bolts(.12); },
+    engine: (sec, leaving) => {
+      const g = ctx.createGain(), t = ctx.currentTime, low = filter('lowpass', 620, g), end = t + sec + .35; g.connect(out); engine = g;
+      g.gain.setValueAtTime(leaving ? .043 : .007, t); g.gain.linearRampToValueAtTime(.072, t + sec * .45); g.gain.linearRampToValueAtTime(leaving ? .007 : .036, t + sec); g.gain.linearRampToValueAtTime(0, end);
+      for (const [type, k] of [['sawtooth', 1], ['sawtooth', 1.02], ['square', .5]]) tone(type, (leaving ? 62 : 118) * k, 0, sec + .35, low, (leaving ? 128 : 48) * k);
+    },
+    hush: () => engine?.gain.cancelScheduledValues(0).setTargetAtTime(0, ctx.currentTime, .05),
+    horn: () => { const g = filter('lowpass', 520, env(.095, 0, 1.7, .12)); tone('sawtooth', 98, 0, 1.7, g); tone('sawtooth', 123.5, 0, 1.7, g); },
+    printer: () => { for (let i = 0; i < 8; i++) { hiss(i * .17, .12, filter('bandpass', i % 2 ? 1500 : 2100, env(.2, i * .17, .12, .02))); tone('square', i % 2 ? 210 : 260, i * .17, .12, env(.02, i * .17, .12)); } },
+  };
+  const seen = (n) => { const b = n.getBoundingClientRect(); return b.bottom > 60 && b.top < innerHeight; };
+  window.Snd = (name, where, ...a) => { if (on && !document.hidden && seen(where)) KIT[name](...a); };
+  $('ear').onclick = () => {
+    on = !on; $('ear').setAttribute('aria-pressed', on); $('ear').title = on ? 'Sound is on' : 'Sound is off';
+    if (!ctx) { ctx = new (window.AudioContext || webkitAudioContext)(); out = ctx.createGain(); out.connect(ctx.destination); noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    ctx.resume(); out.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, .02); if (on) KIT[scrollY < innerHeight * .6 ? 'horn' : 'unlock']();
+  };
+  document.querySelector('.ferry').addEventListener('animationiteration', () => Snd('horn', $('intro')));
+}
 
 /* ---------- content ---------- */
 // say: the one line that is always shown. points: the detail, folded away.
@@ -240,7 +273,7 @@ $('lights').innerHTML = Array.from({ length: 46 }, (_, i) => { const x = (i * 13
   $('punch').onchange = show; show();
   $('fwd').onclick = async () => {
     const [, , what, list] = role();
-    const text = [`Kironraj Odatt, for ${what}`, '', ...list.map(([a, b]) => `- ${a}. ${b}`), '', 'Open work visa, no sponsorship needed. One week’s notice. Lives in Upper Hutt, with a car and a full NZ licence. Happy with shifts and on call.', '', 'contact@kironraj.com, +64 22 131 9495', 'Résumé: https://kironraj.com/resume.pdf'].join('\n');
+    const text = [`Kironraj Odatt, for ${what}`, '', ...list.map(([a, b]) => `- ${a}. ${b}`), '', 'Open work visa, no sponsorship needed. One week’s notice. Lives in Upper Hutt, with a car and a full NZ licence. Happy with shifts and on call.', '', `contact@kironraj.com, ${PHONE}`, 'Résumé: https://kironraj.com/resume.pdf'].join('\n');
     $('fwdsay').textContent = (await copy(text)) ? 'Copied. Paste it into an email or a chat.' : 'Your browser blocked copying. The résumé link has the same details.';
   };
 }
@@ -283,7 +316,19 @@ $('lights').innerHTML = Array.from({ length: 46 }, (_, i) => { const x = (i * 13
   p('Same person, fewer pictures. Type help, or tap a command.'); p(); run('whoami'); out.scrollTop = 0; past.length = at = 0;
 }
 
+/* ---------- short version ---------- */
+{
+  const box = $('sv'), want = ['Linux servers', 'Windows servers', 'VLANs', 'Network monitoring', 'Hardening and patching', 'cPanel and WHM', 'Ticketing and SLAs', 'JavaScript, jQuery, AJAX', 'React', 'TypeScript', 'Python'];
+  $('sv-skills').append(...want.map((t) => [...document.querySelectorAll('#know li')].find((l) => l.textContent.trim() === t).cloneNode(true)));
+  $('sv-facts').append(...[...document.querySelectorAll('.stub>div')].map((n) => n.cloneNode(true)));
+  const open = () => { box.showModal(); box.scrollTop = 0; window.lenis?.stop(); };
+  $('short').onclick = open; box.onclose = () => window.lenis?.start();
+  box.onclick = (e) => e.target === box && box.close(); // a click outside it
+  if (location.hash === '#short') addEventListener('load', open); // so the link can be sent to someone
+}
+
 /* ---------- contact ---------- */
+document.querySelectorAll('.ph').forEach((b) => (b.onclick = () => { const a = el('a', { href: 'tel:' + PHONE.replaceAll(' ', ''), className: b.className, innerHTML: b.innerHTML }); a.querySelector('.n').textContent = PHONE; b.replaceWith(a); a.focus(); }));
 $('copy').onclick = async () => { $('copy').textContent = (await copy('contact@kironraj.com')) ? 'Copied' : 'Select it to copy'; setTimeout(() => ($('copy').textContent = 'Copy'), 2200); };
 // Netlify form "contact", the same one the main site uses, so both arrive in one inbox.
 $('mform').onsubmit = async (e) => {

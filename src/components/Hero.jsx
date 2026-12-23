@@ -85,15 +85,15 @@ export default function Hero({ started }) {
             <span
               ref={nameRef}
               className="glitch hero-name-line"
-              data-text="KIRON"
+              data-text="KIRONRAJ"
               onMouseEnter={(e) => {
                 e.currentTarget.classList.add('is-glitching')
                 setTimeout(() => e.currentTarget.classList.remove('is-glitching'), 400)
               }}
             >
-              KIRON
+              KIRONRAJ
             </span>
-            <span className="hero-name-line hero-name-outline">RAJ</span>
+            <span className="hero-name-line hero-name-outline">ODATT</span>
           </h1>
 
           <p className="hero-role" data-hero>

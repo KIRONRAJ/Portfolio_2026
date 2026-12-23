@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { contact, profile, socials } from '../data/content'
+import Phone from './Phone'
 import { click } from '../lib/sound'
 import useMagnetic from '../hooks/useMagnetic'
 import './Contact.css'
@@ -58,9 +59,7 @@ export default function Contact() {
             </a>
 
             {profile.phone && (
-              <a className="contact-phone" href={`tel:${profile.phone.replace(/\s+/g, '')}`}>
-                {profile.phone}
-              </a>
+              <Phone className="contact-phone" />
             )}
 
             <div className="contact-links">

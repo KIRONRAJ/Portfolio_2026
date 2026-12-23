@@ -1,6 +1,6 @@
-# KIRON RAJ — Portfolio
+# KIRONRAJ ODATT — Portfolio
 
-An **awwwards-level**, hybrid *cyber + 3D* portfolio for Kiron Raj — Master's student in Cyber Security, Full Stack & Network Engineer.
+An **awwwards-level**, hybrid *cyber + 3D* portfolio for Kironraj Odatt — Master's graduate in Cyber Security, Full Stack & Network Engineer.
 
 Built with **React + Vite + Three.js + GSAP + Lenis**.
 
@@ -84,4 +84,4 @@ src/
                          Certifications, Terminal, Contact, Footer
 ```
 
-Designed & built for Kiron Raj. v1.0
+Designed & built for Kironraj Odatt. v1.0

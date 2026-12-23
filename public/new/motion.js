@@ -87,7 +87,7 @@ gsap.matchMedia().add({ wide: '(min-width: 761px) and (prefers-reduced-motion: n
   const all = [...document.querySelectorAll('.band h3,.band p,.band li,.jobs article>div,.nums>div,.btns,.contact p,.links li,#mform>*,footer>*,.chips button')].filter((n) => !n.closest('.mach,.ticket,.rig,.radio,.ridge,.tbody'));
   const rise = all.filter((n) => !all.some((o) => o !== n && o.contains(n))), low = { opacity: 0, y: 54 * m };
   gsap.set(rise, low);
-  ScrollTrigger.batch(rise, { start: 'clamp(top 94%)', onEnter: (b) => gsap.to(b, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: .08, overwrite: true }), onLeaveBack: (b) => gsap.to(b, { ...low, duration: .45, ease: 'power2.in', overwrite: true }) });
+  ScrollTrigger.batch(rise, { start: 'clamp(top 94%)', onEnter: (b) => gsap.to(b, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: Math.min(.08, .5 / b.length), overwrite: true }), onLeaveBack: (b) => gsap.to(b, { ...low, duration: .45, ease: 'power2.in', overwrite: true }) });
   // The section you leave sinks back a little as the next one comes over it.
   document.querySelectorAll('.band>.wrap').forEach((w) => gsap.fromTo(w, { scale: 1, opacity: 1 }, { scale: .93, opacity: .3, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: { trigger: w, start: 'bottom 42%', end: 'bottom -10%', scrub: true } }));
   // The little car in the header shows how far down the page you are.

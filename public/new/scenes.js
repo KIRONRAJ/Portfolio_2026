@@ -13,9 +13,10 @@ const TX = (x, y, t, c = '', more = '') => `<text x="${x}" y="${y}" class="${c}"
 // The same drawing as in the car story, in different clothes. foot is the drawing's height at the sole: 210 standing, 170 sitting down.
 const MAN = $('owner').querySelector('.man').innerHTML;
 const person = (id, x, y, s, { flip, foot = 210 } = {}) => `<g id="${id}" transform="${T(x, y)} scale(${flip ? -s : s} ${s}) translate(-60 ${-foot})"><g class="man">${MAN}</g></g>`;
-function dress(id, c) { // c: front sleeve, back sleeve, body, hem, trousers front, back
-  const n = $(id), swap = { '#fffdf4': c[0], '#cfcab8': c[1], '#f4f1e6': c[2], '#dcd7c6': c[3], '#e6e1d0': c[3], '#b9b39e': c[1], '#41606c': c[4] || '#41606c', '#2f4751': c[5] || '#2f4751' };
-  n.querySelectorAll('[fill],[stroke]').forEach((m) => ['fill', 'stroke'].forEach((a) => swap[m.getAttribute(a)] && m.setAttribute(a, swap[m.getAttribute(a)])));
+// c: sleeve, body, trousers, each with its shaded side, then the sleeve colours again if the sleeves are long.
+function dress(id, c, look = '') {
+  const n = $(id), keys = ['sl', 'sl2', 'bd', 'bd2', 'tr', 'tr2', 'fa', 'fa2'];
+  n.querySelector('.man').style.cssText = keys.map((k, i) => (c[i] ? `--${k}:${c[i]};` : '')).join('') + look;
   n.querySelectorAll('.bag,.prop').forEach((m) => m.remove());
   return Object.assign(Rig(n), { n, add: (part, svg) => n.querySelector('.' + part).insertAdjacentHTML('beforeend', svg) });
 }
@@ -50,7 +51,7 @@ SCENES.dev = {
       + `<g transform="${T(606, 350)}">${P('M-20-34h40l-6 34h-28z', '#c7603a')}${P('M0-34C-34-60-32-96-26-112-8-92-2-66 0-34zM0-34C30-64 34-92 24-124 4-100-4-70 0-34zM0-34C-6-78 0-110 4-136 18-104 14-66 0-34z', '#2f7d55')}</g>`;
   },
   play: () => {
-    const me = dress('dv-man', ['#2a97a0', '#0f626b', '#1b848b', '#11656d']); sit(me); type(me);
+    const me = dress('dv-man', []); sit(me); type(me);
     const o = { on: 1 }, q = (k) => `#dv-win [data-k=${k}]`, f = { transformOrigin: '50% 50%' };
     const phone = { f: [130, 44, 130, 216], p: [136, 66, 118, 188], logo: [146, 76, 40, 10], nav: [228, 78, 16, 6], hero: [146, 94, 98, 60], h1: [154, 104, 70, 11], btn: [154, 124, 44, 16], c1: [146, 162, 98, 24], c2: [146, 192, 98, 24], c3: [146, 222, 98, 24] };
     const box = (n) => ['x', 'y', 'width', 'height'].map((a) => +n.getAttribute(a)), pick = (k) => document.querySelector(k.length === 1 ? '#dv-' + k : q(k));
@@ -80,8 +81,8 @@ SCENES.support = {
     + P('M274 258h34v-6h-34zM287 252h8v-22h-8z', '#54696d') + P('M282 172l10-3v74l-10-3z', '#1b2b30') + P('M282 174v64L236 262V158z', '#8ff0d0', 'opacity=".16"') + P('M196 251h40l4 7h-48z', '#9fb0ae')
     + `<g id="sp-bub" opacity="0"><path d="M-26-26h52a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8H8L0 32l-8-12h-18a8 8 0 0 1-8-8v-30a8 8 0 0 1 8-8z" fill="#fff"/><g id="sp-bad">${L('M0-16V2', '#d8321f', 7)}${C(0, 12, 4, '#d8321f')}</g><g id="sp-good" opacity="0">${L('M-11-2l8 8 14-16', '#2f9e63', 6)}</g></g>${C(0, 0, 8, '#ff6a4d', 'id="sp-dot" opacity="0"')}`,
   play: () => {
-    const me = dress('sp-man', ['#f0b348', '#b67c1f', '#e8a33a', '#b67c1f']); sit(me); type(me);
-    me.add('head', `${L('M71 40C80 8 62-2 48 5', '#12181b', 5)}<rect x="63" y="32" width="14" height="21" rx="6" fill="#d8321f"/>${L('M68 52C64 64 56 62 50 57', '#12181b', 3)}<ellipse cx="49" cy="56" rx="4.500" ry="3.500" fill="#12181b"/>`);
+    const me = dress('sp-man', ['#efb24a', '#b67c1f', '#e8a33a', '#bd8223']); sit(me); type(me);
+    me.add('head', `${L('M79 36C85 15 73 7 56 11.500', '#12181b', 5)}<rect x="71" y="32" width="14" height="20" rx="6" fill="#d8321f"/>${L('M76 51C72 62 60 64 49 59', '#12181b', 2.6)}<ellipse cx="48" cy="58.500" rx="4.200" ry="3" fill="#12181b"/>`);
     const o = { on: 0 }, arc = $('sp-arc'), len = arc.getTotalLength(), ride = { p: 1 }, put = () => { const p = arc.getPointAtLength(len * ride.p); $('sp-dot').setAttribute('cx', p.x); $('sp-dot').setAttribute('cy', p.y); };
     const tl = gsap.timeline({ repeat: -1, onUpdate: typing(me, o) }), N = 3.6;
     [1, 0, 2].forEach((i, k) => {
@@ -111,8 +112,8 @@ SCENES.noc = {
       + rack(20, 136, sw) + rack(478, 142, sv) + `<g id="nc-cables"></g>` + person('nc-man', 210, 368, 1.12);
   },
   play: () => {
-    const me = dress('nc-man', ['#7fb8dc', '#3f7ba3', '#69a7d0', '#3f7ba3']); me.y = 368;
-    me.add('head', L('M50 76l8 34M70 76l-10 34', '#d8321f', 2.5) + R(51, 108, 15, 19, '#fff', 2) + R(54, 112, 9, 7, '#0d6670', 1));
+    const me = dress('nc-man', ['#7fb8dc', '#4b86ad', '#69a7d0', '#4b86ad', '#33424c', '#222e36', '#7fb8dc', '#4b86ad']); me.y = 368;
+    me.add('head', L('M50 72l8 38M72 72l-12 38', '#d8321f', 2.5) + R(51, 108, 15, 19, '#fff', 2) + R(54, 112, 9, 7, '#0d6670', 1));
     const COL = ['#ffd45e', '#ff6a4d', '#5fd3e0'], A = [[127, 105], [127, 167], [127, 229]], B = [[500, 116], [500, 198], [500, 280]], g = $('nc-cables');
     g.innerHTML = COL.map((c, i) => L('', c, 5, `id="nc-c${i}" opacity="0"`) + R(-7, -6, 14, 12, c, 2, `id="nc-e${i}" opacity="0"`)).join('');
     const path = (i, bx, by, y) => { const [ax, ay] = A[i], d = Math.sign(bx - ax) || 1; $('nc-c' + i).setAttribute('d', `M${ax} ${ay}C${ax + 44 + i * 6} ${ay} ${ax + 34 + i * 6} ${y} ${ax + 60 + i * 6} ${y}L${Math.max(ax + 62, bx - 44).toFixed(1)} ${y}C${(bx - 18 * d).toFixed(1)} ${y} ${(bx - 30 * d).toFixed(1)} ${by} ${bx.toFixed(1)} ${by.toFixed(1)}`); $('nc-e' + i).setAttribute('transform', T(bx.toFixed(1), by.toFixed(1))); };
@@ -144,10 +145,14 @@ SCENES.pizza = {
     + person('pz-man', 190, 366, .84, { flip: true }),
   play: () => {
     $('pz-in').innerHTML = person('pz-cus', 474, 300, .56);
-    const cus = dress('pz-cus', ['#8ec9a6', '#4f8f6b', '#79bda3', '#4f8f6b']); cus.turn('armF', 40); cus.turn('foreF', 50); cus.turn('armB', 40); cus.turn('foreB', 50);
+    const cus = dress('pz-cus', ['#a98bc4', '#6d5188', '#977ab3', '#6d5188', '#4a5257', '#353c40', '#a98bc4', '#6d5188'], '--sk:#f0c3a0;--sk2:#cf9b76;--hr:#b9573a');
+    cus.n.querySelector('.face').innerHTML = P('M42 88 80 66c-3 18-2 38 4 54-14 8-34 8-46-2 4-9 5-19 4-30z', 'var(--sk2)') + C(98, 30, 15, 'var(--hr)') + P('M24 44C14 16 40 4 62 8c24 4 34 26 30 48-3 14-8 20-14 24z', 'var(--hr)')
+      + P('M20 40c-3 7-4 13-2 20-3 5-3 10-1 15 0 15 11 27 29 27 20 0 34-13 36-33l3-27c0-17-14-26-33-26-17 0-28 8-32 24z', 'var(--sk)') + '<ellipse cx="85" cy="63" rx="6" ry="9" fill="var(--sk)"/>' + P('M17 48C14 20 34 8 56 10c22 2 34 18 33 44-10-4-18-12-23-23-14 8-32 10-49 17z', 'var(--hr)')
+      + C(26, 57, 4.5, '#2a160e') + C(54, 57, 4.5, '#2a160e') + L('M26 72q6 4 12 0', 'var(--sk2)', 2.6) + L('M27 84q13 9 26-2', '#a5483a', 3.4) + C(62, 74, 7, '#e58f73', 'opacity=".45"');
+    cus.turn('armF', 40); cus.turn('foreF', 50); cus.turn('armB', 40); cus.turn('foreB', 50);
     const BOX = (id) => `<g id="${id}">${R(0, 100, 56, 9, '#0b5fa5', 2)}${R(0, 109, 56, 6, '#d8321f', 2)}${R(0, 86, 56, 9, '#0b5fa5', 2)}${R(0, 94, 56, 6, '#d8321f', 2)}<g class="steam">${L('M14 80q-5-7 0-13t0-12M29 80q-5-7 0-13t0-12M44 80q-5-7 0-13t0-12', '#fff', 3)}</g></g>`;
-    const me = dress('pz-man', ['#1f7cc9', '#0b4f8a', '#0b5fa5', '#d8321f', '#2c3b42', '#1c272c']); me.y = 366;
-    me.add('head', P('M42 30c-2-20 10-27 22-26 13 1 20 10 19 24-14-4-27-4-41 2z', '#d8321f') + P('M44 27q-14-1-19 5 8 3 20-1z', '#a32314'));
+    const me = dress('pz-man', ['#1f7cc9', '#0b4f8a', '#0f69b4', '#0b4f8a', '#2c3b42', '#1c272c']); me.y = 366;
+    me.add('head', P('M37 28c-4-17 9-24 25-24 16 0 24 10 23 27-15-6-32-7-48-3z', '#d8321f') + P('M42 25q-15 0-21 6 9 4 24-1z', '#a32314'));
     me.add('man', BOX('pz-box')); cus.add('man', BOX('pz-got')); gsap.set('#pz-got', { autoAlpha: 0 });
     const carry = (on) => { me.turn('armF', on ? 34 : 0); me.turn('foreF', on ? 58 : 8); me.turn('armB', on ? 30 : 0); me.turn('foreB', on ? 60 : 8); };
     const wheels = () => { const a = gsap.getProperty('#pz-car', 'x') * -2.4; document.querySelectorAll('#pz-car .sp').forEach((w, i) => w.setAttribute('transform', `rotate(${a.toFixed(0)} ${i ? 408 : 118} 150)`)); };
@@ -176,9 +181,9 @@ SCENES.cans = {
     + `<g id="cn-cans"></g>${R(-10, 290, 566, 20, '#1b2b30', 10)}${L('M4 300h538', '#54696d', 3, 'stroke-dasharray="10 11" id="cn-belt"')}${Array.from({ length: 9 }, (_, i) => C(20 + i * 64, 318, 7, '#54696d')).join('')}${R(-10, 325, 566, 7, '#94a9aa')}${L('M60 332v58M300 332v58M520 332v58', '#94a9aa', 9)}`
     + `<g id="cn-box"><g id="cn-in"></g>${P('M566 330h70v56h-70z', '#c98f4e')}${P('M566 330h70v9h-70z', '#a87238')}${R(586, 352, 30, 14, '#a87238', 2)}</g>`,
   play: () => {
-    const me = dress('cn-man', ['#e8edf0', '#a9b7bd', '#ff8a1f', '#d96c0c', '#2f4a66', '#223850']);
-    me.add('head', P('M41 32c-3-22 12-30 24-28 14 1 21 12 19 27-14-6-29-6-43 1z', '#bfe2ee') + L('M42 32q20-9 42-1', '#8fc3d4', 3) + '<rect x="65" y="30" width="13" height="19" rx="5" fill="#ffd45e"/>');
-    me.part.armF.insertAdjacentHTML('beforebegin', L('M47 66l4 48M76 66l2 48', '#f4f7d0', 5) + L('M44 98q18 5 38 0', '#f4f7d0', 6));
+    const me = dress('cn-man', ['#34516e', '#223850', '#ff8a1f', '#d96c0c', '#2f4a66', '#223850', '#34516e', '#223850']);
+    me.add('head', P('M35 29c-4-18 9-26 27-26 17 0 26 11 24 30-16-8-34-9-51-4z', '#bfe2ee') + L('M35 29q26-7 51 4', '#8fc3d4', 3) + '<rect x="71" y="32" width="14" height="20" rx="6" fill="#ffd45e"/>');
+    me.part.armF.insertAdjacentHTML('beforebegin', L('M49 71l1 49M76 71l1 49', '#f4f7d0', 4.5) + L('M44 101q18 5 36 0', '#f4f7d0', 5.5));
     const PIT = 84, X0 = 20, TOP = 290, LAB = ['#0d6670', '#d8321f', '#e8a33a'], N = 7, BAD = 3;
     const can = (id, i) => `<g id="${id}">${R(-14, -48, 28, 48, '#dfe7e6', 5)}${R(-11, -51, 22, 5, '#b4c2c1', 2)}${i < 0 ? L('M-8-34l6 9-5 8', '#9aabaa', 2.5) : R(-14, -38, 28, 25, LAB[i % 3]) + P('M-14-13l9-13 6 7 5-9 8 15z', '#fff', 'opacity=".85"')}${R(-14, -48, 7, 48, '#fff', 4, 'opacity=".35"')}</g>`;
     $('cn-cans').innerHTML = Array.from({ length: N }, (_, i) => can('cn-' + i, i === BAD ? -1 : i)).join(''); $('cn-in').innerHTML = [0, 1, 2, 3, 4, 5].map((i) => `<g transform="${T(578 + (i % 3) * 23, i < 3 ? 344 : 352)} scale(.78)" opacity="0">${can('cn-b' + i, i)}</g>`).join('');
@@ -284,7 +289,7 @@ $('still').onclick = () => { paused = !paused; $('still').textContent = paused ?
     // print, stamp, and if there is a lie, do it again without it
     const go = (bad) => {
       const id = bad ? 'cvx' : 'cv';
-      look(660, t); tl.call(say, [bad || !lie ? 'A Python script writes the CV from those facts.' : 'The CV is written again, without the false claim.'], t).call(() => { q('#cvs').insertAdjacentHTML('beforeend', page(ad, bad, id)); gsap.set('#' + id, { x: 776, y: 194 }); }, null, t)
+      look(660, t); tl.call(say, [bad || !lie ? 'A Python script writes the CV from those facts.' : 'The CV is written again, without the false claim.'], t).call(() => { q('#cvs').insertAdjacentHTML('beforeend', page(ad, bad, id)); gsap.set('#' + id, { x: 776, y: 194 }); Snd('printer', box); }, null, t)
         .to('#gear', { rotation: '+=360', svgOrigin: '830 249', duration: 1.5, ease: 'none' }, t).to('#gear2', { rotation: '-=360', svgOrigin: '870 249', duration: 1.5, ease: 'none' }, t); t += 1;
       const mv = { x: 776, y: 194, r: 0, s: 1 }, put = () => gsap.set('#' + id, { x: mv.x, y: mv.y, rotation: mv.r, scale: mv.s, transformOrigin: '50% 50%' });
       tl.to(mv, { x: 972, duration: 1.1, onUpdate: put }, t); roll(196, t, 1.1); look(830, t, 1.1); t += 1.15;

@@ -26,6 +26,7 @@
   <nav class="scroll" aria-label="Sections">
     <a href="#car">Projects</a><a href="#work">JobFinder</a><a href="#experience">Experience</a><a href="#hiring">Hiring</a><a href="#terminal">Terminal</a><a href="#contact">Contact</a><a href="/">Main site</a>
   </nav>
+  <button type="button" class="ear" id="ear" aria-pressed="false" aria-label="Sound" title="Sound is off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8a5 5 0 0 1 1.912 4.934m-1.377 2.602a5 5 0 0 1 -.535 .464"/><path d="M17.7 5a9 9 0 0 1 2.362 11.086m-1.676 2.299a9 9 0 0 1 -.686 .615"/><path d="M9.069 5.054l.431 -.554a.8 .8 0 0 1 1.5 .5v2m0 4v8a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l1.294 -1.664"/><path d="M3 3l18 18"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8a5 5 0 0 1 0 8"/><path d="M17.7 5a9 9 0 0 1 0 14"/><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5"/></svg></button>
   <svg class="prog" viewBox="0 0 520 190" aria-hidden="true"><path fill="var(--red)" d="M22 128C20 108 28 99 52 94l76-12c32-28 68-49 122-50h102c50 1 84 20 110 52l24 8c12 6 16 20 14 46 0 8-6 12-14 12H36c-10 0-14-8-14-22z"/><path fill="#ffe07a" d="M168 82c24-22 50-34 86-36v36zM274 46h76c28 2 52 14 72 36H274z"/><g fill="#0d1315" stroke="#b9c3c2" stroke-width="12"><circle cx="118" cy="150" r="32"/><circle cx="408" cy="150" r="32"/></g></svg>
 </header>
 
@@ -80,7 +81,7 @@
   <svg class="near-l" id="n-left" viewBox="0 0 420 420" aria-hidden="true"></svg>
   <svg class="near-r" id="n-right" viewBox="0 0 420 420" aria-hidden="true"></svg>
   <svg class="near-t" id="n-top" viewBox="0 0 640 330" aria-hidden="true"></svg>
-  <a class="down" id="down" href="#car">See my projects<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12.5l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <div class="cta" id="down"><a class="down" href="#car">See my projects<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12.5l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button type="button" class="down" id="short" aria-haspopup="dialog">Short version</button></div>
 </section>
 
 <section class="drive" id="car" aria-labelledby="car-h">
@@ -151,7 +152,7 @@
           <g id="door">
             <g class="cabin"><path d="M150 84c26-24 54-38 94-40h18v40z"/></g>
             <path fill="var(--seat)" d="M214 84c0-16 4-26 14-26s12 10 12 26z"/>
-            <g id="driver"><path d="M183 84c1-12 8-16 17-16s15 4 16 16z" fill="#f1eee2"/><circle cx="199" cy="60" r="10" fill="#a66b45"/><path d="M189 58c-2-10 5-14 11-14 8 0 12 6 10 15-3-5-6-7-10-7-5 0-9 1-11 6z" fill="#17110f"/></g>
+            <g id="driver"></g>
             <path d="M168 84c18-18 34-28 52-34l-22 34z" fill="#fff" opacity=".22"/>
             <g clip-path="url(#doorc)"><rect x="140" y="80" width="130" height="70" fill="var(--red)"/><path d="M0 122c160-10 340-10 520-2v70H0z" fill="var(--redsh)"/></g>
             <rect x="232" y="98" width="24" height="6" rx="3" fill="var(--redln)"/><rect class="indb" x="174" y="100" width="12" height="6" rx="3"/>
@@ -171,19 +172,7 @@
       <div class="owner" id="owner">
         <svg viewBox="0 0 120 216" aria-hidden="true">
           <ellipse cx="60" cy="211" rx="34" ry="5" fill="#000" opacity=".28"/>
-          <g class="man">
-            <g class="armB"><path d="M61 74v27" stroke="#cfcab8" stroke-width="15" stroke-linecap="round"/><g class="foreB"><path d="M61 101v20" stroke="#cfcab8" stroke-width="13" stroke-linecap="round"/><g class="bag"><path d="M60 146h32l3 38H57z" fill="var(--lemon)"/><path d="M61 132l6 14M61 132l22 14" fill="none" stroke="#b98a1c" stroke-width="2.500"/><path d="M76 162h12" stroke="#b98a1c" stroke-width="3"/></g><circle cx="61" cy="131" r="6.5" fill="#8f5a39"/></g></g>
-            <g class="legB"><path d="M61 118v40" stroke="#2f4751" stroke-width="18" stroke-linecap="round"/><g class="shinB"><path d="M61 158v38" stroke="#2f4751" stroke-width="15" stroke-linecap="round"/><path d="M70 210H38c-1-8 6-11 15-13h17z" fill="#c9cfcd"/></g></g>
-            <g class="legF"><path d="M59 118v40" stroke="#41606c" stroke-width="19" stroke-linecap="round"/><g class="shinF"><path d="M59 158v38" stroke="#41606c" stroke-width="16" stroke-linecap="round"/><path d="M68 210H36c-1-8 6-11 15-13h17z" fill="#fff"/></g></g>
-            <path d="M42 76c2-13 10-17 19-17 11 0 19 5 20 18l2 47c-12 6-32 6-43 0z" fill="#f4f1e6"/><path d="M41 114c12 5 30 5 42 0v11c-12 6-32 6-43 0z" fill="#dcd7c6"/>
-            <g class="head"><path d="M50 58h20v12c-6 6-15 6-20 0z" fill="#8f5a39"/>
-            <path d="M44 66c4-9 32-13 38 0 1 8-7 13-19 13s-20-5-19-13z" fill="#e6e1d0"/><path d="M52 78v16M57 79v13" stroke="#b9b39e" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M43 36c0-14 8-20 18-20s19 7 19 21c0 15-8 27-19 27-12 0-18-13-18-28z" fill="#a66b45"/>
-            <path d="M43 42c1 14 7 23 18 23s18-9 19-26c-3 2-4 8-7 11-5 3-10-1-16-1-7 0-11-2-14-7z" fill="#1c1411"/><path d="M47 52h9" stroke="#7a3f2f" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M42 34c-5-17 6-28 20-27 17 0 25 13 20 33-3-3-4-8-5-13-9 2-22-1-27-5-3 4-6 7-8 12z" fill="#17110f"/>
-            <path d="M45 33h12v8H45zM62 33h9v8h-9zM57 36h5M71 36h9" fill="#fff3" stroke="#0c0c0c" stroke-width="2"/></g>
-            <g class="armF"><path d="M62 76v27" stroke="#fffdf4" stroke-width="16" stroke-linecap="round"/><g class="foreF"><path d="M62 103v19" stroke="#fffdf4" stroke-width="14" stroke-linecap="round"/><circle cx="62" cy="132" r="7" fill="#a66b45"/><g class="prop"><rect x="56" y="134" width="12" height="20" rx="5" fill="#1b2426"/><circle cx="62" cy="142" r="3.4" fill="var(--lemon)"/></g></g></g>
-          </g>
+          <g class="man"><g class="armB"><path d="M54 78h14.5l-1.6 25a5.9 5.9 0 0 1-11.8 0z" fill="var(--fa2)"/><g class="foreB"><path d="M55.2 100a5.9 5.9 0 0 1 11.7 1c0 9-1.5 17-2.6 25h-6.6c-1-8-3.3-17-2.5-26z" fill="var(--fa2)"/><path d="M57.5 125h7c2.2 4 2.4 9 1 12.5-1.4 3-6.6 3.3-8.2.4-2-4-1.8-8.5.2-12.9z" fill="var(--sk2)"/><g class="bag"><path d="M60 146h32l3 38H57z" fill="var(--lemon)"/><path d="M61 134l6 12M61 134l22 12" fill="none" stroke="#b98a1c" stroke-width="2.5"/><path d="M76 162h12" stroke="#b98a1c" stroke-width="3"/></g></g><path d="M52 77a9.3 9.3 0 0 1 18.6 0l.4 19c-6 2.5-13 2.5-19.5 0z" fill="var(--sl2)"/></g><g class="legB"><path d="M50 118a11 11 0 0 1 22 0c0 13-2.5 29-3.5 42a7.3 7.3 0 0 1-14.6 0C53.5 145 50 131 50 118z" fill="var(--tr2)"/><g class="shinB"><path d="M53.8 157a7.3 7.3 0 0 1 14.7 1c0 15-1.7 29-2.2 42H54.6c-.4-14-1.4-28-.8-43z" fill="var(--tr2)"/><path d="M67.5 199H54c-3 3-8 4.5-12 5.5-3 .8-4 2.5-4 5.5h30z" fill="var(--sh2)"/><path d="M38 207h30.2v3.2H38z" fill="#8f9b9d"/></g></g><g class="legF"><path d="M47 118a12.5 12.5 0 0 1 25 0c0 13-3.5 27-4.7 43a7.9 7.9 0 0 1-15.8 0C51 145 47 131 47 118z" fill="var(--tr)"/><g class="shinF"><path d="M51.5 157a7.9 7.9 0 0 1 15.8 1c0 15-1.8 29-2.3 42H52.5c-.5-14-1.6-28-1-43z" fill="var(--tr)"/><path d="M66.3 199H52c-3 3-8 4.5-12 5.5-3 .8-4 2.5-4 5.5h31z" fill="var(--sh)"/><path d="M36 207h31.2v3.2H36z" fill="#b4c0c0"/><path d="M47 202.5l4 3M51 200.5l3.5 3" stroke="#b4c0c0" stroke-width="1.5" stroke-linecap="round"/></g></g><path d="M51 69c-6 1.5-9.5 4.5-10.3 12-.6 7 .3 12 1.3 18 .6 7-.5 14-.5 22 12 4.5 29 4.5 40.5 0 0-9-1.2-15-.6-22 .6-7 1.3-12 .3-19-1-7-5-9.7-11-11z" fill="var(--bd)"/><path d="M70 69c7 1.3 10.6 4 11.7 11 1 7 .3 12-.3 19-.6 7 .6 13 .6 22-4 1.6-8.6 2.6-13.5 3 3-18 4.5-36 1.5-55z" fill="var(--bd2)" opacity=".55"/><path d="M41.5 117.5c12 4.5 29 4.5 40.5 0v3.7c-12 4.5-29 4.5-40.5 0z" fill="var(--bd2)"/><g class="head"><path d="M50 68c3 7 15 7.5 21 .5l1.5 2C67 79.5 53 79 48.5 70.3z" fill="var(--bd2)"/><g class="face" transform="translate(31.5 9) scale(.56 .52)"><path d="M42 88 80 66c-3 18-2 38 4 54-14 8-34 8-46-2 4-9 5-19 4-30z" fill="var(--sk2)"/><path d="M68 22c16 2 27 14 27 32 0 9-3 16-7 20-3 2-7 2-10 0z" fill="var(--hr)"/><path d="M20 40c-3 7-4 13-2 20-3 5-3 10-1 15 0 15 11 27 29 27 20 0 34-13 36-33l3-27c0-17-14-26-33-26-17 0-28 8-32 24z" fill="var(--sk)"/><path d="M82 60c0 25-13 42-36 42-13 0-22-6-26-15 6 7 14 10 24 10 20 0 31-13 33-37z" fill="#2b1b15" opacity=".88"/><ellipse cx="85" cy="63" rx="6.5" ry="10" fill="var(--sk)"/><path d="M86 56c4 2 4 9-.5 13" fill="none" stroke="var(--sk2)" stroke-width="2.6" stroke-linecap="round"/><path d="M32 56c-2 6-6 11-5 15 1 3 9 4 14 1 0-6-4-12-9-16z" fill="var(--sk2)" opacity=".38"/><path d="M27 72c3 3 9 3 13 0" fill="none" stroke="var(--sk2)" stroke-width="2.4" stroke-linecap="round"/><path d="M20.5 45.5q5-3.5 11-.5M43 44.5q10-7 21 .5" fill="none" stroke="var(--hr)" stroke-width="4" stroke-linecap="round"/><ellipse cx="25" cy="58.5" rx="4.5" ry="3.8" fill="#fff"/><ellipse cx="53" cy="58.5" rx="6" ry="4.2" fill="#fff"/><circle cx="24.5" cy="58.5" r="3.4" fill="#2a160e"/><circle cx="52" cy="58.5" r="3.9" fill="#2a160e"/><circle cx="25.6" cy="57.2" r="1" fill="#fff"/><circle cx="53.3" cy="57" r="1.2" fill="#fff"/><path d="M20 57q4.5-4 9.5-.5M46 57.5q6.5-5.5 13.5 0" fill="none" stroke="#2a160e" stroke-width="1.8" stroke-linecap="round"/><path d="M21.5 84c3-5 8-7.5 12.5-5.5 5-2 13-.5 18.5 5.5-5.5-.6-11-.6-18-1.5-5 1-9 1.5-13 1.5z" fill="#2b1b15"/><path d="M27 86.5c7 4.5 17 4.5 25-1.500-2.500 6.500-8 8.500-13 8.500-5 0-10-2.500-12-7z" fill="#bd6a55"/><path d="M24 83.500c7 6.500 22 7 31-2" fill="none" stroke="#7a3a2c" stroke-width="1.7" stroke-linecap="round"/><path d="M34 96.5q4.5-1.5 9 0l-3 3h-4z" fill="#2b1b15" opacity=".7"/><g fill="#fff" fill-opacity=".14" stroke="var(--fr)" stroke-width="2.6"><path d="M17 51.5c4-1.5 10-1.5 14-.3 2 .8 2.5 3 2 6-.8 7-3 11.5-8.5 11.5-6 0-8-5-8.5-10.5-.3-3 0-6 1-6.7z"/><path d="M42 51c7-1.5 16-1.5 22 .3 2.5.8 3 3 2.5 6-1 8-5 12.7-12.5 12.7-8.5 0-12.5-5.5-13-12-.3-3.5-.5-6.3 1-7z"/></g><path d="M33 55.5q3.5-3 7 0M66.5 54.5l14 3" fill="none" stroke="var(--fr)" stroke-width="2.8" stroke-linecap="round"/><path d="M20 44C14 40 11 33 15 27c-3 0-6-2-7-5 4 1 7 0 9-3-2-3-2-7 0-10 2 3 5 5 9 4 0-5 3-8 7-9-1 3 1 5 4 5 3-4 8-6 13-5-2 2-1 4 1 5 5-3 11-2 16 1-2 0-3 2-2 4 7 1 12 5 15 10C88 29 94 38 94 50c0 5-1 9-3 13L86 53c-3-3-6-2-8 1-1 4-2 8-3 13-1-7-1-12-3-18C70 42 67 37 62 33c-2 3-4 4-7 4 1-2 1-4 0-6-4 4-9 6-14 6 2-2 2-4 2-6-4 3-9 6-14 6 1-2 1-3 1-5-4 2-8 6-10 12z" fill="var(--hr)"/><path d="M22 25c5-8 12-11 20-10M38 27c8-9 20-11 30-5M64 28c7-3 14-1 19 5" fill="none" stroke="#54433c" stroke-width="2" stroke-linecap="round" opacity=".8"/></g></g><g class="armF"><path d="M55 80h14.6l-1.2 25a6.3 6.3 0 0 1-12.6 0z" fill="var(--fa)"/><g class="foreF"><path d="M55.7 102a6.3 6.3 0 0 1 12.6 1c0 9-1.7 16-2.7 24h-7.2c-1-8-3.5-16-2.7-25z" fill="var(--fa)"/><path d="M58.2 126h7.6c2.4 4 2.7 9.5 1.2 13-1.5 3.3-7.2 3.6-9 .4-2.1-4-2-8.8.2-13.4z" fill="var(--sk)"/><path d="M59 128c-3 1.5-4.6 4.5-4 7.5.6 1.6 2.7 1.2 3.2-.4z" fill="var(--sk)"/><g class="prop"><rect x="56" y="135" width="12" height="20" rx="5" fill="#1b2426"/><circle cx="62" cy="143" r="3.4" fill="var(--lemon)"/></g></g><path d="M52 78a10 10 0 0 1 20 0l.6 21c-7 2.6-14.5 2.6-21.3 0z" fill="var(--sl)"/><path d="M51.3 95.8c7 2.5 14.3 2.5 21.2 0v3.2c-7 2.6-14.3 2.6-21.2 0z" fill="var(--sl2)"/></g></g>
         </svg>
         <span class="tag" id="otag">You</span>
       </div>
@@ -229,6 +218,24 @@
         <p><a class="go" href="https://github.com/KIRONRAJ/JobFinder">See the code on GitHub</a></p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="band white" id="experience">
+  <div class="wrap">
+    <div class="about">
+      <span class="arch"><img src="/new/kiron.jpg" width="800" height="800" alt="Kironraj Odatt smiling at the camera, wearing glasses and a teal T-shirt"></span>
+      <div>
+        <h2>From the network floor to cyber security</h2>
+        <p class="lead">I kept an internet provider’s network running on rotating shifts, then looked after Linux and Windows servers for hosting companies overseas. I came to Wellington to study security properly, and finished a Master of Information Technology (Cyber Security specialisation) with Merit in July 2026.</p>
+        <p>I have an open work visa with full work rights, a full New Zealand driver licence and a car. I can start with one week’s notice.</p>
+      </div>
+    </div>
+    <div class="hrow"><h3>IT and engineering</h3><button type="button" id="still">Pause the pictures</button></div>
+    <div class="jobs" id="jobs"></div>
+    <h3>Work experience in New Zealand</h3>
+    <div class="jobs pair" id="jobs2"></div>
   </div>
 </section>
 
@@ -296,24 +303,6 @@
   </div>
 </section>
 
-<!-- ================= EXPERIENCE ================= -->
-<section class="band white" id="experience">
-  <div class="wrap">
-    <div class="about">
-      <span class="arch"><img src="/new/kiron.jpg" width="800" height="800" alt="Kironraj Odatt smiling at the camera, wearing glasses and a teal T-shirt"></span>
-      <div>
-        <h2>From the network floor to cyber security</h2>
-        <p class="lead">I kept an internet provider’s network running on rotating shifts, then looked after Linux and Windows servers for hosting companies overseas. I came to Wellington to study security properly, and finished a Master of Information Technology (Cyber Security specialisation) with Merit in July 2026.</p>
-        <p>I have an open work visa with full work rights, a full New Zealand driver licence and a car. I can start with one week’s notice.</p>
-      </div>
-    </div>
-    <div class="hrow"><h3>IT and engineering</h3><button type="button" id="still">Pause the pictures</button></div>
-    <div class="jobs" id="jobs"></div>
-    <h3>Work experience in New Zealand</h3>
-    <div class="jobs pair" id="jobs2"></div>
-  </div>
-</section>
-
 <!-- ================= SKILLS / STUDY ================= -->
 <section class="band lemon" id="skills">
   <div class="wrap">
@@ -376,7 +365,7 @@
         <li><a href="https://linkedin.com/in/kironrajop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 1 0 -4 0"/><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z"/></svg><span><b>LinkedIn</b>in/kironrajop</span></a></li>
         <li><a href="https://github.com/KIRONRAJ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg><span><b>GitHub</b>KIRONRAJ</span></a></li>
         <li><a href="/resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/><path d="M11 12.5a1.5 1.5 0 0 0 -3 0v3a1.5 1.5 0 0 0 3 0"/><path d="M13 11l1.5 6l1.5 -6"/></svg><span><b>Résumé</b>Open the PDF</span></a></li>
-        <li><a href="tel:+64221319495"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg><span><b>Phone</b>+64 22 131 9495</span></a></li>
+        <li><button type="button" class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg><span><b>Phone</b><span class="n">Show the number</span></span></button></li>
       </ul>
     </div>
     <form id="mform" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
@@ -392,6 +381,29 @@
   <footer class="wrap"><p>Kironraj Odatt Peringode, Upper Hutt, Wellington, New Zealand</p><a href="#home">Back to the hills</a></footer>
 </section>
 </main>
+<dialog class="sv" id="sv" aria-labelledby="sv-h" data-lenis-prevent>
+  <div class="svl">
+    <img src="/new/kiron.jpg" width="800" height="800" alt="Kironraj Odatt" loading="lazy">
+    <h2 id="sv-h">Kironraj Odatt</h2>
+    <p>Looking for cyber security, network, support and web roles in the Wellington region.</p>
+    <a class="btn" href="/resume.pdf">Résumé (PDF)</a>
+    <a class="btn" href="mailto:contact@kironraj.com">contact@kironraj.com</a>
+    <button type="button" class="btn ph"><span class="n">Show phone number</span></button>
+    <p class="svn"><a href="https://linkedin.com/in/kironrajop">LinkedIn</a><a href="https://github.com/KIRONRAJ">GitHub</a></p>
+  </div>
+  <div class="svr">
+    <dl class="svj">
+      <div><dt>Security</dt><dd>Master of Information Technology (Cyber Security specialisation), with Merit, Whitecliffe College, Wellington.</dd></div>
+      <div><dt>Network</dt><dd>L2 engineer on a 24/7 network desk at Keralavision Broadband.</dd></div>
+      <div><dt>Support</dt><dd>Linux and Windows servers for hosting companies at Bobcares.</dd></div>
+      <div><dt>Web</dt><dd>Four years of client websites, and JobFinder, my own application.</dd></div>
+    </dl>
+    <h3>Main skills</h3>
+    <ul class="chipset" id="sv-skills"></ul>
+    <dl class="svf" id="sv-facts"></dl>
+  </div>
+  <form method="dialog"><button aria-label="Close the short version">Close</button></form>
+</dialog>
 <div class="ctx" id="ctx" popover role="menu" aria-label="Page menu">
   <p><b>Source code: refused</b><span id="ctx-say"></span></p>
   <button type="button" role="menuitem" data-do="terminal">Open the terminal</button>

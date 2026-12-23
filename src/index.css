@@ -1,5 +1,5 @@
 /* ============================================================
-   KIRON RAJ — PORTFOLIO  ·  global design system
+   KIRONRAJ ODATT — PORTFOLIO  ·  global design system
    Hybrid cyber + 3D theme
    ============================================================ */
 
@@ -417,3 +417,5 @@ img { display: block; max-width: 100%; }
     linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
   background-size: 48px 48px;
 }
+
+.phone-show { padding: 0; border: 0; background: none; font-family: inherit; text-align: left; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }

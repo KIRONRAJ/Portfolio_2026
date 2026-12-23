@@ -214,7 +214,7 @@ function resolve(key, args, b) {
 function makeBuilders() {
   const banner = () => [
     L('┌──────────────────────────────────────────────┐', 'green'),
-    L('│   KIRON RAJ · SECURE SHELL · portfolio v1.0    │', 'green'),
+    L('│   KIRONRAJ ODATT · SECURE SHELL · v1.0       │', 'green'),
     L('└──────────────────────────────────────────────┘', 'green'),
     L(''),
     L(`${profile.fullName}  ·  ${profile.role}`, 'ok'),

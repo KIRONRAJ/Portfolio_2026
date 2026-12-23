@@ -54,10 +54,13 @@ const wait = (s) => done(gsap.delayedCall(s, () => {}));     // on the same cloc
 /* The thief is the same figure as you, with a hood and a transmitter. */
 $('thief').innerHTML = $('owner').innerHTML.replace('id="otag">You', 'id="ttag">Thief');
 {
-  const t = $('thief'), swap = { '#fffdf4': '#60737c', '#cfcab8': '#3b4a51', '#f4f1e6': '#52656e', '#dcd7c6': '#41525a', '#41606c': '#38464d', '#2f4751': '#29343a', '#c9cfcd': '#8f9b9d', '#8f5a39': '#20282c', '#a66b45': '#20282c', '#e6e1d0': '#41525a', '#b9b39e': '#2c383e' };
-  t.querySelectorAll('[fill],[stroke]').forEach((n) => ['fill', 'stroke'].forEach((a) => swap[n.getAttribute(a)] && n.setAttribute(a, swap[n.getAttribute(a)])));
+  const t = $('thief');
+  t.querySelector('.man').style.cssText = '--sk:#20282c;--sk2:#20282c;--sl:#60737c;--sl2:#3b4a51;--bd:#52656e;--bd2:#41525a;--fa:#60737c;--fa2:#3b4a51;--tr:#38464d;--tr2:#29343a;--sh:#8f9b9d;--sh2:#6f7c7f';
   t.querySelector('.head').innerHTML = '<path d="M42 74C34 44 40 14 62 12c22 0 30 26 22 62-10 8-32 8-42 0z" fill="#60737c"/><path d="M42 74c-5-20-5-40 2-51 0 20 2 38 10 54z" fill="#4c5e67"/><path d="M43 40c2-12 10-17 18-15 6 2 8 10 6 20-2 9-7 16-13 16-7 0-12-9-11-21z" fill="#12181b"/><path d="M44 48c6 4 16 4 22-1-1 9-6 15-12 15-6 0-9-6-10-14z" fill="#d8321f"/><path d="M47 41l6 1.500M58 42.500l5-1.500" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/><path d="M52 78v15M58 79v12" stroke="#2c383e" stroke-width="2" stroke-linecap="round"/>';
   t.querySelector('.prop').innerHTML = '<rect x="50" y="130" width="24" height="34" rx="4" fill="#12181b"/><rect x="54" y="135" width="16" height="10" rx="1.500" fill="var(--glow)"/><g fill="var(--lemon)"><circle cx="57" cy="153" r="2.200"/><circle cx="67" cy="153" r="2.200"/></g><path d="M62 164v34M54 176h16M56 186h12" stroke="#dfe7e5" stroke-width="3" stroke-linecap="round"/>';
+  // Heads for the driver's seat.
+  const seatHead = (n, c) => `<g class="${c}" transform="translate(170 41) scale(.46)"><path d="M38 96c1-20 8-28 24-28s24 8 25 28z" fill="${c === 'man' ? 'var(--bd)' : '#52656e'}"/>${n.querySelector('.head').innerHTML}</g>`;
+  $('driver').innerHTML = seatHead($('owner'), 'man') + seatHead(t, 'hood');
 }
 
 // Walking: joint angles come from distance covered, so the feet never skate.
@@ -65,7 +68,7 @@ const J = { legF: [59, 118], legB: [61, 118], shinF: [59, 158], shinB: [61, 158]
 window.Rig = (n) => {
   const part = Object.fromEntries(Object.keys(J).map((k) => [k, n.querySelector('.' + k)]));
   const turn = (k, a) => part[k].setAttribute('transform', `rotate(${a.toFixed(1)} ${J[k][0]} ${J[k][1]})`);
-  const legs = (s, c) => { turn('legF', 25 * s); turn('legB', -25 * s); turn('shinF', -44 * Math.max(0, c)); turn('shinB', -44 * Math.max(0, -c)); };
+  const legs = (s, c) => { turn('legF', 25 * s + 3); turn('legB', -25 * s - 4); turn('shinF', -44 * Math.max(0, c)); turn('shinB', -44 * Math.max(0, -c)); };
   return { part, turn, legs };
 };
 function figure(id) {
@@ -97,16 +100,17 @@ const doorX = (p) => auto.offsetLeft + 205 * u() - mid(p.n);
 /* ---------- car and van ---------- */
 const spin = () => { const a = (X(auto) / (33 * u())) * 57.3; auto.querySelectorAll('.wheel').forEach((w, i) => w.setAttribute('transform', `rotate(${a.toFixed(0)} ${i ? 408 : 118} 150)`)); };
 const tag = (t) => ($('tag').textContent = t), vtag = (t, c = '') => { $('vtag').textContent = t; $('vtag').className = 'tag ' + c; };
-const look2 = (c) => { auto.className = 'car'; void auto.offsetWidth; auto.className = 'car ' + c; };
+const look2 = (c) => { auto.className = 'car'; void auto.offsetWidth; auto.className = 'car ' + c; if (c.startsWith('open')) Snd('unlock', road); else if (c === 'flash') Snd('lock', road); };
 const seat = (who) => { $('driver').style.display = who ? '' : 'none'; $('driver').setAttribute('class', who || ''); };
+const motor = (sec, leaving) => calm || Snd('engine', road, sec / gsap.globalTimeline.timeScale(), leaving);
 const away = new Set(); // vehicles parked out of sight
 const driveIn = (sec, who = 'you') => {
-  away.delete(auto); seat(who); look2(''); tag('Parking'); gsap.set('#beam', { opacity: .28 });
+  away.delete(auto); seat(who); look2(''); tag('Parking'); gsap.set('#beam', { opacity: .28 }); motor(sec);
   return done(gsap.timeline().fromTo(auto, { x: () => offR() }, { x: 0, duration: sec, ease: 'power3.out', onUpdate: spin }, 0)
     .to('#shell', { rotation: -1.3, svgOrigin: '262 170', duration: .28, yoyo: true, repeat: 1, ease: 'sine.inOut' }, sec * .62).to('#beam', { opacity: 0, duration: .3 }, sec * .9));
 };
 // The driveway opens onto the road on the right, so the car reverses out.
-const driveOff = async (sec = 2) => { look2('rev'); gsap.set('#beam', { opacity: .28 }); await done(gsap.to(auto, { x: () => offR(), duration: sec, ease: 'power2.in', onUpdate: spin })); gsap.set('#beam', { opacity: 0 }); away.add(auto); };
+const driveOff = async (sec = 2) => { look2('rev'); gsap.set('#beam', { opacity: .28 }); motor(sec, true); await done(gsap.to(auto, { x: () => offR(), duration: sec, ease: 'power2.in', onUpdate: spin })); gsap.set('#beam', { opacity: 0 }); away.add(auto); };
 const turn = (f) => done(gsap.to('#van>svg', { scaleX: f, duration: .4, ease: 'power2.inOut' }));
 const vanOff = async () => { vtag('Leaving'); await turn(-1); await done(gsap.to(van, { x: () => offR(van), duration: 1.5, ease: 'power2.in' })); away.add(van); };
 const vanBack = async () => { if (!away.has(van)) return; away.delete(van); gsap.set('#van>svg', { scaleX: 1 }); await done(gsap.fromTo(van, { x: () => offR(van) }, { x: 0, duration: 1.9, ease: 'power2.out' })); };
@@ -245,7 +249,7 @@ async function play(scene) {
 }
 const start = () => { if (!arrived) { arrived = true; play(arrive); } };
 go.onclick = () => {
-  if (busy) return gsap.globalTimeline.timeScale(4);
+  if (busy) { Snd('hush', road); return gsap.globalTimeline.timeScale(4); }
   if (!arrived) return start();
   const [scene] = PLAN[step]; step = (step + 1) % PLAN.length; play(scene);
 };
