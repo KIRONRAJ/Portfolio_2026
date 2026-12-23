@@ -150,6 +150,7 @@
   font-weight: 600;
   white-space: nowrap;
 }
+@media (max-width: 480px) { .proj-subhead-title { white-space: normal; } }
 .proj-subhead-line {
   flex: 1;
   height: 1px;
