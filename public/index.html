@@ -4,12 +4,16 @@
 <meta charset="utf-8">
 <title>Kironraj Odatt | Cyber security, networks and web, Wellington</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="canonical" href="https://kironraj.com/new/">
+<link rel="canonical" href="https://kironraj.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kironraj Odatt | Cyber security, networks and web">
 <meta property="og:description" content="Unlock a car on a Wellington hill, watch it get stolen with a recording, then stop the thief. The portfolio of a cyber security graduate in Upper Hutt.">
-<meta property="og:url" content="https://kironraj.com/new/">
-<meta property="og:image" content="https://kironraj.com/new/kiron.jpg">
+<meta property="og:url" content="https://kironraj.com/">
+<meta property="og:image" content="https://kironraj.com/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Green Wellington hills with a cable car, a ferry and a low sun, and the words Kironraj Odatt, cyber security, networks and web">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Kironraj Odatt: cyber security graduate, network and Linux support engineer, and web developer in Upper Hutt, Wellington.">
 <link rel="preload" href="/new/spartan.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,7 +29,7 @@
 <header class="top">
   <a class="me" href="#home">Kironraj Odatt</a>
   <nav class="scroll" aria-label="Sections">
-    <a href="#car">Projects</a><a href="#work">JobFinder</a><a href="#experience">Experience</a><a href="#hiring">Hiring</a><a href="#terminal">Terminal</a><a href="#contact">Contact</a><a href="/">Main site</a>
+    <a href="#car">Projects</a><a href="#work">JobFinder</a><a href="#experience">Experience</a><a href="#hiring">Hiring</a><a href="#terminal">Terminal</a><a href="#contact">Contact</a>
   </nav>
   <button type="button" class="ear" id="ear" aria-pressed="true" aria-label="Sound" title="Sound is on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8a5 5 0 0 1 1.912 4.934m-1.377 2.602a5 5 0 0 1 -.535 .464"/><path d="M17.7 5a9 9 0 0 1 2.362 11.086m-1.676 2.299a9 9 0 0 1 -.686 .615"/><path d="M9.069 5.054l.431 -.554a.8 .8 0 0 1 1.5 .5v2m0 4v8a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l1.294 -1.664"/><path d="M3 3l18 18"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8a5 5 0 0 1 0 8"/><path d="M17.7 5a9 9 0 0 1 0 14"/><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5"/></svg></button>
   <svg class="prog" viewBox="0 0 520 190" aria-hidden="true"><path fill="var(--red)" d="M22 128C20 108 28 99 52 94l76-12c32-28 68-49 122-50h102c50 1 84 20 110 52l24 8c12 6 16 20 14 46 0 8-6 12-14 12H36c-10 0-14-8-14-22z"/><path fill="#ffe07a" d="M168 82c24-22 50-34 86-36v36zM274 46h76c28 2 52 14 72 36H274z"/><g fill="#0d1315" stroke="#b9c3c2" stroke-width="12"><circle cx="118" cy="150" r="32"/><circle cx="408" cy="150" r="32"/></g></svg>
@@ -201,14 +205,17 @@
   <div class="wrap">
     <div class="plate">
     <h2>JobFinder, the job search system I built and run</h2>
-    <p class="lead">It tracks every application, reads job ads, and drafts tailored CVs that can only claim what is on file. Pick an ad and send it through.</p>
+    <p class="lead">It tracks every application, reads job ads, and drafts tailored CVs that can only claim what is on file.</p>
+    <div class="tabs" role="tablist" aria-label="JobFinder"><button type="button" role="tab" id="t-mach" aria-controls="p-mach" aria-selected="true">Try the machine</button><button type="button" role="tab" id="t-app" aria-controls="p-app" aria-selected="false" tabindex="-1">See the real app</button></div>
+    <div class="panels">
+    <div role="tabpanel" id="p-mach" aria-labelledby="t-mach">
     <div class="mach">
       <svg id="cvm" viewBox="0 0 1320 440" role="img" aria-label="A machine on a conveyor belt. A job ad goes through a reader, each requirement is looked up in drawers marked Jobs, Degrees, Projects and Courses, a printer makes a CV from the facts found, and a gate stamps it as passed or stops it."></svg>
       <p id="cvsay" role="status"></p>
       <div class="btns"><span class="btns" id="cvads" role="group" aria-label="Job ad"><button type="button">Network engineer</button><button type="button">IT support</button><button type="button">Web developer</button></span><button type="button" id="cvlie">Slip in a false claim</button></div>
     </div>
     </div>
-    <div class="jf plate">
+    <div class="jf" role="tabpanel" id="p-app" aria-labelledby="t-app" hidden>
       <div class="shots">
         <img class="lap" src="/new/jobfinder-laptop.webp" srcset="/new/jobfinder-laptop-s.webp 800w, /new/jobfinder-laptop.webp 1440w" sizes="(max-width:1300px) 84vw, 1100px" loading="lazy" width="1440" height="900" alt="JobFinder dashboard on a laptop. It says Good morning, Kironraj, then shows application counts and today’s tasks, using demo data">
         <img class="pho" src="/new/jobfinder-phone.webp" srcset="/new/jobfinder-phone-s.webp 300w, /new/jobfinder-phone.webp 520w" sizes="(max-width:1300px) 22vw, 290px" loading="lazy" width="520" height="1125" alt="The same dashboard on a phone">
@@ -220,6 +227,8 @@
         <p class="small">Public release 7.3.1. React 18, TypeScript, Express and Python. Screens show demo data.</p>
         <p><a class="go" href="https://github.com/KIRONRAJ/JobFinder">See the code on GitHub</a></p>
       </div>
+    </div>
+    </div>
     </div>
     <div class="plate">
     <h3>My agents work the night shift</h3>
@@ -255,7 +264,12 @@
         <p>I have an open work visa with full work rights, a full New Zealand driver licence and a car. I can start with one week’s notice.</p>
       </div>
     </div>
-    <div class="jobs" id="jobs"></div>
+    <span id="it"></span><!-- links land here: the block itself moves while it is off screen -->
+    <div class="plate">
+      <h3>IT and engineering</h3>
+      <div class="tabs" role="tablist" aria-label="IT and engineering jobs" id="jobtabs"></div>
+      <div class="panels jobs" id="jobs"></div>
+    </div>
     <div class="plate">
     <h3>Work experience in New Zealand</h3>
     <div class="jobs pair" id="jobs2"></div>
@@ -410,7 +424,7 @@
       <p id="fsay" role="status">I read every message and reply by email.</p>
     </form>
   </div>
-  <footer class="wrap"><p>Kironraj Odatt Peringode, Upper Hutt, Wellington, New Zealand</p><a href="#home">Back to the hills</a></footer>
+  <footer class="wrap"><p>Kironraj Odatt Peringode, Upper Hutt, Wellington, New Zealand</p><a href="#home">Back to the hills</a><a class="old" href="/classic/">Previous version</a></footer>
 </section>
 </main>
 <dialog class="sv" id="sv" aria-labelledby="sv-h" data-lenis-prevent>

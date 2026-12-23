@@ -424,3 +424,9 @@ img { display: block; max-width: 100%; }
 }
 
 .phone-show { padding: 0; border: 0; background: none; font-family: inherit; text-align: left; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+/* the way back to the current site */
+.to-new { position: fixed; right: 20px; bottom: 20px; z-index: 900; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 6px; background: #ffe07a; color: #062f36; font: 600 15px/1 var(--font-display); text-decoration: none; }
+.to-new:hover { background: #fff; }
+@media (max-width: 600px) { .to-new { right: 12px; bottom: 12px; } }
+body:has(.nav-mobile.is-open) .to-new { visibility: hidden; } /* it would cover the last link on a small phone */

@@ -1,5 +1,19 @@
 # KIRONRAJ ODATT — Portfolio
 
+Two pages, served by Netlify from `main`:
+
+| Address | What it is | Where it lives |
+|---|---|---|
+| `/` | The current site: plain HTML, CSS and JavaScript with GSAP and Lenis | `public/index.html` and `public/new/` |
+| `/classic/` | The previous version: React + Three.js | `classic/index.html` and `src/` |
+
+`/new/` sends visitors to `/`. To see both pages as they will be served, run `npm run build`, then `npm run preview`
+(`npm run dev` only knows the previous version, at `/classic/`).
+
+Everything below is about the previous version.
+
+---
+
 An **awwwards-level**, hybrid *cyber + 3D* portfolio for Kironraj Odatt — Master's graduate in Cyber Security, Full Stack & Network Engineer.
 
 Built with **React + Vite + Three.js + GSAP + Lenis**.

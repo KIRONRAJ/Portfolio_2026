@@ -9,7 +9,9 @@ export default defineConfig({
     outDir: 'dist',
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 900,
+    // The previous version. The current page is public/index.html, copied as it is.
     rollupOptions: {
+      input: 'classic/index.html',
       output: {
         manualChunks: {
           three: ['three'],

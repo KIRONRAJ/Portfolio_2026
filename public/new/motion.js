@@ -103,7 +103,7 @@ gsap.matchMedia().add({ wide: '(min-width: 761px) and (prefers-reduced-motion: n
   });
   HEADS.forEach((h) => then(() => gsap.from(h.querySelectorAll('.w>span'), { yPercent: 118, rotation: 7, transformOrigin: '0 100%', duration: 1.1, ease: 'power4.out', stagger: .055, scrollTrigger: { trigger: h, start: 'clamp(top 90%)', toggleActions: 'play none none reverse' } })));
   then(() => {
-  const all = [...document.querySelectorAll('.band h3,.band p,.band li,.jobs article>div,.nums>div,.btns,.contact p,.links li,#mform>*,footer>*,.chips button')].filter((n) => !n.closest('.mach,.shift,.ticket,.rig,.radio,.ridge,.tbody'));
+  const all = [...document.querySelectorAll('.band h3,.band p,.band li,.tabs,.panels,.jobs article>div,.nums>div,.btns,.contact p,.links li,#mform>*,footer>*,.chips button')].filter((n) => !n.closest('.mach,.shift,.ticket,.rig,.radio,.ridge,.tbody'));
   const rise = all.filter((n) => !all.some((o) => o !== n && o.contains(n))), low = { opacity: 0, y: 54 * m };
   gsap.set(rise, low);
   ScrollTrigger.batch(rise, { start: dock ? when : 'clamp(top 94%)', onEnter: (b) => gsap.to(b, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: Math.min(.08, .5 / b.length), overwrite: true }), onLeaveBack: (b) => gsap.to(b, { ...low, duration: .45, ease: 'power2.in', overwrite: true }) });
@@ -148,6 +148,7 @@ window.STOPS = () => stops;
 const travelling = () => performance.now() < ends;
 const to = (y, sec) => { goal = y; began = performance.now(); ends = began + sec * 1000; lenis.scrollTo(y, { duration: sec, easing: gsap.parseEase('power2.inOut'), force: true }); };
 const step = (dir) => {
+  seek = null; // a control reached a moment ago must not pull the page back
   const y = travelling() ? goal : lenis.scroll, next = dir > 0 ? stops.find((s) => s > y + 4) : stops.filter((s) => s < y - 4).pop();
   if (next !== undefined) to(next, Math.min(y, next) < stops[1] ? 1.7 : 1.05); // the flight down to the road is the longest
 };
@@ -159,11 +160,11 @@ function settle() {
   at = stops.indexOf(s);
   if (Math.abs(gap) < 1.5) return;
   // On a phone the text is taller than the screen, so only help when a block has almost arrived.
-  if (!dock && (gap * dir < -40 || gap * dir > innerHeight * .2 || document.activeElement.matches('input,textarea'))) return;
+  if (!dock && (gap * dir < -30 || gap * dir > innerHeight * .2 || document.activeElement.matches('input,textarea'))) return;
   to(s, dock ? .7 : .45);
 }
 if (!calm) {
-  lenis.on('scroll', () => idle.restart(true));
+  lenis.on('scroll', () => { if (lenis.isScrolling === 'smooth' && stops.length) at = stops.indexOf(near(lenis.scroll)); idle.restart(true); });
   let last = 0, seen = -1e4, ready = true, sum = 0, speed = 0, low = 0;
   addEventListener('wheel', (e) => {
     if (!plates() || e.ctrlKey || lenis.isStopped || $('sv').open) return;
@@ -187,7 +188,7 @@ if (!calm) {
   addEventListener('keydown', (e) => {
     const dir = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key];
     if (!dir || !plates() || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || lenis.isStopped || $('sv').open) return;
-    if (e.target.closest(e.key === ' ' ? 'input,textarea,button,a,summary,[tabindex]' : 'input,textarea,[tabindex],[popover]')) return;
+    if (e.target.closest(e.key === ' ' ? 'input,textarea,button,a,summary,[tabindex]' : 'input,textarea,[tabindex]:not([role=tab]),[popover]')) return;
     e.preventDefault(); if (performance.now() - began > 500) step(dir);
   });
   addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) { seek = e.target; idle.restart(true); } });
@@ -207,6 +208,7 @@ document.querySelectorAll('main>*').forEach((n) => eye.observe(n));
 // Every trigger is a stored position, so measure again whenever the page gets taller or shorter (a turned phone, the short version opening).
 let tall = 0; const again = gsap.delayedCall(.25, () => ScrollTrigger.refresh(true)).pause();
 new ResizeObserver(() => { const h = document.body.offsetHeight; if (tall && h !== tall) again.restart(true); tall = h; }).observe(document.body);
+addEventListener('tab', () => again.restart(true));
 
 /* ---------- loading screen ---------- */
 // A car on a night road drives to the hills, the lights come on, the sun rises, and the page opens out of the sun.

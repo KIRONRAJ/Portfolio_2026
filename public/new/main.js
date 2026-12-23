@@ -102,7 +102,9 @@ const CERTS = [
 
 const html = (id, list, f) => ($(id).innerHTML = list.map(f).join(''));
 const job = (j) => `<article><div class="sc" data-s="${j.art}"></div><div><h4>${j.role}</h4><p class="org">${j.org}<br>${j.when}</p><p>${j.say}</p><details><summary>More about this job</summary><ul>${j.points.map((p) => `<li>${p}</li>`).join('')}</ul></details></div></article>`;
-html('jobs', JOBS, (j, i) => `<div class="plate">${i ? '' : '<h3>IT and engineering</h3>'}${job(j)}</div>`); html('jobs2', LOCAL, job);
+// No dates on the tabs: each job shows its own.
+html('jobtabs', JOBS, (j, i) => `<button type="button" role="tab" id="jt-${i}" aria-controls="job-${i}" aria-selected="${!i}" tabindex="${i ? -1 : 0}"><b>${j.role}</b><span>${j.org.split(',')[0]}</span></button>`);
+html('jobs', JOBS, (j, i) => `<div role="tabpanel" id="job-${i}" aria-labelledby="jt-${i}" ${i ? 'hidden' : ''}>${job(j)}</div>`); html('jobs2', LOCAL, job);
 html('know', KNOW, ([t, list]) => `<div><h3>${t}</h3><ul class="chipset">${list.map(([n, i]) => `<li>${icon(i)}${n}</li>`).join('')}</ul></div>`);
 html('edu', EDU, ([a, b, c, i]) => `<li><span class="em">${icon(i)}</span><b>${a}</b><span>${b}</span><span>${c}</span></li>`);
 // A seal for each one. The ring shows how much of it is done.
@@ -265,17 +267,38 @@ $('lights').innerHTML = Array.from({ length: 46 }, (_, i) => { const x = (i * 13
   if (!calm) { const vo = new IntersectionObserver(([e]) => { const was = vis; vis = e.isIntersecting; if (vis && !was) loop(); if (!vis && on) $('snd').click(); }); vo.observe(cv); }
 }
 
+/* ---------- tabs ---------- */
+{
+  const pick = (tab) => {
+    const all = [...tab.parentNode.children], from = all.findIndex((t) => t.getAttribute('aria-selected') === 'true'), to = all.indexOf(tab); if (from === to) return;
+    all.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; $(t.getAttribute('aria-controls')).hidden = !on; });
+    if (!calm) gsap.fromTo($(tab.getAttribute('aria-controls')), { opacity: 0, x: to > from ? 60 : -60 }, { opacity: 1, x: 0, duration: .5, ease: 'power3.out', clearProps: 'transform,opacity' });
+    dispatchEvent(new Event('tab')); // motion.js measures the page again
+  };
+  document.querySelectorAll('[role=tablist]').forEach((l) => {
+    l.onclick = (e) => { const t = e.target.closest('[role=tab]'); if (t) pick(t); };
+    l.onkeydown = (e) => {
+      const all = [...l.children], i = all.indexOf(e.target), n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: all.length - 1 }[e.key]; if (n === undefined || i < 0) return;
+      e.preventDefault(); const t = all[(n + all.length) % all.length]; pick(t); t.focus();
+    };
+  });
+  // A link can name the tab it is about.
+  document.addEventListener('click', (e) => { const t = e.target.closest('a[data-tab]')?.dataset.tab; if (t) pick($(t)); });
+  // Pictures on a closed tab would only start to load when it opens.
+  addEventListener('load', () => $('p-app').querySelectorAll('img').forEach((i) => (i.loading = 'eager')));
+}
+
 /* ---------- hiring ticket ---------- */
 {
   const ROLES = [
     ['support', 'IT support', 'an IT support role', [
       ['Remote support, around the clock', 'Phone, chat, email and tickets for overseas hosting clients at Poornam (Bobcares), on Linux and Windows.'],
       ['Second line, not just first', 'Fixed what L1 could not at Keralavision, over AnyDesk and TeamViewer and to agreed SLAs, then wrote it up for the knowledge base.'],
-      ['Face to face too', 'Trained new starters at Keralavision, and serves customers at Domino’s in Upper Hutt now.']], '#experience', 'See both support jobs'],
+      ['Face to face too', 'Trained new starters at Keralavision, and serves customers at Domino’s in Upper Hutt now.']], '#it', 'See both support jobs', 'jt-1'],
     ['network', 'Networks', 'a network or NOC role', [
       ['L2 NOC engineer on a live ISP', 'November 2017 to June 2019 at Keralavision Broadband, on a 24/7 roster.'],
       ['Carrier faults, start to finish', 'Raised and chased leased-line tickets with Jio, Airtel, Vodafone and Powertel to SLA.'],
-      ['Hands on the kit', 'VLANs, monitoring, load balancing, DNS servers, and Huawei GPON OLTs and ONTs.']], '#experience', 'See the NOC job'],
+      ['Hands on the kit', 'VLANs, monitoring, load balancing, DNS servers, and Huawei GPON OLTs and ONTs.']], '#it', 'See the NOC job', 'jt-2'],
     ['servers', 'Servers', 'a systems or server role', [
       ['Linux and Windows servers for clients', 'Hardened, patched and tuned them at Poornam, and traced each fault to its cause with the client.'],
       ['Builds and migrations', 'Set up VPS and dedicated servers, and moved whole accounts and servers by hand with cPanel and WHM.'],
@@ -292,10 +315,10 @@ $('lights').innerHTML = Array.from({ length: 46 }, (_, i) => { const x = (i * 13
   $('punch').append(...ROLES.map(([id, name], i) => el('label', {}, el('input', { type: 'radio', name: 'role', id: 'role-' + id, value: id, checked: !i }), el('i'), el('span', { textContent: name }))));
   const role = () => ROLES.find((r) => $('role-' + r[0]).checked);
   const show = () => {
-    const [, , , list, href, link] = role(), what = role()[2];
+    const [, , , list, href, link, tab = ''] = role(), what = role()[2];
     $('b-role').textContent = `Kironraj Odatt, for ${what}`;
     $('b-list').replaceChildren(...list.map(([a, b]) => el('li', {}, el('b', { textContent: a }), b)));
-    Object.assign($('b-link'), { href, textContent: link }); $('fwdsay').textContent = '';
+    Object.assign($('b-link'), { href, textContent: link }); $('b-link').dataset.tab = tab; $('fwdsay').textContent = '';
   };
   $('punch').onchange = show; show();
   $('fwd').onclick = async () => {
@@ -357,7 +380,7 @@ $('lights').innerHTML = Array.from({ length: 46 }, (_, i) => { const x = (i * 13
 /* ---------- contact ---------- */
 document.querySelectorAll('.ph').forEach((b) => (b.onclick = () => { const a = el('a', { href: 'tel:' + PHONE.replaceAll(' ', ''), className: b.className, innerHTML: b.innerHTML }); a.querySelector('.n').textContent = PHONE; b.replaceWith(a); a.focus(); }));
 $('copy').onclick = async () => { $('copy').textContent = (await copy('contact@kironraj.com')) ? 'Copied' : 'Select it to copy'; setTimeout(() => ($('copy').textContent = 'Copy'), 2200); };
-// Netlify form "contact", the same one the main site uses, so both arrive in one inbox.
+// Netlify form "contact", the same one the previous version uses, so both arrive in one inbox.
 $('mform').onsubmit = async (e) => {
   e.preventDefault();
   const f = e.target, b = f.querySelector('button'), say = (t) => ($('fsay').textContent = t);
